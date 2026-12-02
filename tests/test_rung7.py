@@ -50,6 +50,9 @@ def test_switch_on_terrain_and_inputs(monkeypatch):
         for k in ("stairs_up", "stairs_down"):
             assert gen.sub_terrains[k].step_height_range == (0.005, 0.020)
         assert cfg.scene.terrain.max_init_terrain_level == 3
+        pr = cfg.events["reset_base"].params["pose_range"]
+        assert pr["x"] == pr["y"] == (-0.3, 0.3)                          # on the 0.8 m centre platform
+        assert base.events["reset_base"].params["pose_range"]["x"] == (-0.5, 0.5)   # stock rough untouched
         assert "terrain_levels" in cfg.curriculum
         # one variable: actor/critic inputs identical to the stock rough cfg (4250 resumes as-is)
         for g in ("actor", "critic"):

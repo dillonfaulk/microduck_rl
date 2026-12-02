@@ -1,0 +1,9 @@
+Rung 7 spawn check: 1024 envs x 4 resets, all terrain rows, every spawn stage live (step counter 240000); penetration bar 5 mm
+
+upright = trunk tilt < 30 deg at the reset (standing spawns); fallen = prone / face-down / side / crouch / head-under spawns
+terrain        spawn        n pen max mm pen med mm  pen>5mm  trunk-ground min/med mm
+plane          upright   1535       29.2        0.0      280        60.1/123.7      
+plane          fallen    2561       47.4        0.0      787        50.1/100.4      
+
+deepest 5: plane row 0 tilt 90 pen 47.4 mm; plane row 0 tilt 90 pen 33.1 mm; plane row 0 tilt 90 pen 32.3 mm; plane row 0 tilt 90 pen 32.3 mm; plane row 0 tilt 90 pen 29.7 mm
+UPRIGHT SPAWNS ABOVE TERRAIN (> 5 mm in = fail): FAIL (280); fallen spawns: compare penetration with the flat baseline (SPAWN_CHECK_flat_baseline.txt)

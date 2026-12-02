@@ -499,6 +499,7 @@ RUNG7_TREAD_M = 0.25
 RUNG7_NUM_ROWS = 10
 RUNG7_MAX_INIT_LEVEL = 3
 RUNG7_BC_GROUP = "bc_info"
+RUNG7_SPAWN_XY = (-0.3, 0.3)            # inside the 0.8 m centre platform (+-0.4) with 0.1 m for the feet
 
 # Stand-up coverage (2026-10-07, branch improve_standup_velstand). Robot: get-ups
 # sometimes fail, and the robot sometimes stays stuck without trying again.
@@ -732,6 +733,11 @@ def _apply_rung7_terrain(cfg: ManagerBasedRlEnvCfg, play: bool) -> None:
         gen.curriculum = False
     cfg.scene.terrain.terrain_generator = gen
     cfg.scene.terrain.max_init_terrain_level = RUNG7_MAX_INIT_LEVEL
+    # Spawn on the centre platform (0.8 m wide): the stock +-0.5 m xy spread put upright spawns on the
+    # up-stairs' first tread with z set from the pit floor -> feet up to one step deep in the tread
+    # (smoke spawn check 2026-12-02: up-stairs upright >5 mm in 30 % vs flat task 18 %).
+    pr = cfg.events["reset_base"].params["pose_range"]
+    pr["x"], pr["y"] = RUNG7_SPAWN_XY, RUNG7_SPAWN_XY
     cfg.observations[RUNG7_BC_GROUP] = ObservationGroupCfg(
         terms={"off_flat": ObservationTermCfg(func=microduck_mdp.terrain_off_flat, params={"flat_col": 0})},
         concatenate_terms=True,

@@ -1,0 +1,17 @@
+VelStand 4250 (flat-trained) step probe: stand 1.5 s, then walk 6 s; CPU MuJoCo + BAM
+
+flat vx 0.15: swing apex median nan mm, p90 nan mm (n 0/10), falls 0/10
+flat vx 0.2: swing apex median 11.6 mm, p90 14.1 mm (n 10/10), falls 0/10
+flat vx 0.3: swing apex median 14.3 mm, p90 16.1 mm (n 10/10), falls 0/10
+
+row         success  falls  stalled  stubs med  spin max |dyaw| med  apex med
+up 5 mm      10/10       0        0          0       2.3       10.8      12.6
+up 10 mm      9/10       1        0         10      11.6       26.8      13.0
+up 15 mm      2/10       8        0         20       9.9       36.0      11.6
+up 20 mm      0/10      10        0         14      10.6       29.9      11.7
+up 30 mm      0/10       8        2         14      10.4       41.1      11.6
+down 5 mm    10/10       0        0          0       2.7        4.2      12.5
+down 10 mm   10/10       0        0          0       3.9        5.4      12.8
+down 15 mm   10/10       0        0          0       4.4       10.4      12.8
+down 20 mm   10/10       0        0          0       4.1       10.1      12.8
+down 30 mm    7/10       3        0          3      11.7       31.4      12.9

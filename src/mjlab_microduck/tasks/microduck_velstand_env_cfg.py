@@ -478,6 +478,28 @@ FINETURN_FRACTION = 0.15
 FINETURN_TURN_IN_PLACE_MIN_FRAC = 0.05
 FINETURN_ANCHOR_DEAD_BANDS = {"wz": (-0.12, 0.12), "vx": (-0.13, 0.145), "vy": (-0.06, 0.06)}
 
+# Rung 7 stage 1 (2026-12-01, MICRODUCK_RUNG7=1 on Mjlab-VelStand-Rough-MicroDuck; Dillon approved
+# the staged ladder, Claude's mechanism call = WALKING thresholds; plan A2A
+# microduck-rung7-stage1-run-plan-2026-12-01.md). Pre-flight probe (logs/evals/rung7_2026-12-01/):
+# flat 4250 swings its feet ~12 mm and climbs up-steps 5/10/15/20 mm 10/9/2/0 of 10 (falls at the
+# first toe contact), steps DOWN 5-20 mm 10/10; heading lost 11-41 deg on steps. One variable vs
+# 4250: the terrain. Notes:
+#   - CURRICULUM terrain: one column per sub-terrain (terrain_types = column = sub-terrain index),
+#     difficulty along rows, mjlab terrain_levels_vel promotes at > half a tile walked -> 3 m tiles
+#     (the stock 8 m tiles need 4 m, a whole episode at 0.2 m/s).
+#   - INVERTED pyramid = walking OUT of the pit = steps UP (origin = pit floor; fallen spawns are
+#     origin-relative since 2026-09, verify in the smoke). Regular pyramid = steps DOWN.
+#   - The flat walk anchor (BC) is taken off non-flat tiles via the "bc_info" obs group (read by
+#     the BC pass only; actor/critic inputs unchanged, so 4250 resumes as-is).
+#   - foot_swing_height target stays 20 mm (terrain-relative ray sensor = the feet yardstick).
+RUNG7_ENABLED = os.environ.get("MICRODUCK_RUNG7", "0") == "1"
+RUNG7_TILE_M = 3.0
+RUNG7_STEP_RANGE = (0.005, 0.020)      # stage 1: 5 -> 20 mm by difficulty row
+RUNG7_TREAD_M = 0.25
+RUNG7_NUM_ROWS = 10
+RUNG7_MAX_INIT_LEVEL = 3
+RUNG7_BC_GROUP = "bc_info"
+
 # Stand-up coverage (2026-10-07, branch improve_standup_velstand). Robot: get-ups
 # sometimes fail, and the robot sometimes stays stuck without trying again.
 # Measured on v7 (j4i6yoq2@1250, claude_experiments/velstand_rise_battery.py,
@@ -672,6 +694,51 @@ def _add_body_control(cfg: ManagerBasedRlEnvCfg, play: bool) -> None:
     )
 
 
+def rung7_terrains_cfg():
+    """Stage-1 terrain set (columns in this order; column 0 MUST stay flat -- terrain_off_flat)."""
+    import mjlab.terrains as terrain_gen
+    from mjlab.terrains.terrain_generator import TerrainGeneratorCfg
+
+    plat, border = 0.8, 0.25
+    return TerrainGeneratorCfg(
+        size=(RUNG7_TILE_M, RUNG7_TILE_M),
+        border_width=20.0,
+        num_rows=RUNG7_NUM_ROWS,
+        num_cols=5,
+        curriculum=True,
+        sub_terrains={
+            "flat": terrain_gen.BoxFlatTerrainCfg(proportion=0.20),
+            "stairs_up": terrain_gen.BoxInvertedPyramidStairsTerrainCfg(
+                proportion=0.25, step_height_range=RUNG7_STEP_RANGE, step_width=RUNG7_TREAD_M,
+                platform_width=plat, border_width=border),
+            "stairs_down": terrain_gen.BoxPyramidStairsTerrainCfg(
+                proportion=0.20, step_height_range=RUNG7_STEP_RANGE, step_width=RUNG7_TREAD_M,
+                platform_width=plat, border_width=border),
+            # 0.45 m cells: 3.0 / 0.45 is not an integer (see the stock cfg's note)
+            "random_grid": terrain_gen.BoxRandomGridTerrainCfg(
+                proportion=0.20, grid_width=0.45, grid_height_range=(0.0, 0.010), platform_width=plat),
+            "pyramid_slope": terrain_gen.HfPyramidSlopedTerrainCfg(
+                proportion=0.15, slope_range=(0.03, 0.10), platform_width=plat, vertical_scale=0.001),
+        },
+        add_lights=False,
+    )
+
+
+def _apply_rung7_terrain(cfg: ManagerBasedRlEnvCfg, play: bool) -> None:
+    from mjlab.managers import ObservationGroupCfg, ObservationTermCfg
+
+    gen = rung7_terrains_cfg()
+    if play:
+        gen.curriculum = False
+    cfg.scene.terrain.terrain_generator = gen
+    cfg.scene.terrain.max_init_terrain_level = RUNG7_MAX_INIT_LEVEL
+    cfg.observations[RUNG7_BC_GROUP] = ObservationGroupCfg(
+        terms={"off_flat": ObservationTermCfg(func=microduck_mdp.terrain_off_flat, params={"flat_col": 0})},
+        concatenate_terms=True,
+        enable_corruption=False,
+    )
+
+
 def make_microduck_velstand_env_cfg(play: bool = False, rough: bool = False) -> ManagerBasedRlEnvCfg:
     # Walk layer: the PROVEN velocity recipe, verbatim.
     cfg = make_microduck_velocity_env_cfg(play=play, rough=rough)
@@ -719,6 +786,10 @@ def make_microduck_velstand_env_cfg(play: bool = False, rough: bool = False) -> 
         tw = cfg.commands["twist"]
         tw.rel_fine_envs = FINETURN_FRACTION
         tw.turn_in_place_min_frac = FINETURN_TURN_IN_PLACE_MIN_FRAC
+    # Rough tasks only. NOT an error on flat: tasks/__init__ builds every registered cfg at import,
+    # so raising here would take the whole package (and `train`) down under MICRODUCK_RUNG7=1.
+    if RUNG7_ENABLED and rough:
+        _apply_rung7_terrain(cfg, play)
 
     # True full-collision model: the robot can lie on / push off any part, and
     # the servo housings are named so the impact sensor below can single them
@@ -1099,6 +1170,7 @@ MicroduckVelStandRlCfg = RslRlOnPolicyRunnerCfg(
             **({"unanchor_turn_in_place": True} if ENABLE_YAW_FIX else {}),
             **({"anchor_yaw_remap": ANCHOR_YAW_REMAP} if ENABLE_ANCHOR_YAW_REMAP else {}),
             **({"anchor_dead_bands": FINETURN_ANCHOR_DEAD_BANDS} if FINETURN_ENABLED else {}),
+            **({"anchor_offflat_group": RUNG7_BC_GROUP} if RUNG7_ENABLED else {}),
             **({"expert_mask_cols": TEACHER_MASK_COLS, "expert_mask_tilt_deg": TEACHER_MASK_TILT_DEG} if ENABLE_JOINT_MASKED_TEACHER else {}),
         } if ENABLE_EXPERT_BC else None,
     ),

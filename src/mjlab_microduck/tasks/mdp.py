@@ -8808,3 +8808,19 @@ def hop_post_landing_motion_penalty(env: ManagerBasedRlEnv, after_window: bool =
     v = torch.linalg.norm(torch.nan_to_num(robot.data.root_link_lin_vel_w[:, :2], nan=0.0), dim=1)
     gate = _hop_post_window_gate(env) if after_window else st["landed"].float()
     return -v.clamp(max=1.0) * gate
+
+
+# ── Rung 7 (2026-12-01): rough / stepped terrain ─────────────────────────────
+def terrain_off_flat(env: "ManagerBasedRlEnv", flat_col: int = 0) -> torch.Tensor:
+    """(N, 1) 1.0 where the env's tile is NOT the flat column, else 0.0.
+
+    Curriculum terrain (TerrainGeneratorCfg.curriculum=True) gives each sub-terrain exactly one
+    column, so terrain_types[env] is the sub-terrain index in sub_terrains order. Used ONLY by the
+    "bc_info" observation group that neither network reads: rsl_rl stores every group the env
+    returns, so the BC pass can take the flat walk anchor off non-flat tiles without changing the
+    actor/critic inputs (4250 stays resumable). Returns zeros on a plane (no generator)."""
+    terrain = env.scene.terrain
+    types = getattr(terrain, "terrain_types", None) if terrain is not None else None
+    if types is None or getattr(terrain, "terrain_origins", None) is None:
+        return torch.zeros(env.num_envs, 1, device=env.device)
+    return (types != flat_col).float().unsqueeze(-1).to(env.device)

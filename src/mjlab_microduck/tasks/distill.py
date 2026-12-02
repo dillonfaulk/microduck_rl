@@ -98,6 +98,11 @@ def default_bc_cfg() -> dict:
         # inside a band where the anchor itself is measured dead are taken off the anchor
         # (see anchor_dead_band_mask). None = off.
         "anchor_dead_bands": None,
+        # Rung 7 (2026-12-01): name of an obs group (not fed to either network) whose column 0 is
+        # 1.0 on non-flat terrain tiles (mdp.terrain_off_flat). Those frames are taken off the
+        # FLAT walk anchor, which would otherwise clone 4250's ~12 mm swing back onto the steps.
+        # None = off.
+        "anchor_offflat_group": None,
         # Teacher-side yaw remap (2026-10-12, branch improve_standup_velstand). The walk
         # anchor has a yaw dead zone (in place: fed 0.6 → 0.0 rad/s, 1.0 → ~0.25; walking
         # ≈ 0.6 × the command) and coef-1.0 BC copies it into every student. Unanchoring
@@ -165,6 +170,14 @@ def anchor_dead_band_mask(obs: torch.Tensor, twist_slice: tuple[int, int], bands
         pure = nz[:, col] & ~nz[:, others].any(dim=1)
         out |= pure & (c > neg) & (c < pos)
     return out
+
+
+def offflat_mask(obs_td, group: str, like: torch.Tensor) -> torch.Tensor:
+    """Rows on a non-flat terrain tile: obs_td[group][:, 0] > 0.5. A missing group (flat task,
+    eval) masks nothing."""
+    if group not in obs_td.keys():
+        return torch.zeros_like(like)
+    return obs_td[group][..., 0] > 0.5
 
 
 def body_frame_masks(
@@ -333,7 +346,11 @@ class PpoWithExpertBc(PPO):
         if cfg.get("anchor_dead_bands"):
             fine_free = anchor_dead_band_mask(flat, tuple(cfg["twist_slice"]), cfg["anchor_dead_bands"])
             upright = upright & ~fine_free
-        stats = {"expert_bc_fine_free_frac": fine_free.float().mean().item(),"expert_bc_fallen_frac": fallen.float().mean().item(), "expert_bc_anchor_frac": upright.float().mean().item(),
+        offflat = torch.zeros_like(fallen)
+        if cfg.get("anchor_offflat_group"):
+            offflat = offflat_mask(obs_td, cfg["anchor_offflat_group"], fallen)
+            upright = upright & ~offflat
+        stats = {"expert_bc_offflat_frac": offflat.float().mean().item(), "expert_bc_fine_free_frac": fine_free.float().mean().item(),"expert_bc_fallen_frac": fallen.float().mean().item(), "expert_bc_anchor_frac": upright.float().mean().item(),
                  "expert_bc_body_teach_frac": body_teach.float().mean().item(),
                  "expert_bc_turn_free_frac": turn_free.float().mean().item()}
         tilted = fallen_mask_from_obs(flat, gsl, cfg.get("expert_mask_tilt_deg", 75.0)) & fallen  # expert_mask_cols rows

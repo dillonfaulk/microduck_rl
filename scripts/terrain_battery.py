@@ -242,8 +242,11 @@ if __name__ == "__main__":
             for kind in kinds:
                 for h in (Hs if kind in ("up", "down") else [0]):
                     jobs += [(onnx, kind, h, vx, b, ep) for ep in range(a.episodes)]
-    with Pool(a.workers) as pool:
-        rows = pool.map(run, jobs, chunksize=1)
+    # spawn, not fork: a forked worker inherits the parent's MuJoCo/onnxruntime thread state and can
+    # deadlock (2026-12-02: a 12-worker run sat 49 min at 0 % CPU). A stall now fails loudly.
+    import multiprocessing as mp
+    with mp.get_context("spawn").Pool(a.workers) as pool:
+        rows = pool.map_async(run, jobs, chunksize=1).get(timeout=max(600, 6 * len(jobs)))
     lines = [f"Rung 7 terrain battery: {a.onnx}", f"  {a.episodes} episodes per row; stand {STAND_S} s, walk {WALK_S} s (wz 0), stop {STOP_S} s; "
              f"edge {EDGE_X} m ahead; CPU MuJoCo + BAM, 1-step delay", ""] + summarize(rows, a.episodes)
     print("\n".join(lines))

@@ -1,0 +1,8 @@
+train PID 231221 Fri 04 Dec 2026 02:50:42 PM MST
+run logs/rsl_rl/velstand/2026-12-04_14-50-48_rung7v2_c1
+model_4500: up 65/18/5 down 240 field 80 falls 137 gotup 137 flat_dyaw 35.2 flat_v 0.174   => 107/140 pass
+model_4750: up 72/25/2 down 239 field 80 falls 139 gotup 137 flat_dyaw 12.6 flat_v 0.187   => 91/140 pass
+model_5000: up 69/18/2 down 238 field 80 falls 145 gotup 145 flat_dyaw 18.5 flat_v 0.177   => 98/140 pass
+model_5249: up 45/12/2 down 240 field 79 falls 162 gotup 161 flat_dyaw 61.0 flat_v 0.195   => 96/140 pass
+train exit Fri 04 Dec 2026 03:57:16 PM MST
+ALL_DONE

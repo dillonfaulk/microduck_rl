@@ -1,0 +1,7 @@
+v2 smoke exit 0 Fri 04 Dec 2026 04:25:56 PM MST
+peak MiB: 0, 11510 MiB
+max abs diff vs PyTorch over 300 obs: 1.19e-06
+battery exit 0 model_4375
+max abs diff vs PyTorch over 300 obs: 9.54e-07
+battery exit 0 model_4499
+ALL_DONE

@@ -248,7 +248,7 @@ from mjlab_microduck.tasks.microduck_velocity_env_cfg import (
     make_microduck_velocity_env_cfg,
 )
 from mjlab_microduck.tasks.distill import PpoWithExpertBcCfg, default_bc_cfg
-from mjlab_microduck.tasks.symmetry import PpoWithSymmetryCfg
+from mjlab_microduck.tasks.symmetry import PpoWithSymmetryCfg, SYMMETRY_CFG
 
 NUM_STEPS_PER_ENV = 24
 
@@ -492,13 +492,18 @@ FINETURN_ANCHOR_DEAD_BANDS = {"wz": (-0.12, 0.12), "vx": (-0.13, 0.145), "vy": (
 #   - The flat walk anchor (BC) is taken off non-flat tiles via the "bc_info" obs group (read by
 #     the BC pass only; actor/critic inputs unchanged, so 4250 resumes as-is).
 #   - foot_swing_height target stays 20 mm (terrain-relative ray sensor = the feet yardstick).
-RUNG7_ENABLED = os.environ.get("MICRODUCK_RUNG7", "0") in ("1", "2")
+RUNG7_ENABLED = os.environ.get("MICRODUCK_RUNG7", "0") in ("1", "2", "3")
 # v2 (2026-12-04, MICRODUCK_RUNG7=2; Dillon approved): chunk 1 (v1) regressed -- heading drift on flat
 # 8.5 -> 50 deg, up-steps flat -- because (1) the off-flat mask took the walk anchor off 80 % of frames and
 # (2) mjlab's terrain_levels_vel demoted everything on 3 m tiles. v2 = restart from 4250 with the anchor
 # kept on off-flat frames at RUNG7_V2_OFFFLAT_ANCHOR_COEF x anchor_coef, and mdp.rung7_terrain_levels
 # (promote > 1.5 m walked, demote only on a fall or a stall). =1 reproduces v1.
-RUNG7_V2 = os.environ.get("MICRODUCK_RUNG7", "0") == "2"
+RUNG7_V2 = os.environ.get("MICRODUCK_RUNG7", "0") in ("2", "3")
+# v3 (2026-12-04, MICRODUCK_RUNG7=3; Dillon approved): v2 + the bilateral mirror loss (symmetry.SYMMETRY_CFG,
+# coeff 0.5 -- the one OmniHop trained with). v2 chunk 1: every straight-walk episode of a checkpoint turned
+# the SAME way (20/20) and the sign flipped between checkpoints (+22/+15/-25/+49 deg; 4250 ~0) = a left/right
+# asymmetry PPO pushes back and forth. One variable vs v2.
+RUNG7_SYMMETRY = os.environ.get("MICRODUCK_RUNG7", "0") == "3"
 RUNG7_V2_OFFFLAT_ANCHOR_COEF = 0.25
 RUNG7_TILE_M = 3.0
 RUNG7_STEP_RANGE = (0.005, 0.020)      # stage 1: 5 -> 20 mm by difficulty row
@@ -1178,7 +1183,7 @@ MicroduckVelStandRlCfg = RslRlOnPolicyRunnerCfg(
         lam=0.95,
         desired_kl=0.01,
         max_grad_norm=1.0,
-        symmetry_cfg=None,
+        symmetry_cfg=SYMMETRY_CFG if RUNG7_SYMMETRY else None,
         bc_cfg={
             **default_bc_cfg(), "coef": EXPERT_BC_COEF, "gate_tilt_deg": EXPERT_BC_GATE_TILT_DEG,
             # local teachers (Pollen's wandb runs are private): our gated StandUp expert + our walk

@@ -145,3 +145,22 @@ def test_rung7_terrain_levels_rule():
     assert calls["up"] == [True, False, False, False, False, False]
     assert calls["down"] == [False, True, True, False, False, True]
     assert "stairs_up" in out and "promoted" in out
+
+
+def test_v3_symmetry_switch(monkeypatch):
+    from mjlab_microduck.tasks.symmetry import SYMMETRY_CFG
+    try:
+        v = _reload_val(monkeypatch, "2")
+        assert v.MicroduckVelStandRlCfg.algorithm.symmetry_cfg is None           # v2 unchanged
+        v = _reload_val(monkeypatch, "3")
+        assert v.RUNG7_ENABLED and v.RUNG7_V2 and v.RUNG7_SYMMETRY
+        alg = v.MicroduckVelStandRlCfg.algorithm
+        assert alg.symmetry_cfg == SYMMETRY_CFG and alg.symmetry_cfg["use_mirror_loss"]
+        assert alg.bc_cfg["anchor_offflat_coef"] == 0.25                          # v2 settings kept
+        c3 = v.make_microduck_velstand_env_cfg(rough=True)
+        assert c3.curriculum["terrain_levels"].func is mdp.rung7_terrain_levels
+        assert len(_obs_terms(c3, "actor")) == len(_obs_terms(v.make_microduck_velstand_env_cfg(rough=True), "actor"))
+    finally:
+        _reload(monkeypatch, False)
+    v = _reload(monkeypatch, False)
+    assert v.MicroduckVelStandRlCfg.algorithm.symmetry_cfg is None               # default VelStand untouched

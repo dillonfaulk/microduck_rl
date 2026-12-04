@@ -103,6 +103,10 @@ def default_bc_cfg() -> dict:
         # FLAT walk anchor, which would otherwise clone 4250's ~12 mm swing back onto the steps.
         # None = off.
         "anchor_offflat_group": None,
+        # Rung 7 v2 (2026-12-04): instead of taking off-flat frames OFF the anchor (v1: lost straight
+        # walking / yaw, heading drift 8.5 -> 50 deg), keep them anchored at anchor_coef x this factor.
+        # None = v1 behaviour (fully masked).
+        "anchor_offflat_coef": None,
         # Teacher-side yaw remap (2026-10-12, branch improve_standup_velstand). The walk
         # anchor has a yaw dead zone (in place: fed 0.6 → 0.0 rad/s, 1.0 → ~0.25; walking
         # ≈ 0.6 × the command) and coef-1.0 BC copies it into every student. Unanchoring
@@ -349,7 +353,8 @@ class PpoWithExpertBc(PPO):
         offflat = torch.zeros_like(fallen)
         if cfg.get("anchor_offflat_group"):
             offflat = offflat_mask(obs_td, cfg["anchor_offflat_group"], fallen)
-            upright = upright & ~offflat
+            if cfg.get("anchor_offflat_coef") is None:
+                upright = upright & ~offflat          # v1: off the anchor entirely
         stats = {"expert_bc_offflat_frac": offflat.float().mean().item(), "expert_bc_fine_free_frac": fine_free.float().mean().item(),"expert_bc_fallen_frac": fallen.float().mean().item(), "expert_bc_anchor_frac": upright.float().mean().item(),
                  "expert_bc_body_teach_frac": body_teach.float().mean().item(),
                  "expert_bc_turn_free_frac": turn_free.float().mean().item()}
@@ -367,6 +372,8 @@ class PpoWithExpertBc(PPO):
         tilted = tilted[idx]
         weight = torch.where(fallen, torch.full_like(fallen, cfg["coef"], dtype=torch.float),
                              torch.full_like(fallen, cfg.get("anchor_coef", 0.0), dtype=torch.float))
+        if cfg.get("anchor_offflat_group") and cfg.get("anchor_offflat_coef") is not None:
+            weight = torch.where(~fallen & offflat[idx], weight * cfg["anchor_offflat_coef"], weight)
         with torch.no_grad():
             target = torch.zeros(idx.numel(), self.storage.actions.shape[-1], device=self.device)
             if fallen.any():

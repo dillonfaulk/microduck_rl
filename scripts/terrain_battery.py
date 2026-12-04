@@ -23,7 +23,6 @@ import json
 import math
 import os
 import sys
-from multiprocessing import Pool
 
 import numpy as np
 
@@ -163,6 +162,42 @@ def run(job):
             "dyaw_deg": round(dyaw, 1), "leg_dev_deg": leg_dev, "v_ach": round(v_ach, 3)}
 
 
+def run_jobs(jobs, workers, job_timeout=180.0, retries=2):
+    """Run every job in fresh spawn-context worker processes; a worker that dies or hangs only costs its
+    jobs a retry in a new pool. (2026-12-02: forked workers deadlocked -- 49 min at 0 % CPU; with spawn,
+    one run still hung and one hit a garbled foot_right mesh parse at worker start-up, file hash stable.
+    multiprocessing.Pool waits forever on a dead worker; ProcessPoolExecutor reports it.)"""
+    import multiprocessing as mp
+    from concurrent.futures import ProcessPoolExecutor, wait, FIRST_EXCEPTION
+    from concurrent.futures.process import BrokenProcessPool
+    results, todo = {}, list(range(len(jobs)))
+    for attempt in range(retries + 1):
+        if not todo:
+            break
+        ex = ProcessPoolExecutor(max_workers=workers, mp_context=mp.get_context("spawn"))
+        futs = {ex.submit(run, jobs[i]): i for i in todo}
+        deadline = job_timeout * (len(todo) / max(workers, 1) + 2)
+        done, pending = wait(futs, timeout=deadline)
+        failed = []
+        for f in done:
+            try:
+                results[futs[f]] = f.result()
+            except (BrokenProcessPool, Exception) as e:   # noqa: B014
+                failed.append((futs[f], repr(e)[:120]))
+        for f in pending:
+            failed.append((futs[f], "timeout"))
+        for proc in list(getattr(ex, "_processes", {}).values()):   # don't wait on a hung worker
+            proc.kill()
+        ex.shutdown(wait=False, cancel_futures=True)
+        todo = sorted(i for i, _ in failed)
+        if todo:
+            print(f"[terrain_battery] attempt {attempt + 1}: {len(todo)} jobs failed "
+                  f"(e.g. {failed[0][1]}); retrying in a fresh pool", flush=True)
+    if todo:
+        raise RuntimeError(f"{len(todo)} jobs failed after {retries + 1} attempts")
+    return [results[i] for i in range(len(jobs))]
+
+
 def summarize(rows, n):
     L = []
     med = lambda v: float(np.median(v)) if len(v) else float("nan")
@@ -242,11 +277,7 @@ if __name__ == "__main__":
             for kind in kinds:
                 for h in (Hs if kind in ("up", "down") else [0]):
                     jobs += [(onnx, kind, h, vx, b, ep) for ep in range(a.episodes)]
-    # spawn, not fork: a forked worker inherits the parent's MuJoCo/onnxruntime thread state and can
-    # deadlock (2026-12-02: a 12-worker run sat 49 min at 0 % CPU). A stall now fails loudly.
-    import multiprocessing as mp
-    with mp.get_context("spawn").Pool(a.workers) as pool:
-        rows = pool.map_async(run, jobs, chunksize=1).get(timeout=max(600, 6 * len(jobs)))
+    rows = run_jobs(jobs, a.workers)
     lines = [f"Rung 7 terrain battery: {a.onnx}", f"  {a.episodes} episodes per row; stand {STAND_S} s, walk {WALK_S} s (wz 0), stop {STOP_S} s; "
              f"edge {EDGE_X} m ahead; CPU MuJoCo + BAM, 1-step delay", ""] + summarize(rows, a.episodes)
     print("\n".join(lines))

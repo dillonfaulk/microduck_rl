@@ -492,7 +492,14 @@ FINETURN_ANCHOR_DEAD_BANDS = {"wz": (-0.12, 0.12), "vx": (-0.13, 0.145), "vy": (
 #   - The flat walk anchor (BC) is taken off non-flat tiles via the "bc_info" obs group (read by
 #     the BC pass only; actor/critic inputs unchanged, so 4250 resumes as-is).
 #   - foot_swing_height target stays 20 mm (terrain-relative ray sensor = the feet yardstick).
-RUNG7_ENABLED = os.environ.get("MICRODUCK_RUNG7", "0") == "1"
+RUNG7_ENABLED = os.environ.get("MICRODUCK_RUNG7", "0") in ("1", "2")
+# v2 (2026-12-04, MICRODUCK_RUNG7=2; Dillon approved): chunk 1 (v1) regressed -- heading drift on flat
+# 8.5 -> 50 deg, up-steps flat -- because (1) the off-flat mask took the walk anchor off 80 % of frames and
+# (2) mjlab's terrain_levels_vel demoted everything on 3 m tiles. v2 = restart from 4250 with the anchor
+# kept on off-flat frames at RUNG7_V2_OFFFLAT_ANCHOR_COEF x anchor_coef, and mdp.rung7_terrain_levels
+# (promote > 1.5 m walked, demote only on a fall or a stall). =1 reproduces v1.
+RUNG7_V2 = os.environ.get("MICRODUCK_RUNG7", "0") == "2"
+RUNG7_V2_OFFFLAT_ANCHOR_COEF = 0.25
 RUNG7_TILE_M = 3.0
 RUNG7_STEP_RANGE = (0.005, 0.020)      # stage 1: 5 -> 20 mm by difficulty row
 RUNG7_TREAD_M = 0.25
@@ -738,6 +745,11 @@ def _apply_rung7_terrain(cfg: ManagerBasedRlEnvCfg, play: bool) -> None:
     # (smoke spawn check 2026-12-02: up-stairs upright >5 mm in 30 % vs flat task 18 %).
     pr = cfg.events["reset_base"].params["pose_range"]
     pr["x"], pr["y"] = RUNG7_SPAWN_XY, RUNG7_SPAWN_XY
+    if RUNG7_V2:
+        cfg.curriculum["terrain_levels"] = CurriculumTermCfg(
+            func=microduck_mdp.rung7_terrain_levels,
+            params={"command_name": "twist", "promote_dist": RUNG7_TILE_M / 2},
+        )
     cfg.observations[RUNG7_BC_GROUP] = ObservationGroupCfg(
         terms={"off_flat": ObservationTermCfg(func=microduck_mdp.terrain_off_flat, params={"flat_col": 0})},
         concatenate_terms=True,
@@ -1177,6 +1189,7 @@ MicroduckVelStandRlCfg = RslRlOnPolicyRunnerCfg(
             **({"anchor_yaw_remap": ANCHOR_YAW_REMAP} if ENABLE_ANCHOR_YAW_REMAP else {}),
             **({"anchor_dead_bands": FINETURN_ANCHOR_DEAD_BANDS} if FINETURN_ENABLED else {}),
             **({"anchor_offflat_group": RUNG7_BC_GROUP} if RUNG7_ENABLED else {}),
+            **({"anchor_offflat_coef": RUNG7_V2_OFFFLAT_ANCHOR_COEF} if RUNG7_V2 else {}),
             **({"expert_mask_cols": TEACHER_MASK_COLS, "expert_mask_tilt_deg": TEACHER_MASK_TILT_DEG} if ENABLE_JOINT_MASKED_TEACHER else {}),
         } if ENABLE_EXPERT_BC else None,
     ),

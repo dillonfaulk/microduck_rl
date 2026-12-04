@@ -8824,3 +8824,45 @@ def terrain_off_flat(env: "ManagerBasedRlEnv", flat_col: int = 0) -> torch.Tenso
     if types is None or getattr(terrain, "terrain_origins", None) is None:
         return torch.zeros(env.num_envs, 1, device=env.device)
     return (types != flat_col).float().unsqueeze(-1).to(env.device)
+
+
+def rung7_terrain_levels(
+    env: "ManagerBasedRlEnv",
+    env_ids: torch.Tensor,
+    command_name: str = "twist",
+    promote_dist: float = 1.5,
+    stall_dist: float = 0.25,
+    stall_cmd: float = 0.1,
+    fallen_tilt_deg: float = 60.0,
+) -> dict[str, torch.Tensor]:
+    """Rung 7 v2 terrain curriculum (2026-12-04). mjlab's terrain_levels_vel demotes any env that walked
+    less than half of |cmd| x episode length -- on 3 m tiles with edge truncations that demoted
+    everything, flat tiles included (chunk 1: stairs_up level 2.4 -> 0.3, flat 2.5 -> 0.6), so 15-20 mm
+    steps were barely trained. Here:
+      promote: walked > promote_dist (half a 3 m tile) from the spawn, and not fallen;
+      demote : the episode ended fallen (a non-time-out termination, or trunk tilt > fallen_tilt_deg),
+               or it stalled (|cmd_xy| > stall_cmd but walked < stall_dist).
+    Envs that stood / turned in place on purpose (|cmd_xy| <= stall_cmd) stay where they are."""
+    terrain = env.scene.terrain
+    asset = env.scene["robot"]
+    ids = env_ids.long()
+    distance = torch.norm(asset.data.root_link_pos_w[ids, :2] - env.scene.env_origins[ids, :2], dim=1)
+    cmd = env.command_manager.get_command(command_name)
+    cmd_xy = torch.norm(cmd[ids, :2], dim=1)
+    up_z = -asset.data.projected_gravity_b[ids, 2]
+    fallen = up_z < math.cos(math.radians(fallen_tilt_deg))
+    term = getattr(env, "termination_manager", None)
+    if term is not None:
+        fallen = fallen | term.terminated[ids]
+    move_up = (distance > promote_dist) & ~fallen
+    move_down = (fallen | ((cmd_xy > stall_cmd) & (distance < stall_dist))) & ~move_up
+    terrain.update_env_origins(ids, move_up, move_down)
+    levels = terrain.terrain_levels.float()
+    out = {"mean": levels.mean(), "max": levels.max(),
+           "promoted": move_up.float().mean(), "demoted": move_down.float().mean()}
+    names = list(terrain.cfg.terrain_generator.sub_terrains.keys())
+    for i, n in enumerate(names):
+        mask = terrain.terrain_types == i
+        if mask.any():
+            out[n] = levels[mask].mean()
+    return out

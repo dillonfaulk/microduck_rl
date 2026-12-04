@@ -83,3 +83,65 @@ def test_terrain_off_flat():
     plane = SimpleNamespace(scene=SimpleNamespace(terrain=SimpleNamespace(terrain_types=None, terrain_origins=None)),
                             num_envs=3, device="cpu")
     assert mdp.terrain_off_flat(plane).shape == (3, 1) and mdp.terrain_off_flat(plane).sum() == 0
+
+
+def _reload_val(monkeypatch, val):
+    import mjlab_microduck.tasks.microduck_velstand_env_cfg as v
+    monkeypatch.setenv("MICRODUCK_RUNG7", val)
+    return importlib.reload(v)
+
+
+def test_v2_switch(monkeypatch):
+    try:
+        v = _reload_val(monkeypatch, "1")                              # v1 reproducible
+        assert v.RUNG7_ENABLED and not v.RUNG7_V2
+        assert v.MicroduckVelStandRlCfg.algorithm.bc_cfg.get("anchor_offflat_coef") is None
+        c1 = v.make_microduck_velstand_env_cfg(rough=True)
+        assert c1.curriculum["terrain_levels"].func.__name__ == "terrain_levels_vel"
+        v = _reload_val(monkeypatch, "2")
+        assert v.RUNG7_ENABLED and v.RUNG7_V2
+        bc = v.MicroduckVelStandRlCfg.algorithm.bc_cfg
+        assert bc["anchor_offflat_group"] == "bc_info" and bc["anchor_offflat_coef"] == 0.25
+        c2 = v.make_microduck_velstand_env_cfg(rough=True)
+        cur = c2.curriculum["terrain_levels"]
+        assert cur.func is mdp.rung7_terrain_levels and cur.params["promote_dist"] == 1.5
+        # everything else identical to v1
+        assert list(c2.sub_terrains if hasattr(c2, "sub_terrains") else c2.scene.terrain.terrain_generator.sub_terrains) == \
+            list(c1.scene.terrain.terrain_generator.sub_terrains)
+        for g in ("actor", "critic", "bc_info"):
+            assert _obs_terms(c2, g) == _obs_terms(c1, g)
+    finally:
+        _reload(monkeypatch, False)
+
+
+def test_rung7_terrain_levels_rule():
+    import math as _m
+    n = 6
+    # env: 0 walked far upright -> up; 1 walked far but fell -> down; 2 stalled with a command -> down;
+    #      3 stood still on a zero command -> stays; 4 short walk, small cmd -> stays; 5 terminated -> down
+    root = torch.tensor([[2.0, 0], [2.0, 0], [0.1, 0], [0.0, 0], [0.5, 0], [0.3, 0]])
+    tilt = torch.tensor([0, 90, 0, 0, 0, 0], dtype=torch.float)
+    pg = torch.stack([torch.zeros(n), torch.sin(torch.deg2rad(tilt)), -torch.cos(torch.deg2rad(tilt))], dim=1)
+    cmd = torch.tensor([[0.2, 0, 0], [0.2, 0, 0], [0.2, 0, 0], [0.0, 0, 0], [0.05, 0, 0], [0.2, 0, 0]])
+    calls = {}
+
+    class Terrain:
+        terrain_levels = torch.full((n,), 3)
+        terrain_types = torch.tensor([0, 1, 1, 2, 3, 1])
+        cfg = SimpleNamespace(terrain_generator=SimpleNamespace(sub_terrains={"flat": 0, "stairs_up": 0, "stairs_down": 0, "random_grid": 0}))
+
+        def update_env_origins(self, ids, up, down):
+            calls["up"], calls["down"] = up.tolist(), down.tolist()
+
+    robot = SimpleNamespace(data=SimpleNamespace(root_link_pos_w=torch.cat([root, torch.zeros(n, 1)], 1), projected_gravity_b=pg))
+    scene = {"robot": robot}
+    env = SimpleNamespace(
+        scene=SimpleNamespace(terrain=Terrain(), env_origins=torch.zeros(n, 3), __getitem__=None),
+        command_manager=SimpleNamespace(get_command=lambda name: cmd),
+        termination_manager=SimpleNamespace(terminated=torch.tensor([False, False, False, False, False, True])),
+    )
+    env.scene = type("S", (), {"terrain": Terrain(), "env_origins": torch.zeros(n, 3), "__getitem__": lambda self, k: scene[k]})()
+    out = mdp.rung7_terrain_levels(env, torch.arange(n))
+    assert calls["up"] == [True, False, False, False, False, False]
+    assert calls["down"] == [False, True, True, False, False, True]
+    assert "stairs_up" in out and "promoted" in out

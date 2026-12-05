@@ -1,0 +1,7 @@
+train PID 362897 Fri 04 Dec 2026 06:09:23 PM MST
+run logs/rsl_rl/velstand/2026-12-04_18-09-28_rung7v4_c1
+model_4375: up 73/15/7 down 240 field 80 falls 141 gotup 136 yaw cpu -0.099/-0.053 train -0.075/-0.034 flat_v 0.185 turns=1   => 112/140 pass
+model_4500: up 69/8/1 down 238 field 80 falls 158 gotup 158 yaw cpu -0.131/-0.127 train -0.101/-0.081 flat_v 0.180 turns=1   => 103/140 pass
+STOP RULE hit at model_4500 -> killing training PID 362897
+train exit Fri 04 Dec 2026 06:31:32 PM MST
+ALL_DONE

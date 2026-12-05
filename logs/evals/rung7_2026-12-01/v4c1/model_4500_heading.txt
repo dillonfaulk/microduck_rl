@@ -1,0 +1,5 @@
+Straight-walk yaw rate (rad/s, mean over walk 2-8 s), 40 decorrelated episodes per row (joint noise 0.03 rad, stand 1-3 s, random start yaw, gyro bias +-0.03); deg/6s = 6 s of that rate
+
+policy           vx   median               IQR left/right |med| deg/6s falls
+m               0.2   -0.131   [-0.142, -0.117]    0/40            44.9     0
+m               0.3   -0.127   [-0.139, -0.115]    0/40            43.7     0

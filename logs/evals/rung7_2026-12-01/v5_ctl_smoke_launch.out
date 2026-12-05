@@ -1,0 +1,9 @@
+v5 train exit 0 Sat 05 Dec 2026 12:43:36 PM MST
+v5 peak MiB: NVML library version: 595.112
+v5 model_4375: up 68/19/1 down 232 field 80 falls 154 gotup 152 yaw cpu -0.183/-0.106 train -0.076/-0.039 flat_v 0.185 turns=1   => 108/140 pass
+v5 model_4499: up 68/21/3 down 240 field 80 falls 144 gotup 141 yaw cpu +0.067/+0.073 train +0.037/+0.053 flat_v 0.196 turns=1   => 105/140 pass
+ctl train exit 0 Sat 05 Dec 2026 12:59:25 PM MST
+ctl peak MiB: NVML library version: 595.112
+ctl model_4375: up 72/20/5 down 240 field 80 falls 133 gotup 132 yaw cpu +0.002/+0.016 train -0.005/+0.016 flat_v 0.193 turns=0   => 105/140 pass
+ctl model_4499: up 70/8/4 down 240 field 79 falls 154 gotup 153 yaw cpu -0.037/-0.039 train -0.013/-0.001 flat_v 0.196 turns=0   => 108/140 pass
+ALL_DONE

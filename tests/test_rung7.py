@@ -227,3 +227,21 @@ def test_v5_and_flat_control(monkeypatch):
     finally:
         monkeypatch.delenv("MICRODUCK_RUNG7_FLAT", raising=False)
         _reload(monkeypatch, False)
+
+
+def test_rung7_only_terrain_type(monkeypatch):
+    try:
+        for only, want in (("stairs", ["flat", "stairs_up", "stairs_down"]), ("grid", ["flat", "random_grid"]),
+                           ("slope", ["flat", "pyramid_slope"])):
+            monkeypatch.setenv("MICRODUCK_RUNG7_ONLY", only)
+            v = _reload_val(monkeypatch, "5")
+            subs = v.make_microduck_velstand_env_cfg(rough=True).scene.terrain.terrain_generator.sub_terrains
+            assert list(subs) == want                                   # flat stays column 0
+            assert abs(sum(t.proportion for t in subs.values()) - 1.0) < 1e-9
+            assert v.MicroduckVelStandRlCfg.algorithm.bc_cfg["anchor_offflat_coef"] == 1.0   # v5 settings
+        monkeypatch.setenv("MICRODUCK_RUNG7_ONLY", "bogus")
+        with pytest.raises(ValueError):
+            _reload_val(monkeypatch, "5")
+    finally:
+        monkeypatch.delenv("MICRODUCK_RUNG7_ONLY", raising=False)
+        _reload(monkeypatch, False)

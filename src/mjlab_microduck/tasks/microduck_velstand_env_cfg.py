@@ -519,6 +519,13 @@ RUNG7_V5 = os.environ.get("MICRODUCK_RUNG7", "0") == "5"
 # never set, so the anchor is full strength everywhere in both). Turns too -> the drift comes from
 # fine-tuning VelStand at all, not from terrain.
 RUNG7_FLAT_CONTROL = os.environ.get("MICRODUCK_RUNG7_FLAT", "0") == "1"
+# Terrain-type isolation (2026-12-05, Dillon: option 1): v5 + flat control showed rough terrain itself drives
+# the straight-walk turn. MICRODUCK_RUNG7_ONLY=stairs|grid|slope keeps flat (column 0, 20 %) plus ONE rough
+# type (stairs = stairs_up + stairs_down) to find which one does it.
+RUNG7_ONLY = os.environ.get("MICRODUCK_RUNG7_ONLY", "")
+RUNG7_ONLY_TYPES = {"stairs": ("stairs_up", "stairs_down"), "grid": ("random_grid",), "slope": ("pyramid_slope",)}
+if RUNG7_ONLY and RUNG7_ONLY not in RUNG7_ONLY_TYPES:
+    raise ValueError(f"MICRODUCK_RUNG7_ONLY must be one of {sorted(RUNG7_ONLY_TYPES)}, got {RUNG7_ONLY!r}")
 RUNG7_V2_OFFFLAT_ANCHOR_COEF = 0.25
 RUNG7_TILE_M = 3.0
 RUNG7_STEP_RANGE = (0.005, 0.020)      # stage 1: 5 -> 20 mm by difficulty row
@@ -759,6 +766,13 @@ def _apply_rung7_terrain(cfg: ManagerBasedRlEnvCfg, play: bool) -> None:
     if RUNG7_FLAT_CONTROL:
         import mjlab.terrains as terrain_gen
         gen.sub_terrains = {"flat": terrain_gen.BoxFlatTerrainCfg(proportion=1.0)}
+    elif RUNG7_ONLY:
+        keep = RUNG7_ONLY_TYPES[RUNG7_ONLY]
+        subs = {"flat": gen.sub_terrains["flat"]}                 # column 0 stays flat (terrain_off_flat)
+        for k in keep:
+            subs[k] = gen.sub_terrains[k]
+            subs[k].proportion = 0.8 / len(keep)
+        gen.sub_terrains = subs
     if play:
         gen.curriculum = False
     cfg.scene.terrain.terrain_generator = gen

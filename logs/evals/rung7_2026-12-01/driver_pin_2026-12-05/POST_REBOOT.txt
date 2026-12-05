@@ -1,0 +1,33 @@
+== post-reboot check Sat Dec  5 02:30:47 PM MST 2026  (up since 2026-12-05 14:24:34)
+-- 1. driver
+kernel module: 595.112.07
+0, NVIDIA GeForce RTX 5060 Ti, 595.112.07, 605 MiB
+1, NVIDIA GeForce RTX 5060 Ti, 595.112.07, 176 MiB
+-- 2. pytorch
+cuda available True | device NVIDIA GeForce RTX 5060 Ti
+matmul ok True
+-- 3. mujoco warp env (64 envs, 50 steps, no training)
+warp env stepped ok, qpos finite: True
+-- 4. held packages
+libnvidia-cfg1-595
+libnvidia-common-595
+libnvidia-compute-595
+libnvidia-decode-595
+libnvidia-egl-wayland1
+libnvidia-encode-595
+libnvidia-extra-595
+libnvidia-fbc1-595
+libnvidia-gl-595
+nvidia-compute-utils-595
+nvidia-dkms-595-open
+nvidia-driver-595-open
+nvidia-firmware-580-server-580.178.04
+nvidia-firmware-595-595.112.07
+nvidia-kernel-common-595
+nvidia-kernel-source-595-open
+nvidia-prime
+nvidia-settings
+nvidia-utils-595
+(19 held)
+-- 5. checkpoints / logs vs pre-reboot snapshot
+all 70 files identical

@@ -1,0 +1,13 @@
+stairs train exit 0 Sat Dec  5 02:44:00 PM MST 2026
+stairs peak MiB: 0, 10928 MiB
+stairs model_4375: up 59/10/1 down 238 field 80 falls 170 gotup 169 yaw cpu -0.142/-0.124 train -0.062/-0.070 flat_v 0.196 turns=1   => 108/140 pass
+stairs model_4499: up 66/11/0 down 240 field 79 falls 155 gotup 153 yaw cpu +0.013/-0.025 train +0.032/+0.055 flat_v 0.192 turns=1   => 107/140 pass
+grid train exit 0 Sat Dec  5 03:01:48 PM MST 2026
+grid peak MiB: 0, 10883 MiB
+grid model_4375: up 60/11/4 down 240 field 80 falls 161 gotup 161 yaw cpu -0.005/-0.042 train +0.039/+0.053 flat_v 0.181 turns=1   => 114/140 pass
+grid model_4499: up 71/11/0 down 240 field 80 falls 150 gotup 147 yaw cpu -0.012/+0.027 train -0.033/+0.018 flat_v 0.188 turns=0   => 105/140 pass
+slope train exit 0 Sat Dec  5 03:26:17 PM MST 2026
+slope peak MiB: 0, 10708 MiB
+slope model_4375: up 65/7/3 down 239 field 80 falls 161 gotup 160 yaw cpu -0.044/-0.003 train -0.084/-0.035 flat_v 0.208 turns=1   => 107/140 pass
+slope model_4499: up 60/22/0 down 240 field 80 falls 150 gotup 150 yaw cpu -0.077/-0.132 train -0.030/-0.039 flat_v 0.194 turns=1   => 104/140 pass
+ALL_DONE

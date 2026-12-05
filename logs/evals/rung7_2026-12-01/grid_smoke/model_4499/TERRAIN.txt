@@ -1,0 +1,179 @@
+Rung 7 terrain battery: logs/rsl_rl/velstand/2026-12-05_14-51-24_rung7grid_smoke/2026-12-05_14-51-24_rung7grid_smoke_model_4499.onnx
+  20 episodes per row; decorrelated starts (joint noise 0.03 rad, stand 1.0-3.0 s, flat rows random heading); stand-then walk 6.0 s (wz 0), stop 1.0 s; edge 0.2 m ahead; CPU MuJoCo + BAM, 1-step delay
+
+row                vx bias  crossed falls up/fell stubs spin max |dyaw| med/p90 legs max  v ach
+flat             0.20  off   20/20      0   0/0       0      2.3    6.2/8.6         4.9  0.187
+flat             0.20   on   20/20      0   0/0       0      2.4    4.7/16.9        5.0  0.188
+flat             0.30  off   20/20      0   0/0       0      2.4    3.4/5.8         5.5  0.280
+flat             0.30   on   20/20      0   0/0       0      2.4    4.6/10.5        7.4  0.280
+up 10 mm         0.20  off   18/20      1   1/1      10      6.0   23.5/67.6        6.9  0.163
+up 10 mm         0.20   on   13/20      2   2/2       7      6.4   28.9/77.7       22.5  0.159
+up 10 mm         0.30  off   20/20      0   0/0       0      5.7   27.1/39.6        6.8  0.246
+up 10 mm         0.30   on   20/20      0   0/0       0      5.8   26.3/50.8        6.8  0.256
+up 15 mm         0.20  off    2/20     18  18/18     16      7.0   38.7/44.6        4.3  0.147
+up 15 mm         0.20   on    0/20     20  20/20     18      0.0    nan/nan         nan    nan
+up 15 mm         0.30  off    3/20     16  16/16      8     10.6   56.2/110.6       3.4  0.173
+up 15 mm         0.30   on    6/20     14  14/14     11      6.0   44.9/60.8        4.3  0.238
+up 20 mm         0.20  off    0/20     20  20/20     16      0.0    nan/nan         nan    nan
+up 20 mm         0.20   on    0/20     19  17/19     16      7.5   37.2/37.2       59.4  0.047
+up 20 mm         0.30  off    0/20     20  20/20     14      0.0    nan/nan         nan    nan
+up 20 mm         0.30   on    0/20     20  19/20     14      0.0    nan/nan         nan    nan
+down 10 mm       0.20  off   20/20      0   0/0       0      3.6    4.0/6.7         4.9  0.194
+down 10 mm       0.20   on   20/20      0   0/0       0      3.2    3.5/8.7         5.3  0.193
+down 10 mm       0.30  off   20/20      0   0/0       0      4.0    7.0/12.9        7.6  0.285
+down 10 mm       0.30   on   20/20      0   0/0       0      4.2    6.0/12.0        7.0  0.283
+down 15 mm       0.20  off   20/20      0   0/0       0      5.2    5.5/11.5        5.1  0.196
+down 15 mm       0.20   on   20/20      0   0/0       0      3.8    4.5/11.7        5.3  0.196
+down 15 mm       0.30  off   20/20      0   0/0       0      4.5    4.5/10.4        6.9  0.281
+down 15 mm       0.30   on   20/20      0   0/0       0      4.7    5.9/18.0        6.2  0.283
+down 20 mm       0.20  off   20/20      0   0/0       0      4.6    7.1/10.9        4.8  0.195
+down 20 mm       0.20   on   20/20      0   0/0       1      5.1    5.7/15.9        5.0  0.193
+down 20 mm       0.30  off   20/20      0   0/0       0      5.3    2.5/8.0         7.4  0.284
+down 20 mm       0.30   on   20/20      0   0/0       0      5.6    4.8/15.6        6.8  0.285
+field            0.20  off   20/20      0   0/0       0      2.4    7.8/13.7       10.9  0.184
+field            0.20   on   20/20      0   0/0       0      3.9    7.5/15.1       14.8  0.188
+field            0.30  off   20/20      0   0/0       0      3.9    9.4/17.8       12.7  0.274
+field            0.30   on   20/20      0   0/0       0      3.4   15.9/25.8        6.7  0.271
+
+STAGE-1 BARS (1-6, 8; bar 7 = non-foot contact is the fall rule; 9-11 run separately)
+  FAIL  1 up 10 mm vx 0.2 bias False: crossed >= 20
+  PASS  4 up 10 mm vx 0.2 bias False: every fall got up (1/1)
+  PASS  5 up 10 mm vx 0.2 bias False: spin <= 10.7 (6.0)
+  FAIL  6 up 10 mm vx 0.2 bias False: |dyaw| med <= flat+5, p90 <= flat+10 (23.5/67.6 vs flat 6.2/8.6)
+  PASS  8 up 10 mm vx 0.2 bias False: legs <= 10 deg off HOME (6.9)
+  FAIL  1 up 10 mm vx 0.2 bias True: crossed >= 20
+  PASS  4 up 10 mm vx 0.2 bias True: every fall got up (2/2)
+  PASS  5 up 10 mm vx 0.2 bias True: spin <= 10.7 (6.4)
+  FAIL  6 up 10 mm vx 0.2 bias True: |dyaw| med <= flat+5, p90 <= flat+10 (28.9/77.7 vs flat 4.7/16.9)
+  FAIL  8 up 10 mm vx 0.2 bias True: legs <= 10 deg off HOME (22.5)
+  PASS  1 up 10 mm vx 0.3 bias False: crossed >= 20
+  PASS  4 up 10 mm vx 0.3 bias False: every fall got up (0/0)
+  PASS  5 up 10 mm vx 0.3 bias False: spin <= 10.7 (5.7)
+  FAIL  6 up 10 mm vx 0.3 bias False: |dyaw| med <= flat+5, p90 <= flat+10 (27.1/39.6 vs flat 3.4/5.8)
+  PASS  8 up 10 mm vx 0.3 bias False: legs <= 10 deg off HOME (6.8)
+  PASS  1 up 10 mm vx 0.3 bias True: crossed >= 20
+  PASS  4 up 10 mm vx 0.3 bias True: every fall got up (0/0)
+  PASS  5 up 10 mm vx 0.3 bias True: spin <= 10.7 (5.8)
+  FAIL  6 up 10 mm vx 0.3 bias True: |dyaw| med <= flat+5, p90 <= flat+10 (26.3/50.8 vs flat 4.6/10.5)
+  PASS  8 up 10 mm vx 0.3 bias True: legs <= 10 deg off HOME (6.8)
+  FAIL  1 up 15 mm vx 0.2 bias False: crossed >= 19
+  PASS  4 up 15 mm vx 0.2 bias False: every fall got up (18/18)
+  PASS  5 up 15 mm vx 0.2 bias False: spin <= 10.7 (7.0)
+  FAIL  6 up 15 mm vx 0.2 bias False: |dyaw| med <= flat+5, p90 <= flat+10 (38.7/44.6 vs flat 6.2/8.6)
+  PASS  8 up 15 mm vx 0.2 bias False: legs <= 10 deg off HOME (4.3)
+  FAIL  1 up 15 mm vx 0.2 bias True: crossed >= 19
+  PASS  4 up 15 mm vx 0.2 bias True: every fall got up (20/20)
+  PASS  5 up 15 mm vx 0.2 bias True: spin <= 10.7 (0.0)
+  FAIL  6 up 15 mm vx 0.2 bias True: |dyaw| med <= flat+5, p90 <= flat+10 (nan/nan vs flat 4.7/16.9)
+  FAIL  8 up 15 mm vx 0.2 bias True: legs <= 10 deg off HOME (nan)
+  FAIL  1 up 15 mm vx 0.3 bias False: crossed >= 19
+  PASS  4 up 15 mm vx 0.3 bias False: every fall got up (16/16)
+  PASS  5 up 15 mm vx 0.3 bias False: spin <= 10.7 (10.6)
+  FAIL  6 up 15 mm vx 0.3 bias False: |dyaw| med <= flat+5, p90 <= flat+10 (56.2/110.6 vs flat 3.4/5.8)
+  PASS  8 up 15 mm vx 0.3 bias False: legs <= 10 deg off HOME (3.4)
+  FAIL  1 up 15 mm vx 0.3 bias True: crossed >= 19
+  PASS  4 up 15 mm vx 0.3 bias True: every fall got up (14/14)
+  PASS  5 up 15 mm vx 0.3 bias True: spin <= 10.7 (6.0)
+  FAIL  6 up 15 mm vx 0.3 bias True: |dyaw| med <= flat+5, p90 <= flat+10 (44.9/60.8 vs flat 4.6/10.5)
+  PASS  8 up 15 mm vx 0.3 bias True: legs <= 10 deg off HOME (4.3)
+  FAIL  1 up 20 mm vx 0.2 bias False: crossed >= 18
+  PASS  4 up 20 mm vx 0.2 bias False: every fall got up (20/20)
+  PASS  5 up 20 mm vx 0.2 bias False: spin <= 10.7 (0.0)
+  FAIL  6 up 20 mm vx 0.2 bias False: |dyaw| med <= flat+5, p90 <= flat+10 (nan/nan vs flat 6.2/8.6)
+  FAIL  8 up 20 mm vx 0.2 bias False: legs <= 10 deg off HOME (nan)
+  FAIL  1 up 20 mm vx 0.2 bias True: crossed >= 18
+  FAIL  4 up 20 mm vx 0.2 bias True: every fall got up (17/19)
+  PASS  5 up 20 mm vx 0.2 bias True: spin <= 10.7 (7.5)
+  FAIL  6 up 20 mm vx 0.2 bias True: |dyaw| med <= flat+5, p90 <= flat+10 (37.2/37.2 vs flat 4.7/16.9)
+  FAIL  8 up 20 mm vx 0.2 bias True: legs <= 10 deg off HOME (59.4)
+  FAIL  1 up 20 mm vx 0.3 bias False: crossed >= 18
+  PASS  4 up 20 mm vx 0.3 bias False: every fall got up (20/20)
+  PASS  5 up 20 mm vx 0.3 bias False: spin <= 10.7 (0.0)
+  FAIL  6 up 20 mm vx 0.3 bias False: |dyaw| med <= flat+5, p90 <= flat+10 (nan/nan vs flat 3.4/5.8)
+  FAIL  8 up 20 mm vx 0.3 bias False: legs <= 10 deg off HOME (nan)
+  FAIL  1 up 20 mm vx 0.3 bias True: crossed >= 18
+  FAIL  4 up 20 mm vx 0.3 bias True: every fall got up (19/20)
+  PASS  5 up 20 mm vx 0.3 bias True: spin <= 10.7 (0.0)
+  FAIL  6 up 20 mm vx 0.3 bias True: |dyaw| med <= flat+5, p90 <= flat+10 (nan/nan vs flat 4.6/10.5)
+  FAIL  8 up 20 mm vx 0.3 bias True: legs <= 10 deg off HOME (nan)
+  PASS  2 down 10 mm vx 0.2 bias False: crossed >= 20
+  PASS  4 down 10 mm vx 0.2 bias False: every fall got up (0/0)
+  PASS  5 down 10 mm vx 0.2 bias False: spin <= 10.7 (3.6)
+  PASS  6 down 10 mm vx 0.2 bias False: |dyaw| med <= flat+5, p90 <= flat+10 (4.0/6.7 vs flat 6.2/8.6)
+  PASS  8 down 10 mm vx 0.2 bias False: legs <= 10 deg off HOME (4.9)
+  PASS  2 down 10 mm vx 0.2 bias True: crossed >= 20
+  PASS  4 down 10 mm vx 0.2 bias True: every fall got up (0/0)
+  PASS  5 down 10 mm vx 0.2 bias True: spin <= 10.7 (3.2)
+  PASS  6 down 10 mm vx 0.2 bias True: |dyaw| med <= flat+5, p90 <= flat+10 (3.5/8.7 vs flat 4.7/16.9)
+  PASS  8 down 10 mm vx 0.2 bias True: legs <= 10 deg off HOME (5.3)
+  PASS  2 down 10 mm vx 0.3 bias False: crossed >= 20
+  PASS  4 down 10 mm vx 0.3 bias False: every fall got up (0/0)
+  PASS  5 down 10 mm vx 0.3 bias False: spin <= 10.7 (4.0)
+  PASS  6 down 10 mm vx 0.3 bias False: |dyaw| med <= flat+5, p90 <= flat+10 (7.0/12.9 vs flat 3.4/5.8)
+  PASS  8 down 10 mm vx 0.3 bias False: legs <= 10 deg off HOME (7.6)
+  PASS  2 down 10 mm vx 0.3 bias True: crossed >= 20
+  PASS  4 down 10 mm vx 0.3 bias True: every fall got up (0/0)
+  PASS  5 down 10 mm vx 0.3 bias True: spin <= 10.7 (4.2)
+  PASS  6 down 10 mm vx 0.3 bias True: |dyaw| med <= flat+5, p90 <= flat+10 (6.0/12.0 vs flat 4.6/10.5)
+  PASS  8 down 10 mm vx 0.3 bias True: legs <= 10 deg off HOME (7.0)
+  PASS  2 down 15 mm vx 0.2 bias False: crossed >= 20
+  PASS  4 down 15 mm vx 0.2 bias False: every fall got up (0/0)
+  PASS  5 down 15 mm vx 0.2 bias False: spin <= 10.7 (5.2)
+  PASS  6 down 15 mm vx 0.2 bias False: |dyaw| med <= flat+5, p90 <= flat+10 (5.5/11.5 vs flat 6.2/8.6)
+  PASS  8 down 15 mm vx 0.2 bias False: legs <= 10 deg off HOME (5.1)
+  PASS  2 down 15 mm vx 0.2 bias True: crossed >= 20
+  PASS  4 down 15 mm vx 0.2 bias True: every fall got up (0/0)
+  PASS  5 down 15 mm vx 0.2 bias True: spin <= 10.7 (3.8)
+  PASS  6 down 15 mm vx 0.2 bias True: |dyaw| med <= flat+5, p90 <= flat+10 (4.5/11.7 vs flat 4.7/16.9)
+  PASS  8 down 15 mm vx 0.2 bias True: legs <= 10 deg off HOME (5.3)
+  PASS  2 down 15 mm vx 0.3 bias False: crossed >= 20
+  PASS  4 down 15 mm vx 0.3 bias False: every fall got up (0/0)
+  PASS  5 down 15 mm vx 0.3 bias False: spin <= 10.7 (4.5)
+  PASS  6 down 15 mm vx 0.3 bias False: |dyaw| med <= flat+5, p90 <= flat+10 (4.5/10.4 vs flat 3.4/5.8)
+  PASS  8 down 15 mm vx 0.3 bias False: legs <= 10 deg off HOME (6.9)
+  PASS  2 down 15 mm vx 0.3 bias True: crossed >= 20
+  PASS  4 down 15 mm vx 0.3 bias True: every fall got up (0/0)
+  PASS  5 down 15 mm vx 0.3 bias True: spin <= 10.7 (4.7)
+  PASS  6 down 15 mm vx 0.3 bias True: |dyaw| med <= flat+5, p90 <= flat+10 (5.9/18.0 vs flat 4.6/10.5)
+  PASS  8 down 15 mm vx 0.3 bias True: legs <= 10 deg off HOME (6.2)
+  PASS  2 down 20 mm vx 0.2 bias False: crossed >= 20
+  PASS  4 down 20 mm vx 0.2 bias False: every fall got up (0/0)
+  PASS  5 down 20 mm vx 0.2 bias False: spin <= 10.7 (4.6)
+  PASS  6 down 20 mm vx 0.2 bias False: |dyaw| med <= flat+5, p90 <= flat+10 (7.1/10.9 vs flat 6.2/8.6)
+  PASS  8 down 20 mm vx 0.2 bias False: legs <= 10 deg off HOME (4.8)
+  PASS  2 down 20 mm vx 0.2 bias True: crossed >= 20
+  PASS  4 down 20 mm vx 0.2 bias True: every fall got up (0/0)
+  PASS  5 down 20 mm vx 0.2 bias True: spin <= 10.7 (5.1)
+  PASS  6 down 20 mm vx 0.2 bias True: |dyaw| med <= flat+5, p90 <= flat+10 (5.7/15.9 vs flat 4.7/16.9)
+  PASS  8 down 20 mm vx 0.2 bias True: legs <= 10 deg off HOME (5.0)
+  PASS  2 down 20 mm vx 0.3 bias False: crossed >= 20
+  PASS  4 down 20 mm vx 0.3 bias False: every fall got up (0/0)
+  PASS  5 down 20 mm vx 0.3 bias False: spin <= 10.7 (5.3)
+  PASS  6 down 20 mm vx 0.3 bias False: |dyaw| med <= flat+5, p90 <= flat+10 (2.5/8.0 vs flat 3.4/5.8)
+  PASS  8 down 20 mm vx 0.3 bias False: legs <= 10 deg off HOME (7.4)
+  PASS  2 down 20 mm vx 0.3 bias True: crossed >= 20
+  PASS  4 down 20 mm vx 0.3 bias True: every fall got up (0/0)
+  PASS  5 down 20 mm vx 0.3 bias True: spin <= 10.7 (5.6)
+  PASS  6 down 20 mm vx 0.3 bias True: |dyaw| med <= flat+5, p90 <= flat+10 (4.8/15.6 vs flat 4.6/10.5)
+  PASS  8 down 20 mm vx 0.3 bias True: legs <= 10 deg off HOME (6.8)
+  PASS  3 field vx 0.2 bias False: >= 20 and speed within 15% of flat (0.184 vs 0.187)
+  PASS  4 field vx 0.2 bias False: every fall got up (0/0)
+  PASS  5 field vx 0.2 bias False: spin <= 10.7 (2.4)
+  PASS  6 field vx 0.2 bias False: |dyaw| med <= flat+5, p90 <= flat+10 (7.8/13.7 vs flat 6.2/8.6)
+  FAIL  8 field vx 0.2 bias False: legs <= 10 deg off HOME (10.9)
+  PASS  3 field vx 0.2 bias True: >= 20 and speed within 15% of flat (0.188 vs 0.188)
+  PASS  4 field vx 0.2 bias True: every fall got up (0/0)
+  PASS  5 field vx 0.2 bias True: spin <= 10.7 (3.9)
+  PASS  6 field vx 0.2 bias True: |dyaw| med <= flat+5, p90 <= flat+10 (7.5/15.1 vs flat 4.7/16.9)
+  FAIL  8 field vx 0.2 bias True: legs <= 10 deg off HOME (14.8)
+  PASS  3 field vx 0.3 bias False: >= 20 and speed within 15% of flat (0.274 vs 0.280)
+  PASS  4 field vx 0.3 bias False: every fall got up (0/0)
+  PASS  5 field vx 0.3 bias False: spin <= 10.7 (3.9)
+  FAIL  6 field vx 0.3 bias False: |dyaw| med <= flat+5, p90 <= flat+10 (9.4/17.8 vs flat 3.4/5.8)
+  FAIL  8 field vx 0.3 bias False: legs <= 10 deg off HOME (12.7)
+  PASS  3 field vx 0.3 bias True: >= 20 and speed within 15% of flat (0.271 vs 0.280)
+  PASS  4 field vx 0.3 bias True: every fall got up (0/0)
+  PASS  5 field vx 0.3 bias True: spin <= 10.7 (3.4)
+  FAIL  6 field vx 0.3 bias True: |dyaw| med <= flat+5, p90 <= flat+10 (15.9/25.8 vs flat 4.6/10.5)
+  PASS  8 field vx 0.3 bias True: legs <= 10 deg off HOME (6.7)
+  => 105/140 pass

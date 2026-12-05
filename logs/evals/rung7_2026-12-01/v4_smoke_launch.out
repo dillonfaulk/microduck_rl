@@ -1,0 +1,15 @@
+v2 smoke exit 0 Fri 04 Dec 2026 05:35:31 PM MST
+peak MiB: 0, 11310 MiB
+max abs diff vs PyTorch over 300 obs: 9.54e-07
+battery exit 0 model_4375
+max abs diff vs PyTorch over 300 obs: 1.19e-06
+battery exit 0 model_4499
+training-sim straight walk: logs/rsl_rl/velstand/2026-11-22_19-47-54_headjamB/model_4250.pt
+(+0.10, +0.00, +0.00)      (+0.007, +0.002, +0.014)   9/20  0
+(+0.20, +0.00, +0.00)      (+0.208, +0.005, +0.043)   12/20  0
+(+0.25, +0.00, +0.00)      (+0.263, +0.008, +0.044)   7/20  1
+training-sim straight walk: logs/rsl_rl/velstand/2026-12-04_17-21-14_rung7v4_smoke/model_4499.pt
+(+0.10, +0.00, +0.00)      (+0.015, +0.002, +0.006)   7/20  0
+(+0.20, +0.00, +0.00)      (+0.214, +0.009, -0.005)   3/20  0
+(+0.25, +0.00, +0.00)      (+0.251, +0.004, +0.022)   6/20  0
+ALL_DONE

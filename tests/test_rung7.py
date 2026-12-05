@@ -164,3 +164,44 @@ def test_v3_symmetry_switch(monkeypatch):
         _reload(monkeypatch, False)
     v = _reload(monkeypatch, False)
     assert v.MicroduckVelStandRlCfg.algorithm.symmetry_cfg is None               # default VelStand untouched
+
+
+def test_v4_heading_hold_switch(monkeypatch):
+    try:
+        v = _reload_val(monkeypatch, "4")
+        assert v.RUNG7_V2 and v.RUNG7_HEADING_HOLD and not v.RUNG7_SYMMETRY
+        assert v.MicroduckVelStandRlCfg.algorithm.symmetry_cfg is None
+        c = v.make_microduck_velstand_env_cfg(rough=True)
+        t = c.rewards["heading_hold"]
+        assert t.func is mdp.heading_hold_penalty and t.weight == -4.0
+        assert c.curriculum["terrain_levels"].func is mdp.rung7_terrain_levels
+        v = _reload_val(monkeypatch, "2")
+        assert "heading_hold" not in v.make_microduck_velstand_env_cfg(rough=True).rewards   # v2 unchanged
+    finally:
+        _reload(monkeypatch, False)
+
+
+def test_heading_hold_charges_dc_turn_not_sway():
+    import math as _m
+    n = 4
+    # env 0: walking straight, steady +0.1 rad/s turn -> charged ~0.1
+    # env 1: walking straight, +-0.3 rad/s stride sway (period 0.5 s), zero mean -> ~0
+    # env 2: commanded to TURN (wz 0.5) -> never charged
+    # env 3: standing (zero command) -> never charged
+    cmd = torch.tensor([[0.2, 0, 0], [0.2, 0, 0], [0.2, 0, 0.5], [0.0, 0, 0]])
+    data = SimpleNamespace(root_link_ang_vel_b=torch.zeros(n, 3),
+                           projected_gravity_b=torch.tensor([[0.0, 0, -1.0]] * n))
+    env = SimpleNamespace(step_dt=0.02, episode_length_buf=torch.full((n,), 5),
+                          command_manager=SimpleNamespace(get_command=lambda name: cmd))
+    env.scene = type("S", (), {"__getitem__": lambda self, k: SimpleNamespace(data=data)})()
+    out = None
+    for k in range(200):                      # 4 s
+        t = k * 0.02
+        data.root_link_ang_vel_b[:, 2] = torch.tensor([0.1, 0.3 * _m.sin(2 * _m.pi * t / 0.5), 0.5, 0.1])
+        out = mdp.heading_hold_penalty(env)
+    assert abs(out[0].item() - 0.1) < 0.01
+    assert out[1].item() < 0.03                # sway averaged out
+    assert out[2].item() == 0.0 and out[3].item() == 0.0
+    env.episode_length_buf[:] = 0              # reset clears the average
+    data.root_link_ang_vel_b[:, 2] = 0.0
+    assert mdp.heading_hold_penalty(env)[0].item() == 0.0

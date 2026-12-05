@@ -8866,3 +8866,36 @@ def rung7_terrain_levels(
         if mask.any():
             out[n] = levels[mask].mean()
     return out
+
+
+def heading_hold_penalty(
+    env: "ManagerBasedRlEnv",
+    command_name: str = "twist",
+    tau_s: float = 1.0,
+    wz_cmd_eps: float = 0.05,
+    min_lin_cmd: float = 0.05,
+    max_tilt_deg: float = 30.0,
+    asset_cfg: SceneEntityCfg = _DEFAULT_ASSET_CFG,
+) -> torch.Tensor:
+    """Rung 7 v4 (2026-12-04): |EMA(yaw rate)| while commanded to WALK STRAIGHT (|wz_cmd| < wz_cmd_eps,
+    |v_xy_cmd| > min_lin_cmd) and upright; use with a NEGATIVE weight.
+
+    Why: rung 7 v1-v3 walked straight with a steady one-way turn (training sim, vx 0.2 wz 0: 4250 +0.014,
+    v2 5249 +0.106, v3 4499 +0.080 rad/s) whose sign flipped between checkpoints. The yaw rewards barely
+    price it (0.1 rad/s keeps 98 % of track_angular_velocity std 0.71 and 92 % of track_yaw_fine std 0.35:
+    Gaussians are flat near zero); in 4250 the full-strength walk anchor held it. A LINEAR penalty has a
+    gradient at small errors. The EMA averages out the normal per-step yaw sway so only the DC turn is
+    charged: 4250 walking at 0.2-0.3 m/s sways wz std 0.35 rad/s at 2-7 Hz; tau 1.0 s leaves ~0.017 of
+    it charged vs 0.1 for a 0.1 rad/s DC turn (tau 0.5 s: 0.034)."""
+    asset = env.scene[asset_cfg.name]
+    wz = asset.data.root_link_ang_vel_b[:, 2]
+    if not hasattr(env, "_heading_hold_ema"):
+        env._heading_hold_ema = torch.zeros_like(wz)
+    fresh = env.episode_length_buf <= 1
+    env._heading_hold_ema[fresh] = 0.0
+    alpha = min(1.0, float(env.step_dt) / max(tau_s, 1e-6))
+    env._heading_hold_ema = (1.0 - alpha) * env._heading_hold_ema + alpha * torch.nan_to_num(wz)
+    cmd = env.command_manager.get_command(command_name)
+    straight = (cmd[:, 2].abs() < wz_cmd_eps) & (torch.norm(cmd[:, :2], dim=1) > min_lin_cmd)
+    up = -asset.data.projected_gravity_b[:, 2] > math.cos(math.radians(max_tilt_deg))
+    return env._heading_hold_ema.abs() * (straight & up).float()

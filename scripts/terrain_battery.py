@@ -33,6 +33,7 @@ ROBOT_DIR = os.path.join(REPO, "src/mjlab_microduck/robot/microduck")
 EDGE_X = 0.20
 FOOT_GEOMS = ("left_foot_collision", "right_foot_collision")
 WALK_S, STOP_S, STAND_S, GETUP_S = 6.0, 1.0, 1.5, 8.0
+STAND_RANGE, JOINT_NOISE = (1.0, 3.0), 0.03        # decorrelated starts (STAND_S kept for the header)
 BARS_UP = {10: 49, 15: 47, 20: 45}                 # of 50, scaled to --episodes
 
 
@@ -104,15 +105,21 @@ def run(job):
     step = mj.mj_name2id(m, mj.mjtObj.mjOBJ_GEOM, "step")
     sites = [mj.mj_name2id(m, mj.mjtObj.mjOBJ_SITE, s) for s in ("left_foot", "right_foot")]
 
-    yaw0 = math.radians(rng.uniform(-5, 5))
+    # DECORRELATED starts (2026-12-04): the sim is deterministic, so +-5 deg / 5 cm alone made a row's
+    # episodes ~one rollout repeated. Every episode also gets joint start noise N(0, 0.03 rad) and a random
+    # stand time (gait phase at the walk command); flat rows walk in a random direction.
+    yaw0 = math.radians(rng.uniform(-180, 180) if kind == "flat" else rng.uniform(-5, 5))   # field patch lies along +x
     sim.reset(rng.uniform(-0.05, 0.0), 0.0, yaw0)
+    for q in p.joint_qpos_indices:
+        sim.data.qpos[q] += rng.normal(0.0, JOINT_NOISE)
+    stand_s = rng.uniform(*STAND_RANGE)
     if kind == "down":
         sim.data.qpos[sim.qa + 2] += h
     elif kind == "field":
         sim.data.qpos[sim.qa + 2] += 0.010
     mj.mj_forward(m, sim.data)
     sim.set_twist((0.0, 0.0, 0.0))
-    while sim.t < STAND_S - 1e-9:
+    while sim.t < stand_s - 1e-9:
         sim.step()
     (x_s, y_s, yaw_s), _, _ = sim.pose()
     sim.set_twist((vx, 0.0, 0.0))
@@ -278,7 +285,7 @@ if __name__ == "__main__":
                 for h in (Hs if kind in ("up", "down") else [0]):
                     jobs += [(onnx, kind, h, vx, b, ep) for ep in range(a.episodes)]
     rows = run_jobs(jobs, a.workers)
-    lines = [f"Rung 7 terrain battery: {a.onnx}", f"  {a.episodes} episodes per row; stand {STAND_S} s, walk {WALK_S} s (wz 0), stop {STOP_S} s; "
+    lines = [f"Rung 7 terrain battery: {a.onnx}", f"  {a.episodes} episodes per row; decorrelated starts (joint noise {JOINT_NOISE} rad, stand {STAND_RANGE[0]}-{STAND_RANGE[1]} s, flat rows random heading); stand-then walk {WALK_S} s (wz 0), stop {STOP_S} s; "
              f"edge {EDGE_X} m ahead; CPU MuJoCo + BAM, 1-step delay", ""] + summarize(rows, a.episodes)
     print("\n".join(lines))
     if a.out:

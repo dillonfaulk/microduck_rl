@@ -62,10 +62,12 @@ if __name__ == "__main__":
     ap.add_argument("pols", nargs="+")
     ap.add_argument("--n", type=int, default=40)
     ap.add_argument("--out", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "HEADING_PROBE.txt"))
+    ap.add_argument("--json", default=None, help="also write {name: {vx: median wz}} here")
     a = ap.parse_args()
     L = [f"Straight-walk yaw rate (rad/s, mean over walk 2-8 s), {a.n} decorrelated episodes per row "
          f"(joint noise 0.03 rad, stand 1-3 s, random start yaw, gyro bias +-0.03); deg/6s = 6 s of that rate", ""]
     L.append(f"{'policy':14s} {'vx':>4s} {'median':>8s} {'IQR':>17s} {'left/right':>10s} {'|med| deg/6s':>12s} {'falls':>5s}")
+    med = {}
     for spec in a.pols:
         name, onnx = spec.split("=", 1)
         onnx = os.path.abspath(onnx)
@@ -75,8 +77,12 @@ if __name__ == "__main__":
         for vx in (0.2, 0.3):
             w = np.array([r["wz"] for r in rows if r["vx"] == vx and r["wz"] is not None])
             q1, q3 = np.percentile(w, [25, 75])
+            med.setdefault(name, {})[str(vx)] = float(np.median(w))
             L.append(f"{name:14s} {vx:>4.1f} {np.median(w):>+8.3f}   [{q1:+.3f}, {q3:+.3f}] {int((w > 0).sum()):>4d}/{int((w < 0).sum()):<5d} "
                      f"{abs(np.degrees(np.median(w)) * 6):>12.1f} {sum(r['fell'] for r in rows if r['vx'] == vx):>5d}")
         print(L[-2]); print(L[-1], flush=True)
     open(a.out, "w").write("\n".join(L) + "\n")
+    if a.json:
+        import json
+        json.dump(med, open(a.json, "w"))
     print("\n".join(L))

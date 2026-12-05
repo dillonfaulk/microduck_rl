@@ -205,3 +205,25 @@ def test_heading_hold_charges_dc_turn_not_sway():
     env.episode_length_buf[:] = 0              # reset clears the average
     data.root_link_ang_vel_b[:, 2] = 0.0
     assert mdp.heading_hold_penalty(env)[0].item() == 0.0
+
+
+def test_v5_and_flat_control(monkeypatch):
+    try:
+        v = _reload_val(monkeypatch, "5")
+        assert v.RUNG7_V5 and v.RUNG7_HEADING_HOLD and not v.RUNG7_SYMMETRY and not v.RUNG7_FLAT_CONTROL
+        bc = v.MicroduckVelStandRlCfg.algorithm.bc_cfg
+        assert bc["anchor_offflat_group"] == "bc_info" and bc["anchor_offflat_coef"] == 1.0
+        c = v.make_microduck_velstand_env_cfg(rough=True)
+        assert "heading_hold" in c.rewards and c.curriculum["terrain_levels"].func is mdp.rung7_terrain_levels
+        assert len(c.scene.terrain.terrain_generator.sub_terrains) == 5
+        monkeypatch.setenv("MICRODUCK_RUNG7_FLAT", "1")
+        v = _reload_val(monkeypatch, "5")
+        c = v.make_microduck_velstand_env_cfg(rough=True)
+        assert list(c.scene.terrain.terrain_generator.sub_terrains) == ["flat"]
+        assert "heading_hold" in c.rewards and v.MicroduckVelStandRlCfg.algorithm.bc_cfg["anchor_offflat_coef"] == 1.0
+        monkeypatch.delenv("MICRODUCK_RUNG7_FLAT")
+        v = _reload_val(monkeypatch, "4")
+        assert v.MicroduckVelStandRlCfg.algorithm.bc_cfg["anchor_offflat_coef"] == 0.25          # v4 unchanged
+    finally:
+        monkeypatch.delenv("MICRODUCK_RUNG7_FLAT", raising=False)
+        _reload(monkeypatch, False)

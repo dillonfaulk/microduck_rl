@@ -492,13 +492,13 @@ FINETURN_ANCHOR_DEAD_BANDS = {"wz": (-0.12, 0.12), "vx": (-0.13, 0.145), "vy": (
 #   - The flat walk anchor (BC) is taken off non-flat tiles via the "bc_info" obs group (read by
 #     the BC pass only; actor/critic inputs unchanged, so 4250 resumes as-is).
 #   - foot_swing_height target stays 20 mm (terrain-relative ray sensor = the feet yardstick).
-RUNG7_ENABLED = os.environ.get("MICRODUCK_RUNG7", "0") in ("1", "2", "3", "4")
+RUNG7_ENABLED = os.environ.get("MICRODUCK_RUNG7", "0") in ("1", "2", "3", "4", "5")
 # v2 (2026-12-04, MICRODUCK_RUNG7=2; Dillon approved): chunk 1 (v1) regressed -- heading drift on flat
 # 8.5 -> 50 deg, up-steps flat -- because (1) the off-flat mask took the walk anchor off 80 % of frames and
 # (2) mjlab's terrain_levels_vel demoted everything on 3 m tiles. v2 = restart from 4250 with the anchor
 # kept on off-flat frames at RUNG7_V2_OFFFLAT_ANCHOR_COEF x anchor_coef, and mdp.rung7_terrain_levels
 # (promote > 1.5 m walked, demote only on a fall or a stall). =1 reproduces v1.
-RUNG7_V2 = os.environ.get("MICRODUCK_RUNG7", "0") in ("2", "3", "4")
+RUNG7_V2 = os.environ.get("MICRODUCK_RUNG7", "0") in ("2", "3", "4", "5")
 # v3 (2026-12-04, MICRODUCK_RUNG7=3; Dillon approved): v2 + the bilateral mirror loss (symmetry.SYMMETRY_CFG,
 # coeff 0.5 -- the one OmniHop trained with). v2 chunk 1: every straight-walk episode of a checkpoint turned
 # the SAME way (20/20) and the sign flipped between checkpoints (+22/+15/-25/+49 deg; 4250 ~0) = a left/right
@@ -508,8 +508,17 @@ RUNG7_SYMMETRY = os.environ.get("MICRODUCK_RUNG7", "0") == "3"
 # |EMA_1s(yaw rate)| while commanded straight and upright), symmetry OFF (v3: no measurable benefit). v3
 # smoke + training-sim check: the straight-walk turn is real (v2 5249 +0.106 rad/s) and the Gaussian yaw
 # rewards barely price it. Weight: 0.1 rad/s DC turn costs 0.4/step-weight, ~5x what track_yaw_fine charges.
-RUNG7_HEADING_HOLD = os.environ.get("MICRODUCK_RUNG7", "0") == "4"
+RUNG7_HEADING_HOLD = os.environ.get("MICRODUCK_RUNG7", "0") in ("4", "5")
 RUNG7_HEADING_HOLD_WEIGHT = -4.0
+# v5 (2026-12-05, MICRODUCK_RUNG7=5; Dillon approved): v4 with the walk anchor at FULL strength on rough tiles
+# (off-flat coef 0.25 -> 1.0), one variable. v1-v4: every variant that weakened the anchor on rough tiles
+# turned within 125-250 its (v4 chunk: -0.10 rad/s both sims despite heading_hold costing -0.34/episode).
+# Question: does the anchor hold the walk straight while the terrain still teaches higher steps?
+RUNG7_V5 = os.environ.get("MICRODUCK_RUNG7", "0") == "5"
+# Control (MICRODUCK_RUNG7_FLAT=1 with =5): the same fine-tune with EVERY tile flat (the off-flat flag is then
+# never set, so the anchor is full strength everywhere in both). Turns too -> the drift comes from
+# fine-tuning VelStand at all, not from terrain.
+RUNG7_FLAT_CONTROL = os.environ.get("MICRODUCK_RUNG7_FLAT", "0") == "1"
 RUNG7_V2_OFFFLAT_ANCHOR_COEF = 0.25
 RUNG7_TILE_M = 3.0
 RUNG7_STEP_RANGE = (0.005, 0.020)      # stage 1: 5 -> 20 mm by difficulty row
@@ -747,6 +756,9 @@ def _apply_rung7_terrain(cfg: ManagerBasedRlEnvCfg, play: bool) -> None:
     from mjlab.managers import ObservationGroupCfg, ObservationTermCfg
 
     gen = rung7_terrains_cfg()
+    if RUNG7_FLAT_CONTROL:
+        import mjlab.terrains as terrain_gen
+        gen.sub_terrains = {"flat": terrain_gen.BoxFlatTerrainCfg(proportion=1.0)}
     if play:
         gen.curriculum = False
     cfg.scene.terrain.terrain_generator = gen
@@ -1205,7 +1217,7 @@ MicroduckVelStandRlCfg = RslRlOnPolicyRunnerCfg(
             **({"anchor_yaw_remap": ANCHOR_YAW_REMAP} if ENABLE_ANCHOR_YAW_REMAP else {}),
             **({"anchor_dead_bands": FINETURN_ANCHOR_DEAD_BANDS} if FINETURN_ENABLED else {}),
             **({"anchor_offflat_group": RUNG7_BC_GROUP} if RUNG7_ENABLED else {}),
-            **({"anchor_offflat_coef": RUNG7_V2_OFFFLAT_ANCHOR_COEF} if RUNG7_V2 else {}),
+            **({"anchor_offflat_coef": 1.0 if RUNG7_V5 else RUNG7_V2_OFFFLAT_ANCHOR_COEF} if RUNG7_V2 else {}),
             **({"expert_mask_cols": TEACHER_MASK_COLS, "expert_mask_tilt_deg": TEACHER_MASK_TILT_DEG} if ENABLE_JOINT_MASKED_TEACHER else {}),
         } if ENABLE_EXPERT_BC else None,
     ),

@@ -77,6 +77,16 @@ def load_bam_model(kp_fw: float, vin: float, max_current):
 
 def load_mujoco_with_bam(xml_path: str, bam_model, timestep: float, vin_drop_gain, vin_min):
     """Load the scene and hand every non-passive actuator to bam.mujoco.MujocoController.
+    (File-path wrapper around load_mujoco_with_bam_spec; unchanged behaviour.)"""
+    return load_mujoco_with_bam_spec(mujoco.MjSpec.from_file(xml_path), bam_model, timestep, vin_drop_gain, vin_min)
+
+
+def load_mujoco_with_bam_spec(spec, bam_model, timestep: float, vin_drop_gain, vin_min, body_prefixes=None):
+    """BAM-convert an MjSpec and build its controller(s).
+
+    body_prefixes=None: ONE MujocoController over every non-passive actuator (the single-robot path).
+    body_prefixes=("d0_", "d1_", ...) (rung 8 multi-body worlds): one controller PER BODY over that body's
+    actuators, returned as a list in prefix order; an actuator matching no prefix raises.
 
     Mirrors bam.mjlab.BamActuator.edit_spec (what warp does at training time):
     position actuators -> torque motors with the voltage-bounded forcerange,
@@ -90,7 +100,6 @@ def load_mujoco_with_bam(xml_path: str, bam_model, timestep: float, vin_drop_gai
     R = bam_model.R.value
     force_limit = bam_model.actuator.vin * kt / R
 
-    spec = mujoco.MjSpec.from_file(xml_path)
     names = []
     for act in spec.actuators:
         tgt = act.target
@@ -114,8 +123,17 @@ def load_mujoco_with_bam(xml_path: str, bam_model, timestep: float, vin_drop_gai
     model = spec.compile()
     model.opt.timestep = timestep
     data = mujoco.MjData(model)
-    bam_ctrl = MujocoController(bam_model, names, model, data,
-                                vin_drop_gain=vin_drop_gain, vin_min=vin_min)
+    if body_prefixes is None:
+        bam_ctrl = MujocoController(bam_model, names, model, data,
+                                    vin_drop_gain=vin_drop_gain, vin_min=vin_min)
+    else:
+        groups = [[n for n in names if n.startswith(p)] for p in body_prefixes]
+        stray = set(names) - {n for g in groups for n in g}
+        if stray or any(not g for g in groups):
+            raise KeyError(f"actuators not matching body prefixes {body_prefixes}: {sorted(stray)}; "
+                           f"per-prefix counts {[len(g) for g in groups]}")
+        bam_ctrl = [MujocoController(bam_model, g, model, data, vin_drop_gain=vin_drop_gain, vin_min=vin_min)
+                    for g in groups]
     print(f"BAM {BAM_MODEL} actuators on {len(names)} joints: kt={kt:.4f} R={R:.4f} "
           f"vin={bam_model.actuator.vin:.2f}V kp_fw={bam_model.actuator.kp:.0f} "
           f"vin_drop_gain={vin_drop_gain} vin_min={vin_min} "
@@ -237,8 +255,13 @@ class PolicyInference:
                  sitstand_onnx_path=None,
                  kick_left_onnx_path=None, kick_right_onnx_path=None,
                  roulade_onnx_path=None,
-                 kick_duration=3.0, roulade_duration=2.0):
+                 kick_duration=3.0, roulade_duration=2.0, body_prefix=""):
         self.bam_ctrl = bam_ctrl  # bam.mujoco.MujocoController (None = legacy position actuators)
+        # Multi-body worlds (rung 8, 2026-12-12): body_prefix scopes every name lookup, joint index and
+        # actuator write to ONE attached robot (e.g. "d1_"). "" (default) = the single-robot behaviour,
+        # line for line. With a prefix, a missing name RAISES: mj_name2id returns -1, which would
+        # silently index the last element.
+        self.body_prefix = body_prefix
         self.model = model
         self.data = data
         self.action_scale = action_scale
@@ -385,12 +408,15 @@ class PolicyInference:
         self.output_name = self.ort_session.get_outputs()[0].name
 
         # Get sensor IDs and body IDs
-        self.imu_ang_vel_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_SENSOR, "imu_ang_vel")
-        self.trunk_base_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "trunk_base")
+        self.imu_ang_vel_id = self._id(mujoco.mjtObj.mjOBJ_SENSOR, "imu_ang_vel")
+        self.trunk_base_id = self._id(mujoco.mjtObj.mjOBJ_BODY, "trunk_base")
+        if not body_prefix and self.trunk_base_id < 0 and any(
+                (model.body(b).name or "").endswith("trunk_base") for b in range(model.nbody)):
+            raise KeyError("multi-body world (prefixed trunk_base bodies): PolicyInference needs body_prefix")
 
         # Trunk freejoint qpos address (needed to place the ball in the robot's
         # yaw frame) and optional ball freejoint (present in scene_ball.xml).
-        _trunk_jid = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, "trunk_base_freejoint")
+        _trunk_jid = self._id(mujoco.mjtObj.mjOBJ_JOINT, "trunk_base_freejoint")
         self._trunk_qpos_adr = int(model.jnt_qposadr[_trunk_jid])
         _ball_jid = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, "ball_free")
         if _ball_jid >= 0:
@@ -405,17 +431,23 @@ class PolicyInference:
         print(f"Body IDs:")
         print(f"  trunk_base: id={self.trunk_base_id}")
 
-        # Joint information
-        self.n_joints = model.nu
+        # Joint information. With a body prefix, only that body's actuators (in model order).
+        if body_prefix:
+            self.actuator_ids = [i for i in range(model.nu) if (model.actuator(i).name or "").startswith(body_prefix)]
+            if not self.actuator_ids:
+                raise KeyError(f"no actuators with prefix {body_prefix!r} in the model")
+        else:
+            self.actuator_ids = list(range(model.nu))
+        self.n_joints = len(self.actuator_ids)
 
         # For robots with passive/interspersed joints (e.g. roller skates), the actuated
         # joints are not contiguous in qpos/qvel. Compute the correct indices from the
         # actuator transmission joint IDs so extraction works for any joint ordering.
         self.joint_qpos_indices = [
-            int(model.jnt_qposadr[model.actuator_trnid[i, 0]]) for i in range(model.nu)
+            int(model.jnt_qposadr[model.actuator_trnid[i, 0]]) for i in self.actuator_ids
         ]
         self.joint_qvel_indices = [
-            int(model.jnt_dofadr[model.actuator_trnid[i, 0]]) for i in range(model.nu)
+            int(model.jnt_dofadr[model.actuator_trnid[i, 0]]) for i in self.actuator_ids
         ]
 
         # Default pose for the policy (flexed legs)
@@ -640,9 +672,17 @@ class PolicyInference:
         t = np.cross(xyz, vec) * 2
         return vec - w * t + np.cross(xyz, t)
 
+    def _id(self, objtype, name, required=True):
+        """mj_name2id scoped to this body. Unprefixed (single robot): unchanged behaviour (may be -1).
+        Prefixed: a missing name raises instead of resolving to -1."""
+        i = mujoco.mj_name2id(self.model, objtype, self.body_prefix + name)
+        if i < 0 and self.body_prefix and required:
+            raise KeyError(f"{self.body_prefix + name!r} ({objtype}) not in the model")
+        return i
+
     def get_raw_accelerometer(self):
         """Get raw accelerometer reading from MuJoCo sensor."""
-        sensor_id = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_SENSOR, "imu_accel")
+        sensor_id = self._id(mujoco.mjtObj.mjOBJ_SENSOR, "imu_accel", required=False)
         if sensor_id < 0:
             raise ValueError("Sensor 'imu_accel' not found in model")
 
@@ -921,6 +961,8 @@ class PolicyInference:
                 self.neck_clip_count = getattr(self, "neck_clip_count", 0) + 1
         if self.bam_ctrl is not None:
             self.bam_ctrl.q_target[:] = target_positions
+        elif self.body_prefix:
+            self.data.ctrl[self.actuator_ids] = target_positions
         else:
             self.data.ctrl[:] = target_positions
 

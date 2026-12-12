@@ -34,6 +34,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 KICK_R = os.path.join(REPO, "logs/rsl_rl/ball_kick_v3_right/2026-11-22_14-22-48_v3_right_ft/v3_right_ft_model_1875.onnx")
+KICK_L = os.path.join(REPO, "logs/rsl_rl/ball_kick_v2_left/2026-11-13_19-50-52_v2_left_chunk1/2026-11-13_19-50-52_v2_left_chunk1_model_500.onnx")
+FOOT = os.environ.get("RUNG8_SMOKE_FOOT", "right")   # left = BallKick v2 left model_500 (--calib v3 carries its v2 calibration)
 PRECISION = os.path.join(REPO, "logs/rsl_rl/precision_step_v2/2026-11-13_16-23-21_v2_chunk1/2026-11-13_16-23-21_v2_chunk1_model_2500.onnx")
 BALL_DECEL = 0.03
 TARGET_AHEAD = 0.20          # provisional receive-zone centre: 0.2 m in front of the receiver's trunk
@@ -55,7 +57,7 @@ def _world():
         with contextlib.redirect_stdout(io.StringIO()):
             w = dw.DuoWorld(2)
         km.apply_calibration("v3")
-        _W.update(w=w, km=km, kick=ort.InferenceSession(KICK_R), prec=ort.InferenceSession(PRECISION),
+        _W.update(w=w, km=km, kick=ort.InferenceSession(KICK_R if FOOT == "right" else KICK_L), prec=ort.InferenceSession(PRECISION),
                   drag=pl.BallDrag(w, BALL_DECEL))
     return _W["w"], _W["km"], _W["kick"], _W["prec"], _W["drag"]
 
@@ -98,10 +100,10 @@ def run(job):
         R.reset(*r_xy, r_yaw)
     w.place_ball(*ball0)
     w.reset_clock()
-    km.set_feet(K, "right")
+    km.set_feet(K, FOOT)
     kh = math.atan2(*(T - ball0)[::-1])
     log = RunLog(echo=False)
-    m = km.Mission(K, kick, kh, log, foot="right", precision_session=prec)
+    m = km.Mission(K, kick, kh, log, foot=FOOT, precision_session=prec)
     r_geoms = R.geoms
     falls = {0: None, 1: None}
     dd_contacts, ball_r_contact = 0, None
@@ -216,13 +218,19 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--episodes", type=int, default=20)
     ap.add_argument("--workers", type=int, default=12)
-    ap.add_argument("--out", default=os.path.join(REPO, "logs/evals/rung8_2026-12-12/stage1_ab_smoke"))
+    ap.add_argument("--foot", choices=("right", "left"), default="right")
+    ap.add_argument("--out", default=None)
     a = ap.parse_args()
+    os.environ["RUNG8_SMOKE_FOOT"] = a.foot          # spawn workers re-import this module and read it
+    global FOOT
+    FOOT = a.foot
+    a.out = a.out or os.path.join(REPO, "logs/evals/rung8_2026-12-12", "stage1_ab_smoke" + ("" if a.foot == "right" else "_left"))
     jobs = [(row, D, ep) for row in ("a", "b") for D in (1.0, 1.5) for ep in range(a.episodes)]
     with ProcessPoolExecutor(a.workers, mp_context=mp.get_context("spawn")) as ex:
         rows = list(ex.map(run, jobs, chunksize=2, timeout=3600))
-    lines = ["Rung 8 Stage 1 a-b SMOKE (unscored): two clones, frozen stack (VelStand 4250, PrecisionStep v2, BallKick v3 "
-             "right --calib v3), GT, ball drag 0.03 m/s^2, CPU MuJoCo + BAM",
+    kick_name = "BallKick v3 right" if FOOT == "right" else "BallKick v2 left model_500"
+    lines = [f"Rung 8 Stage 1 a-b SMOKE (unscored), {FOOT} foot: two clones, frozen stack (VelStand 4250, PrecisionStep v2, "
+             f"{kick_name}, --calib v3), GT, ball drag 0.03 m/s^2, CPU MuJoCo + BAM",
              f"  {a.episodes} episodes per row/distance; provisional target {TARGET_AHEAD} m in front of the receiver; "
              f"ball {BALL_AHEAD} m in front of the kicker; randomized sep +-{SEP_NOISE}, lateral +-{LAT_NOISE} m, "
              f"heading +-{math.degrees(HEAD_NOISE):.0f} deg; first kicker alternates", ""] + summarize(rows)

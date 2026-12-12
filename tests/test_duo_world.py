@@ -85,3 +85,24 @@ def test_clone_matches_single_duck():
         qb = s.data.qpos[[s.qa + i for i in range(7)] + s.policy.joint_qpos_indices]
         dq = max(dq, float(np.max(np.abs(qa - qb))))
     assert dq < 1e-6, dq
+
+
+def test_chain_target_and_lineup_geometry(world):
+    """rung8_chain: T = 0.2 m in front of the receiver, capped at 0.85 m from the ball (Dillon decision 3); the
+    owner's line-up spot is km.Mission's own first waypoint (stance - LINE_UP_M on the AIM line)."""
+    import kick_mission as km
+    import rung8_chain as rc
+    km.apply_calibration("v3")
+    ball = np.array([0.0, 0.0])
+    T, step = rc.target_for(np.array([1.0, 0.0]), ball)            # 1.0 m: plain 0.2 m in front, no step-up
+    assert np.allclose(T, [0.8, 0.0]) and step < 1e-9
+    T, step = rc.target_for(np.array([1.5, 0.0]), ball)            # 1.5 m: capped at 0.85 m, receiver steps up
+    assert np.allclose(T, [0.85, 0.0]) and abs(step - 0.45) < 1e-9
+    lu, kh = rc.lineup_point(km, ball, np.array([0.8, 0.3]))
+    from goto_point import RunLog
+    b0 = world.bodies[0]
+    km.set_feet(b0, "right")
+    m = km.Mission(b0, None, math.atan2(0.3, 0.8), RunLog(echo=False), foot="right")
+    assert abs(m.kh - kh) < 1e-12                                  # aim heading incl. the --calib v3 offset
+    want = m.stance_point(ball) - km.LINE_UP_M * np.array([math.cos(m.kh), math.sin(m.kh)])
+    assert np.allclose(lu, want)

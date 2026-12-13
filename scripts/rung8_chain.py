@@ -48,7 +48,10 @@ PRECISION = os.path.join(REPO, "logs/rsl_rl/precision_step_v2/2026-11-13_16-23-2
 FOOT = "right"
 BALL_DECEL = 0.03
 ZONE_R, SPEED_CAP = 0.075, 0.25            # Dillon 2026-12-12
-TARGET_AHEAD, TARGET_MAX_FROM_BALL = 0.20, 0.85
+# target cap: 0.85 m (decision 3, the scored 2026-12-12 batteries); 0.70 m for the 1.5 m re-run (closeout brief
+# 2026-12-12). Env var so spawn workers (which re-import this module) see the same value.
+TARGET_AHEAD = 0.20
+TARGET_MAX_FROM_BALL = float(os.environ.get("RUNG8_TARGET_CAP", "0.85"))
 CLOCK_S, EPISODE_CAP_S, CHAIN_GOAL = 15.0, 180.0, 10
 FLIGHT_MAX_S, REST_V, REST_HOLD_S = 12.0, 0.005, 0.5
 FIELD = 2.0                                  # 4 m field: ball out beyond +-2 m
@@ -429,19 +432,24 @@ def main():
     ap.add_argument("--out", default=None)
     ap.add_argument("--viewer", action="store_true")
     ap.add_argument("--seed-ep", type=int, default=0)
+    ap.add_argument("--target-cap", type=float, default=0.85, help="max target distance from the ball (m)")
     ap.add_argument("--seed-base", type=int, default=100,
                     help="first episode seed; episodes 0-3 were used to develop the supervisor, so scoring starts at 100")
     a = ap.parse_args()
+    global TARGET_MAX_FROM_BALL
+    os.environ["RUNG8_TARGET_CAP"] = str(a.target_cap)
+    TARGET_MAX_FROM_BALL = a.target_cap
     if a.viewer:
         return run_viewer(a)
-    out = a.out or os.path.join(REPO, "logs/evals/rung8_2026-12-12", f"stage1_chain_{a.dist:.1f}m")
+    out = a.out or os.path.join(REPO, "logs/evals/rung8_2026-12-12", f"stage1_chain_{a.dist:.1f}m"
+                                + ("" if a.target_cap == 0.85 else f"_cap{a.target_cap:.2f}"))
     jobs = [(a.dist, a.seed_base + ep) for ep in range(a.episodes)]
     t0 = time.time()
     with ProcessPoolExecutor(a.workers, mp_context=mp.get_context("spawn")) as ex:
         rows = list(ex.map(run, jobs, timeout=7200))
     lines = [f"Rung 8 Stage 1 SCORED chain battery, {a.dist} m: two clones, frozen stack (VelStand 4250 + neck clip, "
              f"PrecisionStep v2, BallKick v3 right --calib v3), GT, ball drag 0.03 m/s^2, CPU MuJoCo + BAM",
-             f"  zone r {ZONE_R * 1000:.0f} mm around T (0.2 m in front of the receiver, <= 0.85 m from the ball, fixed at strike); "
+             f"  zone r {ZONE_R * 1000:.0f} mm around T (0.2 m in front of the receiver, <= {TARGET_MAX_FROM_BALL:.2f} m from the ball, fixed at strike); "
              f"cap {SPEED_CAP} m/s at entry; clock {CLOCK_S:.0f} s from entry; episode cap {EPISODE_CAP_S:.0f} s; "
              f"randomized sep +-{SEP_NOISE}, lateral +-{LAT_NOISE} m, headings +-{math.degrees(HEAD_NOISE):.0f} deg "
              f"({time.time() - t0:.0f} s wall)",

@@ -176,6 +176,12 @@ class DuoWorld:
                 spec, bam_model, PHYS_DT, 0.1, ip.BAM_VIN_MIN, body_prefixes=self.prefixes)
         if train_solver:
             _apply_train_solver(self.model)
+        # Render statistics: each BAM MujocoController calls mj_setConst, which recomputes extent/center from the
+        # goals parked at +-50 m (extent ~100 m -> blocky black shadow squares in the viewer; the GoalKick render
+        # lesson, km.setup_goal). Restore the scene file's pinned <statistic>. Render-only: the solver uses
+        # meaninertia, not extent/center.
+        pinned = mujoco.MjSpec.from_file(WORLD_XML).stat
+        self.model.stat.extent, self.model.stat.center[:] = pinned.extent, pinned.center
         j = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_JOINT, "ball_free")
         if j < 0:
             raise KeyError("ball_free not in the duo world")

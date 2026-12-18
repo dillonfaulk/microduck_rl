@@ -1,4 +1,4 @@
-"""Rung 8 Stage 2 (2026-12-17): a LOOSE ball, two exact clones, a task-level script supervisor that decides who
+"""Rung 8 Stage 2 (2026-12-17; support spot + counting LOCKED by Dillon 2026-12-17): a LOOSE ball, two exact clones, a task-level script supervisor that decides who
 chases, who supports, and what happens when one falls.
 
 Brief: A2A microduck-rung8-stage2-brief-draft-2026-12-15.md (bars locked by Dillon 2026-12-17; the support-spot
@@ -497,9 +497,21 @@ def summarize(rows):
     st = sum(r["role_ticks"]["support"] for r in rows)
     si = sum(r["role_ticks"]["support_in_tol"] for r in rows)
     mins = [r["support_min_to_chaser_m"] for r in rows if r["support_min_to_chaser_m"] is not None]
-    L.append(f"  support spacing (PROPOSED spot): within {SUPPORT_TOL} m of the spot {100 * si / max(st, 1):.1f} % of support time "
-             f"(bar >= 80 %); closest approach to the chaser min {min(mins, default=float('nan')):.2f} m, per-episode median "
-             f"{med(mins):.2f} m (bar: never < {CHASER_KEEP} m)")
+    L.append(f"  support spacing (spot LOCKED 2026-12-17; clock from role assignment, transit counts): within {SUPPORT_TOL} m "
+             f"of the spot {100 * si / max(st, 1):.1f} % of support time ({si * DT:.0f} of {st * DT:.0f} s)   (bar >= 80 %)")
+    # 0.4 m keep-out with Dillon's WIDE transfer exception (2026-12-17): from a role change (cost flip or transfer)
+    # until the new chaser's possession starts, approaches are excepted
+    breach, excused = [], []
+    for r in rows:
+        changes = [e["t"] for e in r["events"] if (e["ev"] == "FLIP" and e["frm"] is not None) or e["ev"] == "TRANSFER"]
+        poss = [e["t"] for e in r["events"] if e["ev"] == "POSSESSION"]
+        wins = [(c, min([p for p in poss if p >= c], default=float("inf"))) for c in changes]
+        for x in r["close_to_chaser"]:
+            (excused if any(a <= x["t"] <= b for a, b in wins) else breach).append((r["ep"], x["t"], x["d"]))
+    L.append(f"  0.4 m chaser keep-out: closest approach overall {min(mins, default=float('nan')):.2f} m (per-episode median "
+             f"{med(mins):.2f} m); ticks under {CHASER_KEEP} m outside the transfer exception: {len(breach)} in "
+             f"{len({b[0] for b in breach})} episodes {sorted({b[0] for b in breach})} (bar: zero); inside it (excused): "
+             f"{len(excused)} ticks in {len({b[0] for b in excused})} episodes")
     sa = sum(r["role_ticks"]["support_after_reach"] for r in rows)
     sai = sum(r["role_ticks"]["support_after_reach_in_tol"] for r in rows)
     L.append(f"    of which walking to the spot (support role entered, spot not yet reached): {100 * (st - sa) / max(st, 1):.1f} % "
@@ -556,7 +568,7 @@ def main():
     lines = [f"Rung 8 Stage 2 loose-ball battery: two clones, frozen stack (VelStand 4250 + neck clip, PrecisionStep v2, "
              f"BallKick v3 right --calib v3), GT, CPU MuJoCo + BAM; seeds {eps[0]}..{eps[-1]} ({time.time() - t0:.0f} s wall)",
              f"  supervisor: cost = dist + {BEARING_W} m/rad x bearing; margin {MARGIN_M} m, dwell {DWELL_S} s, decide every "
-             f"{DECIDE_DT} s; support spot PROPOSED: {SUPPORT_R} m from the ball on the supporter's own bearing, "
+             f"{DECIDE_DT} s; support spot (LOCKED): {SUPPORT_R} m from the ball on the supporter's own bearing, "
              f"hysteresis {SUPPORT_MOVE} m", ""] + summarize(rows)
     print("\n".join(lines))
     os.makedirs(out, exist_ok=True)

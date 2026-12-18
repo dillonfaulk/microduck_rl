@@ -1,0 +1,36 @@
+Rung 8 Stage 2 loose-ball battery: two clones, frozen stack (VelStand 4250 + neck clip, PrecisionStep v2, BallKick v3 right --calib v3), GT, CPU MuJoCo + BAM; seeds 100..119 (40 s wall)
+  supervisor: cost = dist + 0.12 m/rad x bearing; margin 0.25 m, dwell 3.0 s, decide every 0.2 s; support spot (LOCKED): 0.93 m from the ball on the supporter's own bearing, hysteresis 0.15 m
+
+  assignment decisions: 1227 (140 forced: one duck down)
+  oracle agreement on non-override decisions: 992/999 = 99.3 %   (bar >= 90 %)
+  margin/dwell overrides (own line, not errors): 88; of these the oracle sided with the held chaser 86
+  role flips per episode (cost flips + transfers): median 1.0; cost flips only: median 0.0, max 1   (bar: median <= 2)
+  cost flips inside the 3 s dwell window (verified from events): 0 []
+  both-chase time (both under chase roles): 0.0 s of 335 s = 0.00 %   (bar < 5 %); physical, both standing ducks closing on the ball > 0.05 m/s: 5.1 %
+  support spacing (spot LOCKED 2026-12-17; clock from role assignment, transit counts): within 0.25 m of the spot 77.5 % of support time (239 of 308 s)   (bar >= 80 %)
+  0.4 m chaser keep-out: closest approach overall 0.16 m (per-episode median 0.60 m); ticks under 0.4 m outside the transfer exception: 0 in 0 episodes [] (bar: zero); inside it (excused): 59 ticks in 1 episodes
+    of which walking to the spot (support role entered, spot not yet reached): 21.3 % of support time; once the spot is reached, within 0.25 m 98.4 %
+  transfer latency (fall -> other duck's chase command): median 0.000 s, p95 0.000 s over 15 transfers; induced falls 15 (bar >= 10, median <= 1.0 s)
+  chase assignments to a duck before its health gate cleared: 0   (bar: hard zero)
+  falls per body: d0 7, d1 8 (all falls 15); duck-duck contact episodes 0; supporter touched the ball in 1 episodes
+  episode ends: {'kicked': 20}
+    ep 100 push ball [0.831, 1.174] m: end kicked at 14.7 s; possession 10.38 s; flips 0, transfers [0.0]; falls {'d0': 1, 'd1': 0}
+    ep 101 push ball [0.417, 1.265] m: end kicked at 15.6 s; possession 10.94 s; flips 0, transfers [0.0]; falls {'d0': 1, 'd1': 0}
+    ep 102 push ball [1.373, 0.641] m: end kicked at 14.8 s; possession 10.16 s; flips 0, transfers [0.0]; falls {'d0': 0, 'd1': 1}
+    ep 103      ball [1.615, 0.73] m: end kicked at 17.3 s; possession 12.8 s; flips 0, transfers []; falls {'d0': 0, 'd1': 0}
+    ep 104 push ball [1.058, 1.131] m: end kicked at 15.4 s; possession 10.84 s; flips 0, transfers [0.0]; falls {'d0': 1, 'd1': 0}
+    ep 105 push ball [1.118, 0.703] m: end kicked at 21.2 s; possession 16.48 s; flips 1, transfers [-0.0]; falls {'d0': 0, 'd1': 1}
+    ep 106 push ball [1.439, 0.526] m: end kicked at 28.4 s; possession 23.4 s; flips 0, transfers [-0.0]; falls {'d0': 0, 'd1': 1}
+    ep 107      ball [1.402, 0.631] m: end kicked at 16.0 s; possession 11.36 s; flips 0, transfers []; falls {'d0': 0, 'd1': 0}
+    ep 108 push ball [0.764, 0.78] m: end kicked at 17.9 s; possession 13.16 s; flips 1, transfers [0.0]; falls {'d0': 1, 'd1': 0}
+    ep 109 push ball [0.758, 1.682] m: end kicked at 16.7 s; possession 12.12 s; flips 0, transfers [0.0]; falls {'d0': 1, 'd1': 0}
+    ep 110 push ball [0.485, 1.351] m: end kicked at 17.5 s; possession 12.78 s; flips 0, transfers [0.0]; falls {'d0': 1, 'd1': 0}
+    ep 111      ball [0.743, 1.497] m: end kicked at 17.3 s; possession 12.64 s; flips 0, transfers []; falls {'d0': 0, 'd1': 0}
+    ep 112 push ball [0.799, 0.795] m: end kicked at 12.0 s; possession 7.64 s; flips 0, transfers [0.0]; falls {'d0': 0, 'd1': 1}
+    ep 113 push ball [1.298, 1.044] m: end kicked at 17.0 s; possession 12.32 s; flips 0, transfers [0.0]; falls {'d0': 0, 'd1': 1}
+    ep 114 push ball [1.123, 0.531] m: end kicked at 15.2 s; possession 10.66 s; flips 0, transfers [0.0]; falls {'d0': 0, 'd1': 1}
+    ep 115      ball [1.365, 0.54] m: end kicked at 15.9 s; possession 11.22 s; flips 0, transfers []; falls {'d0': 0, 'd1': 0}
+    ep 116 push ball [1.313, 0.889] m: end kicked at 15.7 s; possession 10.9 s; flips 0, transfers [0.0]; falls {'d0': 0, 'd1': 1}
+    ep 117 push ball [1.352, 1.151] m: end kicked at 15.9 s; possession 11.3 s; flips 0, transfers [0.0]; falls {'d0': 0, 'd1': 1}
+    ep 118 push ball [0.4, 0.871] m: end kicked at 15.5 s; possession 10.76 s; flips 0, transfers [0.0]; falls {'d0': 1, 'd1': 0}
+    ep 119      ball [1.52, 0.897] m: end kicked at 15.1 s; possession 9.94 s; flips 0, transfers []; falls {'d0': 0, 'd1': 0}

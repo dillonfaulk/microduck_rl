@@ -1,5 +1,5 @@
-Rung 8 Stage 2 loose-ball battery: two clones, frozen stack (VelStand 4250 + neck clip, PrecisionStep v2, BallKick v3 right --calib v3), GT, CPU MuJoCo + BAM; seeds 0..9 (12 s wall)
-  supervisor: cost = dist + 0.12 m/rad x bearing; margin 0.25 m, dwell 3.0 s, decide every 0.2 s; support spot PROPOSED: 0.93 m from the ball on the supporter's own bearing, hysteresis 0.15 m
+Rung 8 Stage 2 loose-ball battery: two clones, frozen stack (VelStand 4250 + neck clip, PrecisionStep v2, BallKick v3 right --calib v3), GT, CPU MuJoCo + BAM; seeds 0..9 (10 s wall)
+  supervisor: cost = dist + 0.12 m/rad x bearing; margin 0.25 m, dwell 3.0 s, decide every 0.2 s; support spot (LOCKED): 0.93 m from the ball on the supporter's own bearing, hysteresis 0.15 m
 
   assignment decisions: 585 (79 forced: one duck down)
   oracle agreement on non-override decisions: 448/451 = 99.3 %   (bar >= 90 %)
@@ -7,7 +7,8 @@ Rung 8 Stage 2 loose-ball battery: two clones, frozen stack (VelStand 4250 + nec
   role flips per episode (cost flips + transfers): median 1.0; cost flips only: median 0.0, max 0   (bar: median <= 2)
   cost flips inside the 3 s dwell window (verified from events): 0 []
   both-chase time (both under chase roles): 0.0 s of 161 s = 0.00 %   (bar < 5 %); physical, both standing ducks closing on the ball > 0.05 m/s: 1.8 %
-  support spacing (PROPOSED spot): within 0.25 m of the spot 75.3 % of support time (bar >= 80 %); closest approach to the chaser min 0.27 m, per-episode median 0.50 m (bar: never < 0.4 m)
+  support spacing (spot LOCKED 2026-12-17; clock from role assignment, transit counts): within 0.25 m of the spot 75.3 % of support time (110 of 145 s)   (bar >= 80 %)
+  0.4 m chaser keep-out: closest approach overall 0.27 m (per-episode median 0.50 m); ticks under 0.4 m outside the transfer exception: 0 in 0 episodes [] (bar: zero); inside it (excused): 48 ticks in 1 episodes
     of which walking to the spot (support role entered, spot not yet reached): 24.4 % of support time; once the spot is reached, within 0.25 m 99.7 %
   transfer latency (fall -> other duck's chase command): median 0.000 s, p95 0.000 s over 8 transfers; induced falls 8 (bar >= 10, median <= 1.0 s)
   chase assignments to a duck before its health gate cleared: 0   (bar: hard zero)

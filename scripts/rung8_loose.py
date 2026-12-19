@@ -73,6 +73,19 @@ FALL_TILT, FALL_Z, UP_TILT, UP_Z, UP_HOLD_S = 35.0, 0.06, 25.0, 0.09, 1.0
 PUSH_V, PUSH_GAP_S, PUSH_MAX = 2.0, 1.5, 3
 PUSH_AFTER_S = (1.5, 4.0)                # into the chase
 PUSH_BALL_CLEAR = 0.40                   # never push a chaser this close to the ball
+# sprint gear (OPTION, default OFF; Dillon 2026-12-19, brief section 2): Hack8 sprint v06 as a straight-line booster on the
+# chaser's approach only. No upstream license: the file stays in external/ (git-excluded), never in the fork or vault.
+# Limits from the 2026-12-18 admission tests: |wz| <= 0.05 (falls at 0.1), vx <= 1.5, start from a standing VelStand,
+# brake with the sprint's own idle twist, hand to VelStand only when slow (an abrupt swap fell 57/60).
+SPRINT_ONNX = os.path.join(REPO, "external/hack8_sprint_v06/policy.onnx")
+SPRINT_VX, SPRINT_WZ_MAX = 1.0, 0.05
+SPRINT_MIN_LEG = 0.70                    # shortest leg worth a stop + sprint + brake
+SPRINT_EH = 0.12                         # rad: heading error allowed at engagement
+SPRINT_EH_ABORT, SPRINT_TGT_MOVED = 0.35, 0.25
+SPRINT_BALL_CLEAR, SPRINT_DUCK_CLEAR, SPRINT_EXTEND = 0.20, 0.45, 0.15   # ball: tuned on dev seeds 0-29
+SPRINT_SLOW_V, SPRINT_SLOW_S, SPRINT_BRAKE_MAX_S = 0.15, 0.2, 3.0
+SPRINT_STOP_V, SPRINT_STOP_S, SPRINT_STOP_MAX_S, SPRINT_COOL_S = 0.10, 0.1, 1.0, 0.5
+SPRINT_BRAKE_PAD = 0.05
 WALK_MIN, WALK_MAX, TURN_MIN, TURN_MAX = rc.WALK_MIN, rc.WALK_MAX, rc.TURN_MIN, rc.TURN_MAX
 
 
@@ -178,6 +191,25 @@ def support_spot(chaser_xy, ball_xy, sup_xy, prev=None):
     return S
 
 
+def sprint_stop_dist(v):
+    """Sprint stopping distance (m) from speed v at vx 1.0 (BRAKE_PROBE.txt, 2026-12-19: 180 stops, 0 falls)."""
+    v = min(max(v, 0.0), 1.45)
+    return 0.873 * v - 0.294 * v * v
+
+
+def sprint_leg_ok(pose, tgt, ball_xy, other_xy):
+    """May the chaser sprint from pose to tgt? Long enough, facing it, and the line actually run (its heading,
+    SPRINT_EXTEND past the end) clear of the ball and the other duck and inside the field."""
+    p, yaw = np.array(pose[:2]), pose[2]
+    d = np.asarray(tgt, float) - p
+    leg = float(np.linalg.norm(d))
+    if leg < SPRINT_MIN_LEG or abs(_wrap(math.atan2(d[1], d[0]) - yaw)) > SPRINT_EH:
+        return False
+    end = p + np.array([math.cos(yaw), math.sin(yaw)]) * (leg + SPRINT_EXTEND)
+    return _seg_dist(p, end, np.asarray(ball_xy, float)) >= SPRINT_BALL_CLEAR and \
+        _seg_dist(p, end, np.asarray(other_xy, float)) >= SPRINT_DUCK_CLEAR and bool((np.abs(end) <= FIELD - 0.1).all())
+
+
 def walk_twist(body, P, face_xy, far=0.30):
     """Far from P: walk forward toward it (pivot if > 60 deg off); near: rc.goto_twist (strafes, faces face_xy)."""
     (x, y, yaw), _, _ = body.pose()
@@ -191,8 +223,21 @@ def walk_twist(body, P, face_xy, far=0.30):
 
 
 # ------------------------------------------------------------------------------------------------------------------
+def _sprint_session():
+    if "sprint" not in rc._W:
+        import onnxruntime as ort
+        if not os.path.exists(SPRINT_ONNX):
+            raise FileNotFoundError(f"{SPRINT_ONNX}: the Hack8 sprint policy is local only (no license); see the A2A brief")
+        rc._W["sprint"] = ort.InferenceSession(SPRINT_ONNX)
+    return rc._W["sprint"]
+
+
 class Loose:
-    def __init__(self, ep, viewer=None, induce=None):
+    def __init__(self, ep, viewer=None, induce=None, gear="walk", spawn="stage2"):
+        """gear: "walk" (Stage 2, the default) or "sprint" (the chaser may sprint). spawn: "stage2" or "long" (ball
+        1.5-2.6 m from both ducks)."""
+        self.gear_opt, self.spawn_kind = gear, spawn
+        self.sprint_sess = _sprint_session() if gear == "sprint" else None
         self.w, self.km, self.kick_sess, self.prec, self.drag = rc._world()
         self.ep, self.viewer = ep, viewer
         self.rng = np.random.default_rng(70_000 + 991 * ep)
@@ -204,6 +249,7 @@ class Loose:
         self.support_min_to_chaser = []
         self.dd_contact_ticks = 0
         self.sup_ball_touch = 0
+        self.ball_moved = None                  # ball displacement from its spawn at first possession (a bump en route)
         self.close = []
 
     def _e(self, kind, **kw):
@@ -230,6 +276,19 @@ class Loose:
             ball = (a_xy + b_xy) / 2 + r * np.array([math.cos(a), math.sin(a)])
             if (np.abs(ball) <= INSIDE).all() and min(np.linalg.norm(ball - a_xy), np.linalg.norm(ball - b_xy)) > 0.30:
                 break
+        if self.spawn_kind == "long":        # long chase: the pair shifted toward one side, the ball far from both
+            for _ in range(5000):
+                sh = rng.uniform(-1.3, 1.3, 2)
+                A, B, ball = a_xy + sh, b_xy + sh, rng.uniform(-INSIDE, INSIDE, 2)
+                dd = (np.linalg.norm(ball - A), np.linalg.norm(ball - B))
+                if (np.abs(np.r_[A, B]) <= INSIDE).all() and min(dd) >= 1.5 and max(dd) <= 2.6:
+                    break
+            else:
+                raise RuntimeError(f"no long spawn found for ep {self.ep}")
+            for b, xy in zip(w.bodies, (A, B)):
+                _, _, yaw = b.pose()[0]
+                b.reset(*xy, yaw)
+            a_xy, b_xy = A, B
         w.place_ball(*ball)
         for b in w.bodies:
             self.km.set_feet(b, FOOT)
@@ -248,7 +307,10 @@ class Loose:
                 if self.mission is not None and self.chaser == i:
                     self._e("MISSION_CANCEL", duck=f"d{i}", state=self.mission.state, why="fall")
                     self.mission = None
-                b.policy.ort_session = b.policy.walking_session     # VelStand gets it up (kick policy off)
+                if self.gear[i] is not None:
+                    self._e("SPRINT_FALL", duck=f"d{i}", state=self.gear[i]["state"], induced=self.push_pending == i)
+                    self._gear_set(i, None)
+                b.policy.ort_session = b.policy.walking_session     # VelStand gets it up (kick or sprint policy off)
                 b.policy.head_offset[:] = 0.0
                 if self.push_pending == i:
                     self.push_pending, self.push_done = None, True
@@ -266,6 +328,70 @@ class Loose:
         if self.down[i]:
             return "RECOVER"
         return "CHASE" if self.chaser == i else "SUPPORT"
+
+    # -- sprint gear (default off) -------------------------------------------------------------------------------
+    def _gear_set(self, i, state, **kw):
+        b = self.w.bodies[i]
+        self.gear[i] = None if state is None else {"state": state, "t": self.w.t, "slow": 0, **kw}
+        b.policy.ort_session = self.sprint_sess if state in ("SPRINT", "BRAKE") else b.policy.walking_session
+        b.policy.head_offset[:] = 0.0
+        if state is None:
+            self.gear_cool[i] = self.w.t + SPRINT_COOL_S
+
+    def _gear_tick(self, i, tgt):
+        """One tick of duck i's sprint gear. tgt: its live chase waypoint, or None when it is not the approaching chaser.
+        Returns the twist to use instead of the walking one, or None (no sprint: walk)."""
+        w, g = self.w, self.gear[i]
+        b = w.bodies[i]
+        pose = b.pose()[0]
+        other = w.bodies[1 - i].pose()[0][:2]
+        bxy = w.ball()[0]
+        v = float(np.linalg.norm(w.data.qvel[b.va:b.va + 2]))
+        zero = (0.0, 0.0, 0.0)
+        if g is None:
+            if tgt is None or w.t < self.gear_cool[i] or not sprint_leg_ok(pose, tgt, bxy, other):
+                return None
+            self._gear_set(i, "STOP")
+            return zero
+        if g["state"] == "STOP":                       # VelStand to a stand first (the tested hand-off is from standing)
+            g["slow"] = g["slow"] + 1 if v < SPRINT_STOP_V else 0
+            if tgt is None or (g["slow"] * DT < SPRINT_STOP_S and w.t - g["t"] > SPRINT_STOP_MAX_S):
+                self._gear_set(i, None)
+                return None
+            if g["slow"] * DT >= SPRINT_STOP_S - 1e-9:
+                if not sprint_leg_ok(pose, tgt, bxy, other):
+                    self._gear_set(i, None)
+                    return None
+                leg = float(np.linalg.norm(np.asarray(tgt) - pose[:2]))
+                self._gear_set(i, "SPRINT", tgt=np.array(tgt, float), start=np.array(pose[:2]), leg=leg, vmax=0.0)
+                self._e("SPRINT_START", duck=f"d{i}", leg_m=round(leg, 3))
+                g = self.gear[i]
+            else:
+                return zero
+        d = g["tgt"] - pose[:2]
+        if g["state"] == "SPRINT":
+            g["vmax"] = max(g["vmax"], v)
+            eh = _wrap(math.atan2(d[1], d[0]) - pose[2])
+            u = np.array([math.cos(pose[2]), math.sin(pose[2])])
+            rem = float(d @ u)                         # distance left along the line being run
+            ahead = np.array(pose[:2]) + u * (max(rem, 0.0) + SPRINT_EXTEND)
+            why = "arrive" if rem <= sprint_stop_dist(v) + SPRINT_BRAKE_PAD else \
+                "not_chaser" if tgt is None else \
+                "target_moved" if float(np.linalg.norm(np.asarray(tgt) - g["tgt"])) > SPRINT_TGT_MOVED else \
+                "heading" if abs(eh) > SPRINT_EH_ABORT else \
+                "blocked" if _seg_dist(np.array(pose[:2]), ahead, np.asarray(other)) < SPRINT_DUCK_CLEAR - 0.1 else None
+            if why is None:
+                return (SPRINT_VX, 0.0, float(np.clip(1.5 * eh, -SPRINT_WZ_MAX, SPRINT_WZ_MAX)))
+            g.update(state="BRAKE", why=why, t_run=w.t - g["t"], t=w.t, slow=0)
+            return zero
+        g["slow"] = g["slow"] + 1 if v < SPRINT_SLOW_V else 0      # BRAKE: the sprint stops itself, then VelStand
+        if g["slow"] * DT >= SPRINT_SLOW_S - 1e-9 or w.t - g["t"] >= SPRINT_BRAKE_MAX_S:
+            line = _unit(g["tgt"] - g["start"])
+            self._e("SPRINT_END", duck=f"d{i}", why=g["why"], leg_m=round(g["leg"], 3), run_s=round(g["t_run"], 2),
+                    brake_s=round(w.t - g["t"], 2), vmax=round(g["vmax"], 2), v_swap=round(v, 3),
+                    final_dist_m=round(float(np.linalg.norm(d)), 3), overshoot_m=round(max(0.0, -float(d @ line)), 3))
+            self._gear_set(i, None)
+        return zero
 
     # -- chase target / possession ---------------------------------------------------------------------------------
     def _lineup(self, i, ball_xy):
@@ -311,6 +437,7 @@ class Loose:
         self.chaser, self.last_flip_t, self.S, self.mission = None, -1e9, None, None
         self.possession_t, self.strike_t, self.end, self.near_since = None, None, None, None
         self.push_pending, self.push_done, self.pushes, self.t_push, self.chase_t0 = None, False, 0, None, 0.0
+        self.gear, self.gear_cool = [None, None], [0.0, 0.0]
         next_decide = 0.0
         from goto_point import RunLog
         while self.end is None:
@@ -333,6 +460,7 @@ class Loose:
             elif self.mission is not None and self.chaser is not None and self.down[self.chaser]:
                 self._decide()
             C = self.chaser
+            chase_tgt = None
             tw = {0: (0.0, 0.0, 0.0), 1: (0.0, 0.0, 0.0)}
             # support spot (for the non-chaser), frozen while the chaser's kick mission runs (it is the pass target)
             if C is not None and self.mission is None:
@@ -348,12 +476,13 @@ class Loose:
                     tgt = via if via is not None else lu
                     face = lu + np.array([math.cos(kh), math.sin(kh)]) if via is None else tgt
                     tw[C], at = walk_twist(K, tgt, face)
+                    chase_tgt = tgt
                     d_lu = float(np.linalg.norm(p - lu))
                     self.near_since = (self.near_since if self.near_since is not None else w.t) if d_lu < POSS_NEAR_M else None
                     eh = abs(_wrap(kh - K.pose()[0][2]))
                     ready = (d_lu < POSS_TOL_M and eh < POSS_TOL_RAD) or \
                             (self.near_since is not None and w.t - self.near_since >= POSS_NEAR_MAX_S)
-                    if ready and via is None and bspeed < POSS_BALL_V:
+                    if ready and via is None and bspeed < POSS_BALL_V and self.gear[C] is None:
                         K.policy.ort_session = K.policy.walking_session
                         K.policy.head_offset[:] = 0.0
                         T, _ = rc.target_for(self.S, bxy)
@@ -363,6 +492,7 @@ class Loose:
                         self.mission_owner = C
                         if self.possession_t is None:
                             self.possession_t = w.t
+                            self.ball_moved = round(float(np.linalg.norm(bxy - self.spawn["ball"])), 3)
                         self._e("POSSESSION", duck=f"d{C}", d_lineup_m=round(d_lu, 3), S=[round(float(v), 3) for v in self.S])
                         tw[C] = (0.0, 0.0, 0.0)
                 else:
@@ -404,6 +534,11 @@ class Loose:
                         self.close.append({"t": round(w.t, 2), "d": round(dcs, 3), "since_role_change_s": round(w.t - last, 2),
                                            "chaser_phase": "chase" if self.mission is None else self.mission.state,
                                            "sup_to_S": round(float(np.linalg.norm(p - self.S)), 3)})
+            if self.sprint_sess is not None:            # sprint gear: overrides the walking twist while it is engaged
+                for i in (0, 1):
+                    if not self.down[i] and not (self.mission is not None and i == C):
+                        gt = self._gear_tick(i, chase_tgt if i == C else None)
+                        tw[i] = tw[i] if gt is None else gt
             # induced fall: push the chaser sideways while it chases
             if self.induce and not self.push_done and C is not None and self.mission is None and not self.down[C]:
                 K = w.bodies[C]
@@ -450,18 +585,20 @@ class Loose:
 
     def result(self):
         tr = [e for e in self.ev if e["ev"] == "TRANSFER"]
-        return {"ep": self.ep, "end": self.end, "t_end": round(self.w.t, 2), "induce": self.induce, "spawn": self.spawn,
+        return {"ep": self.ep, "gear": self.gear_opt, "spawn_kind": self.spawn_kind, "end": self.end, "t_end": round(self.w.t, 2), "induce": self.induce, "spawn": self.spawn,
                 "possession_t": None if self.possession_t is None else round(self.possession_t, 2),
                 "strike_t": None if self.strike_t is None else round(self.strike_t, 2),
                 "falls": {"d0": self.falls[0], "d1": self.falls[1]},
                 "flips": sum(e["ev"] == "FLIP" and e["frm"] is not None for e in self.ev), "transfers": tr,
                 "decisions": self.decisions, "events": self.ev, "role_ticks": self.role_ticks,
                 "support_min_to_chaser_m": None if not self.support_min_to_chaser else round(min(self.support_min_to_chaser), 3),
-                "close_to_chaser": self.close[:400], "dd_contact_ticks": self.dd_contact_ticks, "support_ball_touch_ticks": self.sup_ball_touch}
+                "ball_moved_before_possession_m": self.ball_moved, "close_to_chaser": self.close[:400], "dd_contact_ticks": self.dd_contact_ticks, "support_ball_touch_ticks": self.sup_ball_touch}
 
 
-def run(ep):
-    return Loose(ep).run()
+def run(job):
+    """job: an episode seed, or (seed, {Loose options})."""
+    ep, kw = job if isinstance(job, tuple) else (job, {})
+    return Loose(ep, **kw).run()
 
 
 def summarize(rows):
@@ -556,6 +693,9 @@ def main():
     ap.add_argument("--workers", type=int, default=10)
     ap.add_argument("--out", default=None)
     ap.add_argument("--viewer", action="store_true")
+    ap.add_argument("--gear", choices=("walk", "sprint"), default="walk", help="chaser gear; sprint = OPTION, default off")
+    ap.add_argument("--spawn", choices=("stage2", "long"), default="stage2")
+    ap.add_argument("--no-push", action="store_true", help="no induced falls")
     ap.add_argument("--seed-ep", type=int, default=0)
     a = ap.parse_args()
     if a.viewer:
@@ -564,7 +704,8 @@ def main():
     eps = list(range(a.seed_base, a.seed_base + a.episodes))
     t0 = time.time()
     with ProcessPoolExecutor(a.workers, mp_context=mp.get_context("spawn")) as ex:
-        rows = list(ex.map(run, eps, timeout=7200))
+        kw = {"gear": a.gear, "spawn": a.spawn, **({"induce": False} if a.no_push else {})}
+        rows = list(ex.map(run, [(ep, kw) for ep in eps], timeout=7200))
     lines = [f"Rung 8 Stage 2 loose-ball battery: two clones, frozen stack (VelStand 4250 + neck clip, PrecisionStep v2, "
              f"BallKick v3 right --calib v3), GT, CPU MuJoCo + BAM; seeds {eps[0]}..{eps[-1]} ({time.time() - t0:.0f} s wall)",
              f"  supervisor: cost = dist + {BEARING_W} m/rad x bearing; margin {MARGIN_M} m, dwell {DWELL_S} s, decide every "
@@ -579,7 +720,7 @@ def main():
 def run_viewer(a):
     import mujoco
     import mujoco.viewer
-    c = Loose(a.seed_ep)
+    c = Loose(a.seed_ep, gear=a.gear, spawn=a.spawn, **({"induce": False} if a.no_push else {}))
     w = c.w
 
     def disc(scn, pos, rgba, r):
@@ -602,7 +743,8 @@ def run_viewer(a):
                 disc(v.user_scn, ch.S, (0.2, 0.4, 1.0, 0.5), SUPPORT_TOL)
             roles = " ".join(f"d{i}:{ch.role_of(i)}" for i in (0, 1))
             v.set_texts((mujoco.mjtFontScale.mjFONTSCALE_150, mujoco.mjtGridPos.mjGRID_TOPLEFT,
-                         f"t {w.t:5.1f}s  {roles}  {'possession' if ch.mission is not None else 'chase'}", ""))
+                         f"t {w.t:5.1f}s  {roles}  {'possession' if ch.mission is not None else 'chase'}  "
+                         f"{' '.join(f'd{i} ' + g['state'] for i, g in enumerate(ch.gear) if g)}", ""))
             v.sync()
             dt = DT - (time.time() - state["last"])
             if dt > 0:

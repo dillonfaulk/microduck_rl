@@ -210,15 +210,19 @@ def sprint_leg_ok(pose, tgt, ball_xy, other_xy):
         _seg_dist(p, end, np.asarray(other_xy, float)) >= SPRINT_DUCK_CLEAR and bool((np.abs(end) <= FIELD - 0.1).all())
 
 
-def walk_twist(body, P, face_xy, far=0.30):
-    """Far from P: walk forward toward it (pivot if > 60 deg off); near: rc.goto_twist (strafes, faces face_xy)."""
+def walk_twist(body, P, face_xy, far=0.30, cap=None):
+    """cap: forward-speed cap (m/s), default WALK_MAX = 0.20. Far from P: walk forward toward it (pivot if > 60 deg off); near: rc.goto_twist (strafes, faces face_xy)."""
     (x, y, yaw), _, _ = body.pose()
     d = math.hypot(P[0] - x, P[1] - y)
     if d < far:
-        return rc.goto_twist(body, P, face_xy)
+        tw, at = rc.goto_twist(body, P, face_xy)
+        if cap is not None and tw[0] >= WALK_MAX - 1e-9:      # forward only: the same 1.5 x distance ramp, higher cap
+            bx = math.cos(yaw) * (P[0] - x) + math.sin(yaw) * (P[1] - y)
+            tw = (min(bx * 1.5, cap), tw[1], tw[2])
+        return tw, at
     eh = _wrap(math.atan2(P[1] - y, P[0] - x) - yaw)
     wz = 0.0 if abs(eh) < 0.1 else math.copysign(min(max(abs(eh) * 1.5, TURN_MIN), TURN_MAX), eh)
-    vx = 0.0 if abs(eh) > math.radians(60) else WALK_MAX
+    vx = 0.0 if abs(eh) > math.radians(60) else (WALK_MAX if cap is None else cap)
     return (vx, 0.0, wz), False
 
 
@@ -233,9 +237,10 @@ def _sprint_session():
 
 
 class Loose:
-    def __init__(self, ep, viewer=None, induce=None, gear="walk", spawn="stage2"):
+    def __init__(self, ep, viewer=None, induce=None, gear="walk", spawn="stage2", walk_cap=None):
         """gear: "walk" (Stage 2, the default) or "sprint" (the chaser may sprint). spawn: "stage2" or "long" (ball
-        1.5-2.6 m from both ducks)."""
+        1.5-2.6 m from both ducks). walk_cap: forward walking cap of the CHASER only (None = 0.20, Stage 2)."""
+        self.walk_cap = walk_cap
         self.gear_opt, self.spawn_kind = gear, spawn
         self.sprint_sess = _sprint_session() if gear == "sprint" else None
         self.w, self.km, self.kick_sess, self.prec, self.drag = rc._world()
@@ -249,6 +254,7 @@ class Loose:
         self.support_min_to_chaser = []
         self.dd_contact_ticks = 0
         self.sup_ball_touch = 0
+        self.lu_pass, self.lu_over = None, None
         self.ball_moved = None                  # ball displacement from its spawn at first possession (a bump en route)
         self.close = []
 
@@ -475,9 +481,16 @@ class Loose:
                     via = via_point(p, lu, bxy, DETOUR_CLEAR, DETOUR_SIDE)
                     tgt = via if via is not None else lu
                     face = lu + np.array([math.cos(kh), math.sin(kh)]) if via is None else tgt
-                    tw[C], at = walk_twist(K, tgt, face)
+                    tw[C], at = walk_twist(K, tgt, face, cap=self.walk_cap)
                     chase_tgt = tgt
                     d_lu = float(np.linalg.norm(p - lu))
+                    if self.lu_pass is not None and self.lu_pass[0] != C:
+                        self.lu_pass = None
+                    if self.lu_pass is None and d_lu < POSS_NEAR_M and via is None and self.possession_t is None:
+                        self.lu_pass = (C, lu.copy(), _unit(w.data.qvel[K.va:K.va + 2].copy()))   # approach direction
+                        self.lu_over = 0.0
+                    if self.lu_pass is not None and self.possession_t is None:    # metric only: distance past the line-up
+                        self.lu_over = max(self.lu_over, float((p - self.lu_pass[1]) @ self.lu_pass[2]))
                     self.near_since = (self.near_since if self.near_since is not None else w.t) if d_lu < POSS_NEAR_M else None
                     eh = abs(_wrap(kh - K.pose()[0][2]))
                     ready = (d_lu < POSS_TOL_M and eh < POSS_TOL_RAD) or \
@@ -585,14 +598,15 @@ class Loose:
 
     def result(self):
         tr = [e for e in self.ev if e["ev"] == "TRANSFER"]
-        return {"ep": self.ep, "gear": self.gear_opt, "spawn_kind": self.spawn_kind, "end": self.end, "t_end": round(self.w.t, 2), "induce": self.induce, "spawn": self.spawn,
+        return {"ep": self.ep, "gear": self.gear_opt, "spawn_kind": self.spawn_kind, "walk_cap": self.walk_cap, "end": self.end, "t_end": round(self.w.t, 2), "induce": self.induce, "spawn": self.spawn,
                 "possession_t": None if self.possession_t is None else round(self.possession_t, 2),
                 "strike_t": None if self.strike_t is None else round(self.strike_t, 2),
                 "falls": {"d0": self.falls[0], "d1": self.falls[1]},
                 "flips": sum(e["ev"] == "FLIP" and e["frm"] is not None for e in self.ev), "transfers": tr,
                 "decisions": self.decisions, "events": self.ev, "role_ticks": self.role_ticks,
                 "support_min_to_chaser_m": None if not self.support_min_to_chaser else round(min(self.support_min_to_chaser), 3),
-                "ball_moved_before_possession_m": self.ball_moved, "close_to_chaser": self.close[:400], "dd_contact_ticks": self.dd_contact_ticks, "support_ball_touch_ticks": self.sup_ball_touch}
+                "ball_moved_before_possession_m": self.ball_moved,
+                "lineup_overshoot_m": None if self.lu_over is None else round(self.lu_over, 3), "close_to_chaser": self.close[:400], "dd_contact_ticks": self.dd_contact_ticks, "support_ball_touch_ticks": self.sup_ball_touch}
 
 
 def run(job):
@@ -695,6 +709,7 @@ def main():
     ap.add_argument("--viewer", action="store_true")
     ap.add_argument("--gear", choices=("walk", "sprint"), default="walk", help="chaser gear; sprint = OPTION, default off")
     ap.add_argument("--spawn", choices=("stage2", "long"), default="stage2")
+    ap.add_argument("--walk-cap", type=float, default=None, help="chaser's forward walking cap, m/s (default 0.20)")
     ap.add_argument("--no-push", action="store_true", help="no induced falls")
     ap.add_argument("--seed-ep", type=int, default=0)
     a = ap.parse_args()
@@ -704,7 +719,7 @@ def main():
     eps = list(range(a.seed_base, a.seed_base + a.episodes))
     t0 = time.time()
     with ProcessPoolExecutor(a.workers, mp_context=mp.get_context("spawn")) as ex:
-        kw = {"gear": a.gear, "spawn": a.spawn, **({"induce": False} if a.no_push else {})}
+        kw = {"gear": a.gear, "spawn": a.spawn, "walk_cap": a.walk_cap, **({"induce": False} if a.no_push else {})}
         rows = list(ex.map(run, [(ep, kw) for ep in eps], timeout=7200))
     lines = [f"Rung 8 Stage 2 loose-ball battery: two clones, frozen stack (VelStand 4250 + neck clip, PrecisionStep v2, "
              f"BallKick v3 right --calib v3), GT, CPU MuJoCo + BAM; seeds {eps[0]}..{eps[-1]} ({time.time() - t0:.0f} s wall)",
@@ -720,7 +735,7 @@ def main():
 def run_viewer(a):
     import mujoco
     import mujoco.viewer
-    c = Loose(a.seed_ep, gear=a.gear, spawn=a.spawn, **({"induce": False} if a.no_push else {}))
+    c = Loose(a.seed_ep, gear=a.gear, spawn=a.spawn, walk_cap=a.walk_cap, **({"induce": False} if a.no_push else {}))
     w = c.w
 
     def disc(scn, pos, rgba, r):

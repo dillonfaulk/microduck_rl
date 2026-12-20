@@ -1,0 +1,23 @@
+Fallen-duck avoidance A/B (chaser 0.40, supporter 0.20, sprint off): pushed seeds 400-559, no-push seeds 400-439; keep-out 0.35 m, kick blocked if the fallen duck is within 0.35 m of the line-up or 0.3 m of the ball (chaser waits)
+
+== long (1.5-2.6 m), pushes: 160 paired seeds
+  avoid off: possession 160/160 median 11.61 s; strike 160/160; falls 120 induced + 0 NOT induced; ball out 0; both down 0; timeouts 0; duck-duck contact eps 15 (ticks 386); support spacing 59.8% (1439/2405 s); rule active in 0 eps: detour 0.0 s, step-out 0.0 s, wait 0.0 s
+  avoid on : possession 160/160 median 11.72 s; strike 160/160; falls 120 induced + 0 NOT induced; ball out 0; both down 0; timeouts 0; duck-duck contact eps 8 (ticks 74); support spacing 60.5% (1466/2424 s); rule active in 38 eps: detour 22.8 s, step-out 18.0 s, wait 0.0 s
+  PAIRED possession (on - off), n=160: median +0.00 s [95% CI +0.00, +0.00], mean +0.12; faster 4, same 127, slower 29 (worst +2.46, best -0.52)
+  where the rule was active (38 eps): paired median +0.41 s, mean +0.51
+
+== long (1.5-2.6 m), no pushes: 40 paired seeds
+  avoid off: possession 40/40 median 11.12 s; strike 40/40; falls 0 induced + 0 NOT induced; ball out 0; both down 0; timeouts 0; duck-duck contact eps 0 (ticks 0); support spacing 61.6% (390/633 s); rule active in 0 eps: detour 0.0 s, step-out 0.0 s, wait 0.0 s
+  avoid on : possession 40/40 median 11.12 s; strike 40/40; falls 0 induced + 0 NOT induced; ball out 0; both down 0; timeouts 0; duck-duck contact eps 0 (ticks 0); support spacing 61.6% (390/633 s); rule active in 0 eps: detour 0.0 s, step-out 0.0 s, wait 0.0 s
+  PAIRED possession (on - off), n=40: median +0.00 s [95% CI +0.00, +0.00], mean +0.00; faster 0, same 40, slower 0 (worst +0.00, best +0.00)
+
+== short (Stage 2, 0.4-1.7 m), pushes: 160 paired seeds
+  avoid off: possession 154/160 median  8.87 s; strike 154/160; falls 120 induced + 2 NOT induced; ball out 5; both down 1; timeouts 0; duck-duck contact eps 4 (ticks 120); support spacing 80.4% (1560/1941 s); rule active in 0 eps: detour 0.0 s, step-out 0.0 s, wait 0.0 s
+  avoid on : possession 155/160 median  9.20 s; strike 155/160; falls 120 induced + 0 NOT induced; ball out 5; both down 0; timeouts 0; duck-duck contact eps 0 (ticks 0); support spacing 80.5% (1660/2063 s); rule active in 48 eps: detour 8.9 s, step-out 7.6 s, wait 48.6 s
+  PAIRED possession (on - off), n=154: median +0.00 s [95% CI +0.00, +0.00], mean +0.67; faster 10, same 110, slower 34 (worst +17.08, best -5.98)
+  where the rule was active (48 eps): paired median +0.90 s, mean +2.34
+
+== short (Stage 2, 0.4-1.7 m), no pushes: 40 paired seeds
+  avoid off: possession 40/40 median  8.55 s; strike 40/40; falls 0 induced + 0 NOT induced; ball out 0; both down 0; timeouts 0; duck-duck contact eps 0 (ticks 0); support spacing 92.9% (500/538 s); rule active in 0 eps: detour 0.0 s, step-out 0.0 s, wait 0.0 s
+  avoid on : possession 40/40 median  8.55 s; strike 40/40; falls 0 induced + 0 NOT induced; ball out 0; both down 0; timeouts 0; duck-duck contact eps 0 (ticks 0); support spacing 92.9% (500/538 s); rule active in 0 eps: detour 0.0 s, step-out 0.0 s, wait 0.0 s
+  PAIRED possession (on - off), n=40: median +0.00 s [95% CI +0.00, +0.00], mean +0.00; faster 0, same 40, slower 0 (worst +0.00, best +0.00)

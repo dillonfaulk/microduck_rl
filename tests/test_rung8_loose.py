@@ -99,3 +99,12 @@ def test_sprint_leg_gate():
 def test_sprint_stop_distance_matches_the_probe():
     for v, med in ((0.40, 0.26), (1.01, 0.69), (1.24, 0.56), (1.35, 0.63)):               # BRAKE_PROBE.txt, vx 1.0
         assert abs(rl.sprint_stop_dist(v) - med) < 0.12
+
+
+def test_supervisor_defaults_2026_12_20():
+    import inspect
+    p = inspect.signature(rl.Loose.__init__).parameters
+    assert p["walk_cap"].default == 0.40 == rl.CHASER_WALK_CAP      # Dillon 2026-12-20: chaser walks at 0.40
+    assert p["avoid_fallen"].default is False                       # until Dillon's viewer check
+    assert p["gear"].default == "walk"                              # sprint stays an option
+    assert rl.WALK_MAX == 0.20                                      # supporter (and --walk-cap 0.20) unchanged

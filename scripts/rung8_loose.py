@@ -77,6 +77,14 @@ PUSH_BALL_CLEAR = 0.40                   # never push a chaser this close to the
 # chaser's approach only. No upstream license: the file stays in external/ (git-excluded), never in the fork or vault.
 # Limits from the 2026-12-18 admission tests: |wz| <= 0.05 (falls at 0.1), vx <= 1.5, start from a standing VelStand,
 # brake with the sprint's own idle twist, hand to VelStand only when slow (an abrupt swap fell 57/60).
+# chaser walking cap: 0.40 m/s is the standing default (Dillon 2026-12-20, faster-walk arm); --walk-cap 0.20 = Stage 2
+CHASER_WALK_CAP = 0.40
+# fallen-duck avoidance for the CHASER (Dillon 2026-12-20: yes; trigger/radius proposed by Claude Code; OFF until his
+# viewer check). Trigger: the other duck is down or not yet through the 1 s health gate. Keep-out: AVOID_R around its
+# trunk (a lying duck reaches ~0.15 m from its trunk; + chaser half-width ~0.08 m; + margin). The chaser detours round
+# it, steps straight out if already inside, and WAITS outside it if the fallen duck blocks the kick (within AVOID_R of
+# the line-up point or AVOID_BALL of the ball) until that duck is up again.
+AVOID_R, AVOID_SIDE, AVOID_BALL, AVOID_STEP = 0.35, 0.45, 0.30, 0.30
 SPRINT_ONNX = os.path.join(REPO, "external/hack8_sprint_v06/policy.onnx")
 SPRINT_VX, SPRINT_WZ_MAX = 1.0, 0.05
 SPRINT_MIN_LEG = 0.70                    # shortest leg worth a stop + sprint + brake
@@ -237,10 +245,12 @@ def _sprint_session():
 
 
 class Loose:
-    def __init__(self, ep, viewer=None, induce=None, gear="walk", spawn="stage2", walk_cap=None):
+    def __init__(self, ep, viewer=None, induce=None, gear="walk", spawn="stage2", walk_cap=CHASER_WALK_CAP, avoid_fallen=False):
         """gear: "walk" (Stage 2, the default) or "sprint" (the chaser may sprint). spawn: "stage2" or "long" (ball
         1.5-2.6 m from both ducks). walk_cap: forward walking cap of the CHASER only (None = 0.20, Stage 2)."""
-        self.walk_cap = walk_cap
+        self.walk_cap = None if walk_cap is None or abs(walk_cap - WALK_MAX) < 1e-9 else walk_cap   # 0.20 = Stage 2 code path
+        self.avoid_fallen = avoid_fallen
+        self.avoid = {"ticks_detour": 0, "ticks_step_out": 0, "ticks_wait": 0, "episodes": 0}
         self.gear_opt, self.spawn_kind = gear, spawn
         self.sprint_sess = _sprint_session() if gear == "sprint" else None
         self.w, self.km, self.kick_sess, self.prec, self.drag = rc._world()
@@ -483,6 +493,27 @@ class Loose:
                     face = lu + np.array([math.cos(kh), math.sin(kh)]) if via is None else tgt
                     tw[C], at = walk_twist(K, tgt, face, cap=self.walk_cap)
                     chase_tgt = tgt
+                    avoid_mode = None
+                    if self.avoid_fallen and self.down[1 - C]:
+                        fxy = np.array(w.bodies[1 - C].pose()[0][:2])
+                        if float(np.linalg.norm(p - fxy)) < AVOID_R:                       # inside: step straight out
+                            avoid_mode = "step_out"
+                            tw[C], _ = rc.goto_twist(K, p + _unit(p - fxy) * AVOID_STEP, bxy)
+                        elif float(np.linalg.norm(lu - fxy)) < AVOID_R or float(np.linalg.norm(bxy - fxy)) < AVOID_BALL:
+                            avoid_mode = "wait"                                              # it blocks the kick: wait
+                            tw[C] = (0.0, 0.0, 0.0)
+                        else:
+                            fv = via_point(p, tgt, fxy, AVOID_R, AVOID_SIDE)
+                            if fv is not None:
+                                avoid_mode = "detour"
+                                tw[C], _ = walk_twist(K, fv, fv, cap=self.walk_cap)
+                    if avoid_mode is not None:
+                        self.avoid["ticks_" + avoid_mode] += 1
+                        if not self.avoid.get("_hit"):
+                            self.avoid["_hit"] = True
+                            self.avoid["episodes"] = 1
+                        chase_tgt = None                                     # no sprint leg while avoiding
+                        via = via if via is not None else lu                 # (blocks possession this tick)
                     d_lu = float(np.linalg.norm(p - lu))
                     if self.lu_pass is not None and self.lu_pass[0] != C:
                         self.lu_pass = None
@@ -606,6 +637,7 @@ class Loose:
                 "decisions": self.decisions, "events": self.ev, "role_ticks": self.role_ticks,
                 "support_min_to_chaser_m": None if not self.support_min_to_chaser else round(min(self.support_min_to_chaser), 3),
                 "ball_moved_before_possession_m": self.ball_moved,
+                "avoid_fallen": self.avoid_fallen, "avoid": {k: v for k, v in self.avoid.items() if not k.startswith("_")},
                 "lineup_overshoot_m": None if self.lu_over is None else round(self.lu_over, 3), "close_to_chaser": self.close[:400], "dd_contact_ticks": self.dd_contact_ticks, "support_ball_touch_ticks": self.sup_ball_touch}
 
 
@@ -709,7 +741,9 @@ def main():
     ap.add_argument("--viewer", action="store_true")
     ap.add_argument("--gear", choices=("walk", "sprint"), default="walk", help="chaser gear; sprint = OPTION, default off")
     ap.add_argument("--spawn", choices=("stage2", "long"), default="stage2")
-    ap.add_argument("--walk-cap", type=float, default=None, help="chaser's forward walking cap, m/s (default 0.20)")
+    ap.add_argument("--walk-cap", type=float, default=CHASER_WALK_CAP,
+                    help="chaser's forward walking cap, m/s (default 0.40; 0.20 = Stage 2 behaviour)")
+    ap.add_argument("--avoid-fallen", action="store_true", help="chaser steers round a fallen duck (OFF by default)")
     ap.add_argument("--no-push", action="store_true", help="no induced falls")
     ap.add_argument("--seed-ep", type=int, default=0)
     a = ap.parse_args()
@@ -719,7 +753,7 @@ def main():
     eps = list(range(a.seed_base, a.seed_base + a.episodes))
     t0 = time.time()
     with ProcessPoolExecutor(a.workers, mp_context=mp.get_context("spawn")) as ex:
-        kw = {"gear": a.gear, "spawn": a.spawn, "walk_cap": a.walk_cap, **({"induce": False} if a.no_push else {})}
+        kw = {"gear": a.gear, "spawn": a.spawn, "walk_cap": a.walk_cap, "avoid_fallen": a.avoid_fallen, **({"induce": False} if a.no_push else {})}
         rows = list(ex.map(run, [(ep, kw) for ep in eps], timeout=7200))
     lines = [f"Rung 8 Stage 2 loose-ball battery: two clones, frozen stack (VelStand 4250 + neck clip, PrecisionStep v2, "
              f"BallKick v3 right --calib v3), GT, CPU MuJoCo + BAM; seeds {eps[0]}..{eps[-1]} ({time.time() - t0:.0f} s wall)",
@@ -735,7 +769,7 @@ def main():
 def run_viewer(a):
     import mujoco
     import mujoco.viewer
-    c = Loose(a.seed_ep, gear=a.gear, spawn=a.spawn, walk_cap=a.walk_cap, **({"induce": False} if a.no_push else {}))
+    c = Loose(a.seed_ep, gear=a.gear, spawn=a.spawn, walk_cap=a.walk_cap, avoid_fallen=a.avoid_fallen, **({"induce": False} if a.no_push else {}))
     w = c.w
 
     def disc(scn, pos, rgba, r):

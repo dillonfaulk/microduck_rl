@@ -1,0 +1,11 @@
+Support-spot freeze A/B, spawn stage2 (chaser 0.40, avoidance on, sprint off; FREEZE_D 0.6 m)
+
+== pushes: 160 paired seeds 600..759
+  freeze off: possession 158/160; time median 9.03 p90 14.94 p95 17.39 max 21.70 s; > 20 s: 1; line-up flips: 58 in 23 eps; falls 119 ind + 0 not; ball out 0; contact eps 0; spacing 82.9%; freezes 0, releases {}
+  freeze on : possession 158/160; time median 8.79 p90 11.50 p95 12.60 max 19.12 s; > 20 s: 0; line-up flips: 29 in 20 eps; falls 119 ind + 0 not; ball out 0; contact eps 0; spacing 80.6%; freezes 288, releases {'chaser_changed': 51, 'ball_moved': 78}
+  PAIRED (on - off) n=158: median +0.00 s [+0.00, +0.00], mean -0.74; faster/same/slower 29/113/16; TAIL: on > off + 5 s: 0, on < off - 5 s: 11; worst +1.90, best -13.82
+
+== no pushes: 40 paired seeds 600..639
+  freeze off: possession 40/40; time median 9.01 p90 10.68 p95 10.92 max 11.52 s; > 20 s: 0; line-up flips: 1 in 1 eps; falls 0 ind + 0 not; ball out 0; contact eps 0; spacing 94.6%; freezes 0, releases {}
+  freeze on : possession 40/40; time median 9.01 p90 10.68 p95 10.92 max 11.52 s; > 20 s: 0; line-up flips: 1 in 1 eps; falls 0 ind + 0 not; ball out 0; contact eps 0; spacing 94.6%; freezes 41, releases {'ball_moved': 1}
+  PAIRED (on - off) n=40: median +0.00 s [+0.00, +0.00], mean +0.00; faster/same/slower 0/40/0; TAIL: on > off + 5 s: 0, on < off - 5 s: 0; worst +0.00, best +0.00

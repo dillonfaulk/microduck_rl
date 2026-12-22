@@ -80,11 +80,19 @@ PUSH_BALL_CLEAR = 0.40                   # never push a chaser this close to the
 # chaser walking cap: 0.40 m/s is the standing default (Dillon 2026-12-20, faster-walk arm); --walk-cap 0.20 = Stage 2
 CHASER_WALK_CAP = 0.40
 # fallen-duck avoidance for the CHASER (Dillon 2026-12-20: yes; trigger/radius proposed by Claude Code; OFF until his
-# viewer check). Trigger: the other duck is down or not yet through the 1 s health gate. Keep-out: AVOID_R around its
+# viewer check; STANDING BEHAVIOUR since Dillon 2026-12-21, --no-avoid-fallen to disable). Trigger: the other duck is down or not yet through the 1 s health gate. Keep-out: AVOID_R around its
 # trunk (a lying duck reaches ~0.15 m from its trunk; + chaser half-width ~0.08 m; + margin). The chaser detours round
 # it, steps straight out if already inside, and WAITS outside it if the fallen duck blocks the kick (within AVOID_R of
 # the line-up point or AVOID_BALL of the ball) until that duck is up again.
 AVOID_R, AVOID_SIDE, AVOID_BALL, AVOID_STEP = 0.35, 0.45, 0.30, 0.30
+# support-spot freeze (Dillon 2026-12-21: build it, flag-gated and measured; OFF by default). The support spot follows the
+# supporter's own bearing from the ball; a supporter standing next to the ball (typically one just up from a fall) makes
+# that bearing swing, the spot flips side, the chaser's line-up point (aimed at the spot) flips with it and the chaser
+# circles (12-17 s tails, 2026-12-20). Fix: once the chaser is within FREEZE_D of its line-up point, hold the spot (so the
+# line-up) still. Released if the chaser changes, the ball moves > FREEZE_BALL, the chaser ends up > FREEZE_D + FREEZE_OUT
+# from the line-up, or the held spot gets within CHASER_KEEP + 0.1 of the chaser.
+FREEZE_D, FREEZE_BALL, FREEZE_OUT = 0.60, 0.05, 0.30
+LU_JUMP = 0.15                           # metric: a line-up point move larger than this in one tick counts as a flip
 SPRINT_ONNX = os.path.join(REPO, "external/hack8_sprint_v06/policy.onnx")
 SPRINT_VX, SPRINT_WZ_MAX = 1.0, 0.05
 SPRINT_MIN_LEG = 0.70                    # shortest leg worth a stop + sprint + brake
@@ -245,11 +253,14 @@ def _sprint_session():
 
 
 class Loose:
-    def __init__(self, ep, viewer=None, induce=None, gear="walk", spawn="stage2", walk_cap=CHASER_WALK_CAP, avoid_fallen=False):
+    def __init__(self, ep, viewer=None, induce=None, gear="walk", spawn="stage2", walk_cap=CHASER_WALK_CAP, avoid_fallen=True, freeze_spot=False):
         """gear: "walk" (Stage 2, the default) or "sprint" (the chaser may sprint). spawn: "stage2" or "long" (ball
         1.5-2.6 m from both ducks). walk_cap: forward walking cap of the CHASER only (None = 0.20, Stage 2)."""
         self.walk_cap = None if walk_cap is None or abs(walk_cap - WALK_MAX) < 1e-9 else walk_cap   # 0.20 = Stage 2 code path
         self.avoid_fallen = avoid_fallen
+        self.freeze_spot = freeze_spot
+        self.frozen, self.freeze_stats = None, {"freezes": 0, "held_ticks": 0, "releases": {}}
+        self.lu_prev, self.lu_flips = None, 0
         self.avoid = {"ticks_detour": 0, "ticks_step_out": 0, "ticks_wait": 0, "episodes": 0}
         self.gear_opt, self.spawn_kind = gear, spawn
         self.sprint_sess = _sprint_session() if gear == "sprint" else None
@@ -481,13 +492,36 @@ class Loose:
             # support spot (for the non-chaser), frozen while the chaser's kick mission runs (it is the pass target)
             if C is not None and self.mission is None:
                 Sup = 1 - C
-                self.S = support_spot(w.bodies[C].pose()[0][:2], bxy, w.bodies[Sup].pose()[0][:2], self.S)
+                newS = support_spot(w.bodies[C].pose()[0][:2], bxy, w.bodies[Sup].pose()[0][:2], self.S)
+                if self.freeze_spot and self.S is not None and not self.down[C]:
+                    cxy = np.array(w.bodies[C].pose()[0][:2])
+                    d_lu_now = float(np.linalg.norm(cxy - self._lineup(C, bxy)[0]))
+                    fr = self.frozen
+                    if fr is not None:
+                        why = "chaser_changed" if fr[0] != C else "ball_moved" if float(np.linalg.norm(bxy - fr[1])) > FREEZE_BALL else \
+                            "chaser_away" if d_lu_now > FREEZE_D + FREEZE_OUT else \
+                            "spot_near_chaser" if float(np.linalg.norm(self.S - cxy)) < CHASER_KEEP + 0.1 else None
+                        if why:
+                            self.frozen = None
+                            rel = self.freeze_stats["releases"]
+                            rel[why] = rel.get(why, 0) + 1
+                    if self.frozen is None and d_lu_now < FREEZE_D:
+                        self.frozen = (C, bxy.copy())
+                        self.freeze_stats["freezes"] += 1
+                    if self.frozen is not None:
+                        newS = self.S
+                        self.freeze_stats["held_ticks"] += 1
+                self.S = newS
             # chaser
             if C is not None and not self.down[C]:
                 K = w.bodies[C]
                 if self.mission is None:
                     lu, kh = self._lineup(C, bxy)
                     p = np.array(K.pose()[0][:2])
+                    if self.lu_prev is not None and self.lu_prev[0] == C and self.possession_t is None and \
+                            float(np.linalg.norm(lu - self.lu_prev[1])) > LU_JUMP:
+                        self.lu_flips += 1                               # metric: the line-up point jumped
+                    self.lu_prev = (C, lu.copy())
                     via = via_point(p, lu, bxy, DETOUR_CLEAR, DETOUR_SIDE)
                     tgt = via if via is not None else lu
                     face = lu + np.array([math.cos(kh), math.sin(kh)]) if via is None else tgt
@@ -637,6 +671,7 @@ class Loose:
                 "decisions": self.decisions, "events": self.ev, "role_ticks": self.role_ticks,
                 "support_min_to_chaser_m": None if not self.support_min_to_chaser else round(min(self.support_min_to_chaser), 3),
                 "ball_moved_before_possession_m": self.ball_moved,
+                "freeze_spot": self.freeze_spot, "freeze": self.freeze_stats, "lineup_flips_before_possession": self.lu_flips,
                 "avoid_fallen": self.avoid_fallen, "avoid": {k: v for k, v in self.avoid.items() if not k.startswith("_")},
                 "lineup_overshoot_m": None if self.lu_over is None else round(self.lu_over, 3), "close_to_chaser": self.close[:400], "dd_contact_ticks": self.dd_contact_ticks, "support_ball_touch_ticks": self.sup_ball_touch}
 
@@ -743,7 +778,9 @@ def main():
     ap.add_argument("--spawn", choices=("stage2", "long"), default="stage2")
     ap.add_argument("--walk-cap", type=float, default=CHASER_WALK_CAP,
                     help="chaser's forward walking cap, m/s (default 0.40; 0.20 = Stage 2 behaviour)")
-    ap.add_argument("--avoid-fallen", action="store_true", help="chaser steers round a fallen duck (OFF by default)")
+    ap.add_argument("--freeze-spot", action="store_true", help="hold the support spot once the chaser is near its line-up (OFF by default)")
+    ap.add_argument("--no-avoid-fallen", dest="avoid_fallen", action="store_false",
+                    help="disable the chaser's fallen-duck avoidance (on by default since 2026-12-21; for A/B and to reproduce Stage 2)")
     ap.add_argument("--no-push", action="store_true", help="no induced falls")
     ap.add_argument("--seed-ep", type=int, default=0)
     a = ap.parse_args()
@@ -753,7 +790,7 @@ def main():
     eps = list(range(a.seed_base, a.seed_base + a.episodes))
     t0 = time.time()
     with ProcessPoolExecutor(a.workers, mp_context=mp.get_context("spawn")) as ex:
-        kw = {"gear": a.gear, "spawn": a.spawn, "walk_cap": a.walk_cap, "avoid_fallen": a.avoid_fallen, **({"induce": False} if a.no_push else {})}
+        kw = {"gear": a.gear, "spawn": a.spawn, "walk_cap": a.walk_cap, "avoid_fallen": a.avoid_fallen, "freeze_spot": a.freeze_spot, **({"induce": False} if a.no_push else {})}
         rows = list(ex.map(run, [(ep, kw) for ep in eps], timeout=7200))
     lines = [f"Rung 8 Stage 2 loose-ball battery: two clones, frozen stack (VelStand 4250 + neck clip, PrecisionStep v2, "
              f"BallKick v3 right --calib v3), GT, CPU MuJoCo + BAM; seeds {eps[0]}..{eps[-1]} ({time.time() - t0:.0f} s wall)",
@@ -769,7 +806,7 @@ def main():
 def run_viewer(a):
     import mujoco
     import mujoco.viewer
-    c = Loose(a.seed_ep, gear=a.gear, spawn=a.spawn, walk_cap=a.walk_cap, avoid_fallen=a.avoid_fallen, **({"induce": False} if a.no_push else {}))
+    c = Loose(a.seed_ep, gear=a.gear, spawn=a.spawn, walk_cap=a.walk_cap, avoid_fallen=a.avoid_fallen, freeze_spot=a.freeze_spot, **({"induce": False} if a.no_push else {}))
     w = c.w
 
     def disc(scn, pos, rgba, r):

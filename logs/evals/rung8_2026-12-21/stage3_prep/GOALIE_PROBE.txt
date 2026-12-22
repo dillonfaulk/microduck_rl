@@ -1,0 +1,25 @@
+Stage 3 measure-first probe (frozen VelStand 4250 + neck clip, CPU MuJoCo + BAM, ball drag 0.03)
+
+BLOCKING (ball rolled at a standing duck from 0.6 m; lateral offset of the ball centre, 5 mm steps)
+  facing the shot 0.2 m/s: blocked y from -150 to +150 mm (width 305 mm incl. step); passes inside that span: []; duck knocked over: 0
+  facing the shot 0.4 m/s: blocked y from -85 to +85 mm (width 175 mm incl. step); passes inside that span: []; duck knocked over: 0
+  side-on 0.2 m/s: blocked y from -150 to +150 mm (width 305 mm incl. step); passes inside that span: []; duck knocked over: 0
+  side-on 0.4 m/s: blocked y from -55 to +50 mm (width 110 mm incl. step); passes inside that span: []; duck knocked over: 0
+
+SIDEWAYS (VelStand vy from a stand, 10 episodes each, 4 s)
+  vy +0.10: falls 0/10; achieved 0.115 m/s; first 50 mm in 0.30 s, first 100 mm in 0.76 s (reached 100 mm 10/10)
+  vy -0.10: falls 0/10; achieved 0.098 m/s; first 50 mm in 0.70 s, first 100 mm in 1.18 s (reached 100 mm 10/10)
+  vy +0.15: falls 0/10; achieved 0.126 m/s; first 50 mm in 0.28 s, first 100 mm in 0.72 s (reached 100 mm 10/10)
+  vy -0.15: falls 0/10; achieved 0.113 m/s; first 50 mm in 0.30 s, first 100 mm in 0.78 s (reached 100 mm 10/10)
+  vy +0.20: falls 0/10; achieved 0.132 m/s; first 50 mm in 0.26 s, first 100 mm in 0.70 s (reached 100 mm 10/10)
+  vy -0.20: falls 0/10; achieved 0.122 m/s; first 50 mm in 0.28 s, first 100 mm in 0.74 s (reached 100 mm 10/10)
+  vy +0.30: falls 0/10; achieved 0.143 m/s; first 50 mm in 0.28 s, first 100 mm in 0.72 s (reached 100 mm 10/10)
+  vy -0.30: falls 0/10; achieved 0.128 m/s; first 50 mm in 0.26 s, first 100 mm in 0.72 s (reached 100 mm 10/10)
+
+COMPUTE (one process, 500 control steps)
+  2 ducks: 0.88 ms per 20 ms step = 22.67x real time
+  4 ducks: 6.18 ms per 20 ms step = 3.24x real time
+  6 ducks: 4.76 ms per 20 ms step = 4.2x real time
+
+NOTES (2026-12-21): the BLOCKING lines above are from the first run and INVALID (a 0.6 m start: slow balls stopped short of the duck, and 'passed' needed 0.15 m behind it). Corrected run: BLOCKING.txt.
+The COMPUTE lines above ran 3 worlds concurrently with oversubscribed threads (load ~190) and are noisy. Sequential re-time, 1,000 steps, ducks standing apart: 2 ducks 0.92 ms/step (21.6x real time), 4 ducks 1.80 ms (11.1x), 6 ducks 2.79 ms (7.2x).

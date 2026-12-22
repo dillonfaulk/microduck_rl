@@ -1,0 +1,7 @@
+BLOCKING (ball rolled from 0.30 m at a duck standing 2 s; offset of the ball centre, 5 mm steps; B = touched the duck, p = passed its line untouched, . = stopped short)
+  0 0.15: none blocked
+  facing 0.30 m/s: pppppppppppBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBppppppppppp  blocked -95..+95 mm = 195 mm; knocked over 0
+  facing 0.45 m/s: pppppppppppBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBppppppppppp  blocked -95..+95 mm = 195 mm; knocked over 0
+  90 0.15: none blocked
+  side-on 0.30 m/s: pppppppppppppppppppBBBBBBBBBBBBBBBBBBBBBBBppppppppppppppppppp  blocked -55..+55 mm = 115 mm; knocked over 0
+  side-on 0.45 m/s: pppppppppppppppppppBBBBBBBBBBBBBBBBBBBBBBBBpppppppppppppppppp  blocked -55..+60 mm = 120 mm; knocked over 0

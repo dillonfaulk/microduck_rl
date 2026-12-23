@@ -17,8 +17,8 @@ sys.path.insert(0, os.path.abspath(os.path.join(HERE, "../../../../scripts")))
 import rung8_loose as rl  # noqa: E402
 from rung8_chase_ab import ci  # noqa: E402
 
-ARMS = {"walk 0.20": {"gear": "walk", "walk_cap": 0.20, "avoid_fallen": False}, "sprint": {"gear": "sprint", "walk_cap": 0.20, "avoid_fallen": False},
-        "walk 0.40": {"gear": "walk", "walk_cap": 0.40, "avoid_fallen": False}, "walk 0.45": {"gear": "walk", "walk_cap": 0.45, "avoid_fallen": False}}
+ARMS = {"walk 0.20": {"gear": "walk", "walk_cap": 0.20, "avoid_fallen": False, "freeze_spot": False}, "sprint": {"gear": "sprint", "walk_cap": 0.20, "avoid_fallen": False, "freeze_spot": False},
+        "walk 0.40": {"gear": "walk", "walk_cap": 0.40, "avoid_fallen": False, "freeze_spot": False}, "walk 0.45": {"gear": "walk", "walk_cap": 0.45, "avoid_fallen": False, "freeze_spot": False}}
 
 
 def go(job):

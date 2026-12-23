@@ -107,4 +107,5 @@ def test_supervisor_defaults_2026_12_20():
     assert p["walk_cap"].default == 0.40 == rl.CHASER_WALK_CAP      # Dillon 2026-12-20: chaser walks at 0.40
     assert p["avoid_fallen"].default is True                        # standing behaviour, Dillon 2026-12-21
     assert p["gear"].default == "walk"                              # sprint stays an option
+    assert p["freeze_spot"].default is True                         # Dillon 2026-12-23
     assert rl.WALK_MAX == 0.20                                      # supporter (and --walk-cap 0.20) unchanged

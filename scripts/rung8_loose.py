@@ -85,7 +85,7 @@ CHASER_WALK_CAP = 0.40
 # it, steps straight out if already inside, and WAITS outside it if the fallen duck blocks the kick (within AVOID_R of
 # the line-up point or AVOID_BALL of the ball) until that duck is up again.
 AVOID_R, AVOID_SIDE, AVOID_BALL, AVOID_STEP = 0.35, 0.45, 0.30, 0.30
-# support-spot freeze (Dillon 2026-12-21: build it, flag-gated and measured; OFF by default). The support spot follows the
+# support-spot freeze (Dillon 2026-12-21: build it, flag-gated and measured; DEFAULT ON since Dillon 2026-12-22/23, --no-freeze-spot). The support spot follows the
 # supporter's own bearing from the ball; a supporter standing next to the ball (typically one just up from a fall) makes
 # that bearing swing, the spot flips side, the chaser's line-up point (aimed at the spot) flips with it and the chaser
 # circles (12-17 s tails, 2026-12-20). Fix: once the chaser is within FREEZE_D of its line-up point, hold the spot (so the
@@ -253,7 +253,7 @@ def _sprint_session():
 
 
 class Loose:
-    def __init__(self, ep, viewer=None, induce=None, gear="walk", spawn="stage2", walk_cap=CHASER_WALK_CAP, avoid_fallen=True, freeze_spot=False):
+    def __init__(self, ep, viewer=None, induce=None, gear="walk", spawn="stage2", walk_cap=CHASER_WALK_CAP, avoid_fallen=True, freeze_spot=True):
         """gear: "walk" (Stage 2, the default) or "sprint" (the chaser may sprint). spawn: "stage2" or "long" (ball
         1.5-2.6 m from both ducks). walk_cap: forward walking cap of the CHASER only (None = 0.20, Stage 2)."""
         self.walk_cap = None if walk_cap is None or abs(walk_cap - WALK_MAX) < 1e-9 else walk_cap   # 0.20 = Stage 2 code path
@@ -778,7 +778,8 @@ def main():
     ap.add_argument("--spawn", choices=("stage2", "long"), default="stage2")
     ap.add_argument("--walk-cap", type=float, default=CHASER_WALK_CAP,
                     help="chaser's forward walking cap, m/s (default 0.40; 0.20 = Stage 2 behaviour)")
-    ap.add_argument("--freeze-spot", action="store_true", help="hold the support spot once the chaser is near its line-up (OFF by default)")
+    ap.add_argument("--no-freeze-spot", dest="freeze_spot", action="store_false",
+                    help="disable the support-spot freeze (on by default since 2026-12-23; for A/B and to reproduce earlier batteries)")
     ap.add_argument("--no-avoid-fallen", dest="avoid_fallen", action="store_false",
                     help="disable the chaser's fallen-duck avoidance (on by default since 2026-12-21; for A/B and to reproduce Stage 2)")
     ap.add_argument("--no-push", action="store_true", help="no induced falls")

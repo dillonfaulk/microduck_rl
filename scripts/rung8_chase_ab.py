@@ -78,7 +78,7 @@ if __name__ == "__main__":
         for push in (False, True):
             for gear in ("walk", "sprint"):
                 for ep in range(a.seed_base, a.seed_base + a.n):
-                    jobs.append((ep, {"gear": gear, "spawn": spawn, "walk_cap": 0.20, "avoid_fallen": False, **({} if push else {"induce": False})}))
+                    jobs.append((ep, {"gear": gear, "spawn": spawn, "walk_cap": 0.20, "avoid_fallen": False, "freeze_spot": False, **({} if push else {"induce": False})}))
                     tags.append(push)
     with ProcessPoolExecutor(a.workers, mp_context=mp.get_context("spawn")) as ex:
         rows = list(ex.map(rl.run, jobs, chunksize=2))

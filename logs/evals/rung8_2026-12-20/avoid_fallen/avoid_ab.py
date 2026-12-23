@@ -24,7 +24,7 @@ from rung8_chase_ab import ci  # noqa: E402
 
 def go(job):
     arm, spawn, push, ep = job
-    r = rl.run((ep, {"walk_cap": 0.40, "avoid_fallen": arm == "on", "spawn": spawn, **({} if push else {"induce": False})}))
+    r = rl.run((ep, {"walk_cap": 0.40, "avoid_fallen": arm == "on", "freeze_spot": False, "spawn": spawn, **({} if push else {"induce": False})}))
     r.update(arm=arm, push_cell=push)
     r.pop("decisions")
     r["close_n"] = len(r.pop("close_to_chaser"))

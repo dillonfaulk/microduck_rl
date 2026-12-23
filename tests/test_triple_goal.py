@@ -65,6 +65,6 @@ def test_ball_phases_through_ghost_posts_but_not_outer_posts():
             touched |= any(gid in (int(c.geom1), int(c.geom2)) for c in d.contact[:d.ncon])
         res[name] = (touched, float(d.qpos[qa]))
     for g in ("goal_t_ghost_left", "goal_t_ghost_right"):
-        assert not res[g][0] and res[g][1] > 0.10, res        # through, untouched
+        assert not res[g][0] and res[g][1] > 0.045, res       # through and fully past the post (radius 0.010 + ball 0.035)
     for g in ("goal_t_post_left", "goal_t_post_right"):
         assert res[g][0], res                                   # the solid posts are hit

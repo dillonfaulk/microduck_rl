@@ -1,0 +1,52 @@
+witcheer kick-right standalone baseline vs our right kicks (KickSim, allcollisions_ball, VelStand 1.5 s pre-stand, hand-back at the kick's design hold: witcheer 1.0 s, ours 2.0 s; 5 s from the swap-in; neck clip on)
+
+== witcheer (policy.onnx)
+  A standard (50): kicked 47/50; standing at 5 s 50/50; falls 0 in the kick + 0 after hand-back; travel 1 s 0.84 / 2 s 1.76 / 5 s 4.50 m; peak 1.15 m/s; dir err signed 17.40 deg, |dir| median 17.40 p90 21.4; contact 0.12 s
+  B placement sweep, all 250: kicked 216/250; standing at 5 s 250/250; falls 0 in the kick + 0 after hand-back; travel 1 s 0.79 / 2 s 1.62 / 5 s 4.11 m; peak 1.09 m/s; dir err signed 17.20 deg, |dir| median 19.85 p90 29.3; contact 0.12 s
+    kicked-and-standing per cell (rows: forward x -30..+30 mm, columns: sideways y -30..+30 mm, toward the left foot = +):
+    x  -30:  9/10 1.32m -27.80d |  9/10 1.87m  2.70d | 10/10 1.81m 18.20d | 10/10 1.69m 20.70d | 10/10 1.39m 32.45d
+    x  -15:  9/10 1.61m -23.70d | 10/10 1.92m -0.30d | 10/10 1.72m 21.10d |  8/10 1.69m 21.15d | 10/10 1.54m 28.95d
+    x   +0: 10/10 1.69m -19.05d | 10/10 1.97m -0.75d |  9/10 1.79m 19.00d | 10/10 1.73m 21.45d | 10/10 1.50m 25.45d
+    x  +15:  9/10 1.41m -17.10d |  8/10 1.71m -0.70d | 10/10 1.57m 16.85d |  8/10 1.47m 19.80d |  9/10 1.24m 23.70d
+    x  +30:  3/10 0.12m -66.50d | 10/10 1.00m -7.30d | 10/10 0.81m 11.05d |  5/10 0.58m 17.20d |  0/10    -m     -d
+  C heading -20 deg (10): kicked 10/10; standing at 5 s 10/10; falls 0 in the kick + 0 after hand-back; travel 1 s 0.75 / 2 s 1.53 / 5 s 3.84 m; peak 1.14 m/s; dir err signed -23.40 deg, |dir| median 23.40 p90 25.5; contact 0.10 s
+  C heading -10 deg (10): kicked 10/10; standing at 5 s 10/10; falls 0 in the kick + 0 after hand-back; travel 1 s 0.98 / 2 s 1.98 / 5 s 4.98 m; peak 1.36 m/s; dir err signed -0.60 deg, |dir| median 1.30 p90 3.4; contact 0.10 s
+  C heading  -5 deg (10): kicked 10/10; standing at 5 s 10/10; falls 0 in the kick + 0 after hand-back; travel 1 s 0.95 / 2 s 1.94 / 5 s 4.91 m; peak 1.30 m/s; dir err signed 10.60 deg, |dir| median 10.60 p90 11.5; contact 0.12 s
+  C heading  +5 deg (10): kicked 10/10; standing at 5 s 10/10; falls 0 in the kick + 0 after hand-back; travel 1 s 0.82 / 2 s 1.72 / 5 s 4.42 m; peak 1.08 m/s; dir err signed 20.85 deg, |dir| median 20.85 p90 22.0; contact 0.12 s
+  C heading +10 deg (10): kicked 6/10; standing at 5 s 10/10; falls 0 in the kick + 0 after hand-back; travel 1 s 0.77 / 2 s 1.64 / 5 s 4.23 m; peak 1.00 m/s; dir err signed 20.30 deg, |dir| median 20.30 p90 23.1; contact 0.13 s
+  C heading +20 deg (10): kicked 10/10; standing at 5 s 10/10; falls 0 in the kick + 0 after hand-back; travel 1 s 0.56 / 2 s 1.20 / 5 s 3.11 m; peak 0.70 m/s; dir err signed 28.60 deg, |dir| median 28.60 p90 30.1; contact 0.14 s
+  D no ball at the toe (20): falls 0, standing at 5 s 20/20
+
+== v3 right (v3_right_ft_model_1875.onnx)
+  A standard (50): kicked 50/50; standing at 5 s 50/50; falls 0 in the kick + 0 after hand-back; travel 1 s 0.21 / 2 s 0.45 / 5 s 1.18 m; peak 0.37 m/s; dir err signed 1.90 deg, |dir| median 2.55 p90 5.1; contact 0.20 s
+  B placement sweep, all 250: kicked 200/250; standing at 5 s 250/250; falls 0 in the kick + 0 after hand-back; travel 1 s 0.23 / 2 s 0.50 / 5 s 1.31 m; peak 0.40 m/s; dir err signed 2.55 deg, |dir| median 5.95 p90 28.1; contact 0.18 s
+    kicked-and-standing per cell (rows: forward x -30..+30 mm, columns: sideways y -30..+30 mm, toward the left foot = +):
+    x  -30: 10/10 0.56m -30.40d | 10/10 0.77m  0.85d | 10/10 0.73m  4.90d | 10/10 0.67m  5.75d | 10/10 0.59m 19.25d
+    x  -15: 10/10 0.47m -31.55d | 10/10 0.58m -1.90d | 10/10 0.59m  4.40d | 10/10 0.62m  3.65d | 10/10 0.55m 18.85d
+    x   +0: 10/10 0.37m -27.25d | 10/10 0.47m -5.20d | 10/10 0.49m  3.20d | 10/10 0.50m  2.45d | 10/10 0.44m 17.15d
+    x  +15: 10/10 0.19m -22.55d | 10/10 0.27m -4.60d | 10/10 0.27m  1.85d | 10/10 0.28m  2.90d | 10/10 0.18m 15.50d
+    x  +30:  0/10    -m     -d |  0/10    -m     -d |  0/10    -m     -d |  0/10    -m     -d |  0/10    -m     -d
+  C heading -20 deg (10): kicked 10/10; standing at 5 s 10/10; falls 0 in the kick + 0 after hand-back; travel 1 s 0.24 / 2 s 0.52 / 5 s 1.36 m; peak 0.41 m/s; dir err signed -28.90 deg, |dir| median 28.90 p90 30.1; contact 0.16 s
+  C heading -10 deg (10): kicked 10/10; standing at 5 s 10/10; falls 0 in the kick + 0 after hand-back; travel 1 s 0.25 / 2 s 0.55 / 5 s 1.43 m; peak 0.41 m/s; dir err signed -5.10 deg, |dir| median 5.10 p90 8.0; contact 0.18 s
+  C heading  -5 deg (10): kicked 10/10; standing at 5 s 10/10; falls 0 in the kick + 0 after hand-back; travel 1 s 0.24 / 2 s 0.51 / 5 s 1.33 m; peak 0.39 m/s; dir err signed 3.20 deg, |dir| median 3.20 p90 5.0; contact 0.18 s
+  C heading  +5 deg (10): kicked 10/10; standing at 5 s 10/10; falls 0 in the kick + 0 after hand-back; travel 1 s 0.21 / 2 s 0.45 / 5 s 1.20 m; peak 0.38 m/s; dir err signed 3.20 deg, |dir| median 3.40 p90 5.9; contact 0.20 s
+  C heading +10 deg (10): kicked 10/10; standing at 5 s 10/10; falls 0 in the kick + 0 after hand-back; travel 1 s 0.20 / 2 s 0.43 / 5 s 1.13 m; peak 0.39 m/s; dir err signed 3.40 deg, |dir| median 3.40 p90 8.2; contact 0.20 s
+  C heading +20 deg (10): kicked 10/10; standing at 5 s 10/10; falls 0 in the kick + 0 after hand-back; travel 1 s 0.12 / 2 s 0.28 / 5 s 0.73 m; peak 0.26 m/s; dir err signed 20.35 deg, |dir| median 20.35 p90 23.7; contact 0.22 s
+  D no ball at the toe (20): falls 0, standing at 5 s 20/20
+
+== v2 right (2026-11-13_18-51-32_v2_right_chunk1_model_1250.onnx)
+  A standard (50): kicked 49/50; standing at 5 s 50/50; falls 0 in the kick + 0 after hand-back; travel 1 s 0.20 / 2 s 0.43 / 5 s 1.12 m; peak 0.38 m/s; dir err signed 6.60 deg, |dir| median 14.70 p90 24.3; contact 0.18 s
+  B placement sweep, all 250: kicked 184/250; standing at 5 s 250/250; falls 0 in the kick + 0 after hand-back; travel 1 s 0.22 / 2 s 0.48 / 5 s 1.23 m; peak 0.41 m/s; dir err signed 7.95 deg, |dir| median 18.85 p90 40.3; contact 0.16 s
+    kicked-and-standing per cell (rows: forward x -30..+30 mm, columns: sideways y -30..+30 mm, toward the left foot = +):
+    x  -30: 10/10 0.51m -18.85d | 10/10 0.76m  4.40d | 10/10 0.75m 15.10d | 10/10 0.67m 18.00d | 10/10 0.69m 23.55d
+    x  -15: 10/10 0.35m -13.80d | 10/10 0.54m  4.35d | 10/10 0.51m 22.25d | 10/10 0.52m 22.95d | 10/10 0.52m 23.80d
+    x   +0: 10/10 0.08m -69.35d | 10/10 0.47m -21.10d | 10/10 0.46m 10.15d | 10/10 0.42m 21.95d | 10/10 0.37m 21.30d
+    x  +15:  0/10    -m     -d | 10/10 0.18m -42.60d | 10/10 0.27m -4.40d |  8/10 0.17m  0.30d |  6/10 0.13m -5.40d
+    x  +30:  0/10    -m     -d |  0/10    -m     -d |  0/10    -m     -d |  0/10    -m     -d |  0/10    -m     -d
+  C heading -20 deg (10): kicked 10/10; standing at 5 s 10/10; falls 0 in the kick + 0 after hand-back; travel 1 s 0.20 / 2 s 0.43 / 5 s 1.10 m; peak 0.43 m/s; dir err signed -13.80 deg, |dir| median 13.80 p90 16.7; contact 0.14 s
+  C heading -10 deg (10): kicked 10/10; standing at 5 s 10/10; falls 0 in the kick + 0 after hand-back; travel 1 s 0.22 / 2 s 0.47 / 5 s 1.22 m; peak 0.45 m/s; dir err signed -2.10 deg, |dir| median 2.75 p90 6.7; contact 0.16 s
+  C heading  -5 deg (10): kicked 10/10; standing at 5 s 10/10; falls 0 in the kick + 0 after hand-back; travel 1 s 0.24 / 2 s 0.50 / 5 s 1.30 m; peak 0.45 m/s; dir err signed 3.20 deg, |dir| median 3.20 p90 6.1; contact 0.16 s
+  C heading  +5 deg (10): kicked 10/10; standing at 5 s 10/10; falls 0 in the kick + 0 after hand-back; travel 1 s 0.18 / 2 s 0.40 / 5 s 1.03 m; peak 0.36 m/s; dir err signed 17.45 deg, |dir| median 17.45 p90 19.4; contact 0.18 s
+  C heading +10 deg (10): kicked 9/10; standing at 5 s 10/10; falls 0 in the kick + 0 after hand-back; travel 1 s 0.14 / 2 s 0.31 / 5 s 0.81 m; peak 0.32 m/s; dir err signed 21.80 deg, |dir| median 21.80 p90 24.0; contact 0.18 s
+  C heading +20 deg (10): kicked 10/10; standing at 5 s 10/10; falls 0 in the kick + 0 after hand-back; travel 1 s 0.11 / 2 s 0.24 / 5 s 0.63 m; peak 0.21 m/s; dir err signed 5.05 deg, |dir| median 5.05 p90 10.6; contact 0.21 s
+  D no ball at the toe (20): falls 0, standing at 5 s 20/20

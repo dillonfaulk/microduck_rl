@@ -30,6 +30,7 @@ from goto_point import CONTROL_DT, DuckSim  # noqa: E402
 SCENES = {"ball": "src/mjlab_microduck/robot/microduck/scene_ball.xml",
           "allcollisions_ball": "src/mjlab_microduck/robot/microduck/scene_allcollisions_ball.xml",
           "allcollisions_ball_goal": "src/mjlab_microduck/robot/microduck/scene_allcollisions_ball_goal.xml",
+          "allcollisions_ball_goal3": "src/mjlab_microduck/robot/microduck/scene_allcollisions_ball_goal3.xml",   # + triple goal (Stage 3a)
           "field": "src/mjlab_microduck/robot/microduck/scene_field.xml",
           "field4": "src/mjlab_microduck/robot/microduck/scene_field4.xml"}   # THE field from 2026-11-18
 # microduck_ball_kick_env_cfg

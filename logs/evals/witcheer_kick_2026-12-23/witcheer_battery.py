@@ -5,6 +5,10 @@ VelStand 4250 stands 1.5 s, ball placed at the offset under test (settled yaw fr
 takes back over after the kick's design hold (witcheer 1.0 s, ours 2.0 s), 5 s from the swap-in.
 
   env -u PYTHONPATH MICRODUCK_NECK_CLIP=1 OMP_NUM_THREADS=1 uv run python logs/evals/witcheer_kick_2026-12-23/witcheer_battery.py
+
+Viewer (added 2026-12-24; watch only, scores nothing; no PRIME prefix). Plays --reps episodes back to back from --seed:
+  env -u PYTHONPATH MICRODUCK_NECK_CLIP=1 uv run python logs/evals/witcheer_kick_2026-12-23/witcheer_battery.py --viewer --pol witcheer --seed 1000
+  --pol witcheer | v3 | v2    --cell A (standard spot, default) | B --dx MM --dy MM | C --heading DEG | D (no ball)
 """
 import json
 import math
@@ -39,7 +43,7 @@ def sim_for(name):
     return _C["sim"], _C["vel"], _C["kb"]
 
 
-def episode(job):
+def episode(job, step_hook=None):
     name, cell, param, seed = job
     sim, vel, kb = sim_for(name)
     hold = POL[name][1]
@@ -48,6 +52,8 @@ def episode(job):
     sim.policy.ort_session = vel
     while sim.t < PRESTAND_S - 1e-9:
         sim.step()
+        if step_hook is not None:
+            step_hook(sim, "pre-stand (VelStand)")
     (_, _, yaw), _, _ = sim.pose()
     ox, oy = kb.BALL_OFFSET_X, -kb.BALL_OFFSET_ABS_Y
     if cell == "A":
@@ -73,6 +79,8 @@ def episode(job):
         sim.step()
         bxy, bv = sim.ball()
         peak = max(peak, float(bv @ kdir))
+        if step_hook is not None:
+            step_hook(sim, f"{'VelStand (hand-back)' if swapped else name + ' kick'}  ball {np.linalg.norm(bv):.2f} m/s  peak {peak:.2f}")
         if contact is None and np.linalg.norm(bv) > kb.MOVED:
             contact = sim.t
         for T in (1.0, 2.0):
@@ -126,7 +134,53 @@ def line(q):
             f"{(f'{np.percentile(de, 90):.1f}' if de else '-')}; contact {med([r['contact_t'] for r in k if r['contact_t'] is not None])} s")
 
 
+def viewer(a):
+    import time
+    import mujoco
+    import mujoco.viewer
+    name = {"witcheer": "witcheer", "v3": "v3 right", "v2": "v2 right"}[a.pol]
+    param = {"A": None, "B": (a.dx / 1000, a.dy / 1000), "C": a.heading, "D": None}[a.cell]
+    sim, _, _ = sim_for(name)
+    with mujoco.viewer.launch_passive(sim.model, sim.data, show_left_ui=False, show_right_ui=False) as v:
+        v.cam.distance, v.cam.elevation, v.cam.azimuth = 2.0, -30, 135
+        st = {"last": time.time()}
+        for k in range(a.reps):
+            seed = a.seed + k
+
+            def hook(s, phase):
+                if not v.is_running():
+                    raise SystemExit
+                bxy, _ = s.ball()
+                v.cam.lookat[:] = [bxy[0], bxy[1], 0.05] if "pre-stand" not in phase else [s.data.qpos[s.qa], s.data.qpos[s.qa + 1], 0.1]
+                v.set_texts((mujoco.mjtFontScale.mjFONTSCALE_150, mujoco.mjtGridPos.mjGRID_TOPLEFT,
+                             f"{name}  cell {a.cell}  seed {seed}  t {s.t:4.1f}s", phase))
+                v.sync()
+                dt = 0.02 / a.speed - (time.time() - st["last"])
+                if dt > 0:
+                    time.sleep(dt)
+                st["last"] = time.time()
+
+            r = episode((name, a.cell, param, seed), step_hook=hook)
+            print(f"seed {seed}: kicked {r['kicked']}  peak {r['peak']} m/s  travel 1/2/5 s {r['travel_1s']}/{r['travel_2s']}/{r['travel_5s']} m  "
+                  f"dir {r['dir_err_deg']} deg  fell {r['fell_t']}  standing at end {r['standing_end']}")
+            time.sleep(1.0)
+
+
 if __name__ == "__main__":
+    if "--viewer" in sys.argv:
+        import argparse
+        ap = argparse.ArgumentParser()
+        ap.add_argument("--viewer", action="store_true")
+        ap.add_argument("--pol", default="witcheer", choices=["witcheer", "v3", "v2"])
+        ap.add_argument("--cell", default="A", choices=["A", "B", "C", "D"])
+        ap.add_argument("--dx", type=float, default=0.0, help="cell B forward offset, mm")
+        ap.add_argument("--dy", type=float, default=0.0, help="cell B sideways offset, mm (+ = toward the left foot)")
+        ap.add_argument("--heading", type=float, default=0.0, help="cell C heading offset, deg")
+        ap.add_argument("--seed", type=int, default=1000)
+        ap.add_argument("--reps", type=int, default=3)
+        ap.add_argument("--speed", type=float, default=1.0, help="playback speed (0.5 = half speed)")
+        viewer(ap.parse_args())
+        sys.exit(0)
     J = jobs()
     order = sorted(range(len(J)), key=lambda i: J[i][0])            # group by policy so each worker loads few models
     with ProcessPoolExecutor(15, mp_context=mp.get_context("spawn")) as ex:

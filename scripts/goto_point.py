@@ -51,9 +51,22 @@ class DuckSim:
         self.qa, self.va = self.model.jnt_qposadr[fj], self.model.jnt_dofadr[fj]
         self.trunk_body = self.model.jnt_bodyid[fj]
         self.t = 0.0
+        # Load-time values BAM's update() overwrites in the MODEL every physics step (restored on reset).
+        self._dof_frictionloss0 = self.model.dof_frictionloss.copy()
+        self._dof_damping0 = self.model.dof_damping.copy()
 
     def reset(self, x=0.0, y=0.0, yaw=0.0):
         d, qa = self.data, self.qa
+        # Episode isolation (2026-12-26 reset fix): a reset must leave the sim exactly as freshly loaded, so a seed
+        # gives the same episode whatever ran before it on this sim. Five things carried over: BAM-written joint
+        # friction/damping (in the model), last torques (ctrl), the solver warm-start, the delay-buffer index, and
+        # BAM's last_ts (re-synced after the clock reset below). logs/evals/reset_fix_2026-12-26/PLAN.md.
+        self.model.dof_frictionloss[:] = self._dof_frictionloss0
+        self.model.dof_damping[:] = self._dof_damping0
+        d.ctrl[:] = 0
+        d.qacc_warmstart[:] = 0
+        if self.policy.action_buffer is not None:
+            self.policy.buffer_index = 0
         d.qpos[qa:qa + 3] = [x, y, 0.125]
         d.qpos[qa + 3:qa + 7] = [math.cos(yaw / 2), 0, 0, math.sin(yaw / 2)]
         for i, q in enumerate(self.policy.joint_qpos_indices):
@@ -66,6 +79,7 @@ class DuckSim:
             for a in p.action_buffer:
                 a[:] = 0
         self.bam.reset(d.qpos)
+        self.bam.last_ts = d.time                 # bam's reset() leaves last_ts at the old episode's end time
         self.policy.set_position_targets(self.policy.default_pose)
         self.set_twist((0.0, 0.0, 0.0))
         mujoco.mj_forward(self.model, d)

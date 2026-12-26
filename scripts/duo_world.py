@@ -115,6 +115,15 @@ class DuckBody:
         """This body only: trunk pose, joints at the default pose, its velocities zeroed, its policy state
         (last action, delay buffer) and BAM controller reset. Other bodies and the ball are untouched."""
         d, qa, p = self.data, self.qa, self.policy
+        # Episode isolation (2026-12-26 reset fix, as DuckSim.reset): this body's BAM-written joint friction/damping
+        # back to load-time values, its last torques, its delay-buffer index, its BAM last_ts (below). The shared
+        # solver warm-start is the world's: DuoWorld.reset_clock(). logs/evals/reset_fix_2026-12-26/PLAN.md.
+        w = self.world
+        self.model.dof_frictionloss[self.dof_ids] = w._dof_frictionloss0[self.dof_ids]
+        self.model.dof_damping[self.dof_ids] = w._dof_damping0[self.dof_ids]
+        d.ctrl[self.bam.act_indexes] = 0
+        if p.action_buffer is not None:
+            p.buffer_index = 0
         d.qpos[qa:qa + 3] = [x, y, z]
         d.qpos[qa + 3:qa + 7] = [math.cos(yaw / 2), 0, 0, math.sin(yaw / 2)]
         for i, q in enumerate(p.joint_qpos_indices):
@@ -125,6 +134,7 @@ class DuckBody:
             for a in p.action_buffer:
                 a[:] = 0
         self.bam.reset(d.qpos)
+        self.bam.last_ts = d.time
         p.set_position_targets(p.default_pose)
         self.set_twist((0.0, 0.0, 0.0))
         mujoco.mj_forward(self.model, d)
@@ -191,6 +201,8 @@ class DuoWorld:
         self.bodies = [DuckBody(self, i, p, c, o, delay) for i, (p, c, o) in enumerate(zip(self.prefixes, ctrls, onnxs))]
         for b in self.bodies:
             _single_equivalent_friction_ids(self.model, b)
+        self._dof_frictionloss0 = self.model.dof_frictionloss.copy()   # BAM overwrites these in the model each step
+        self._dof_damping0 = self.model.dof_damping.copy()
         self.t = 0.0
 
     def ball(self):
@@ -203,8 +215,13 @@ class DuoWorld:
         mujoco.mj_forward(self.model, self.data)
 
     def reset_clock(self):
+        """Start a new episode's clock. Also clears the shared solver warm-start and re-syncs every body's BAM
+        last_ts (2026-12-26 reset fix): call before the bodies' reset(), as Loose.run does."""
         self.t = 0.0
         self.data.time = 0.0
+        self.data.qacc_warmstart[:] = 0
+        for b in self.bodies:
+            b.bam.last_ts = 0.0
 
     def step(self):
         """One 50 Hz control step for every body, then the shared physics (DuckSim.step's sequence)."""

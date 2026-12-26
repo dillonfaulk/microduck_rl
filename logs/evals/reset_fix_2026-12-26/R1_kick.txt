@@ -1,0 +1,16 @@
+R1 order-independence, kick: 14 episodes; fresh sim vs warm sim (two orders)
+  ["witcheer", "A", null, 1000]: order1 == fresh, order2 == fresh
+  ["witcheer", "A", null, 1001]: order1 == fresh, order2 == fresh
+  ["witcheer", "A", null, 1002]: order1 == fresh, order2 == fresh
+  ["witcheer", "A", null, 1003]: order1 == fresh, order2 == fresh
+  ["witcheer", "B", [0.015, -0.015], 1100]: order1 == fresh, order2 == fresh
+  ["witcheer", "C", 10, 1400]: order1 == fresh, order2 == fresh
+  ["witcheer", "D", null, 1500]: order1 == fresh, order2 == fresh
+  ["v3 right", "A", null, 1000]: order1 == fresh, order2 == fresh
+  ["v3 right", "A", null, 1001]: order1 == fresh, order2 == fresh
+  ["v3 right", "A", null, 1002]: order1 == fresh, order2 == fresh
+  ["v3 right", "A", null, 1003]: order1 == fresh, order2 == fresh
+  ["v3 right", "B", [0.015, -0.015], 1100]: order1 == fresh, order2 == fresh
+  ["v3 right", "C", 10, 1400]: order1 == fresh, order2 == fresh
+  ["v3 right", "D", null, 1500]: order1 == fresh, order2 == fresh
+  RESULT: 14/14 identical in both orders -> PASS

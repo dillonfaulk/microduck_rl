@@ -1,0 +1,6 @@
+R1 order-independence, goal3: 4 episodes; fresh sim vs warm sim (two orders)
+  [0.8, "left", 3000]: order1 == fresh, order2 == fresh
+  [0.8, "centre", 3001]: order1 == fresh, order2 == fresh
+  [1.2, "right", 3002]: order1 == fresh, order2 == fresh
+  [0.8, "right", 3003]: order1 == fresh, order2 == fresh
+  RESULT: 4/4 identical in both orders -> PASS

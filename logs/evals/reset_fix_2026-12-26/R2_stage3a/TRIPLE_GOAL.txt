@@ -1,0 +1,13 @@
+Rung 8 Stage 3a triple goal (670 mm mouth, ghost inner posts), no defenders: BallKick v3 right --calib v3, PrecisionStep v2, VelStand 4250 + neck clip, ground truth; seeds 3000..3299; approach angles cycled 0/+-45/+-90
+
+== goal 0.8 m past the ball: 150 shots  -> BAR (locked): >= 90% in the chosen zone: 147/150 = 98.0% MET
+  aim left  : in chosen zone 49/50; goals 49 (zones L/C/R 49/0/0), posts 1, misses 0, short 0, no result 0; crossing offset from the aim point median -4 mm [p10 -38, p90 +38]; aborted 0, falls 0, duck hit a post 0
+  aim centre: in chosen zone 50/50; goals 50 (zones L/C/R 0/50/0), posts 0, misses 0, short 0, no result 0; crossing offset from the aim point median +3 mm [p10 -36, p90 +33]; aborted 0, falls 0, duck hit a post 0
+  aim right : in chosen zone 48/50; goals 48 (zones L/C/R 0/0/48), posts 2, misses 0, short 0, no result 0; crossing offset from the aim point median +3 mm [p10 -44, p90 +30]; aborted 0, falls 0, duck hit a post 0
+
+== goal 1.2 m past the ball: 150 shots  (reported, no bar): 144/150 in the chosen zone
+  aim left  : in chosen zone 48/50; goals 48 (zones L/C/R 48/0/0), posts 2, misses 0, short 0, no result 0; crossing offset from the aim point median +9 mm [p10 -77, p90 +39]; aborted 0, falls 0, duck hit a post 0
+  aim centre: in chosen zone 50/50; goals 50 (zones L/C/R 0/50/0), posts 0, misses 0, short 0, no result 0; crossing offset from the aim point median -2 mm [p10 -56, p90 +45]; aborted 0, falls 0, duck hit a post 0
+  aim right : in chosen zone 46/50; goals 47 (zones L/C/R 0/1/46), posts 3, misses 0, short 0, no result 0; crossing offset from the aim point median +6 mm [p10 -49, p90 +52]; aborted 0, falls 0, duck hit a post 0
+
+GHOST POSTS (BAR, locked: 0 ball contacts): contacts with a ghost post 0 over 300 shots; shots whose ball passed through a ghost post's footprint 15 (phasing exercised)

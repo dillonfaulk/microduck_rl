@@ -50,3 +50,5 @@ witcheer kick-right standalone baseline vs our right kicks (KickSim, allcollisio
   C heading +10 deg (10): kicked 9/10; standing at 5 s 10/10; falls 0 in the kick + 0 after hand-back; travel 1 s 0.14 / 2 s 0.31 / 5 s 0.81 m; peak 0.32 m/s; dir err signed 21.80 deg, |dir| median 21.80 p90 24.0; contact 0.18 s
   C heading +20 deg (10): kicked 10/10; standing at 5 s 10/10; falls 0 in the kick + 0 after hand-back; travel 1 s 0.11 / 2 s 0.24 / 5 s 0.63 m; peak 0.21 m/s; dir err signed 5.05 deg, |dir| median 5.05 p90 10.6; contact 0.21 s
   D no ball at the toe (20): falls 0, standing at 5 s 20/20
+
+[Footnote 2026-12-26, reset fix 37a13604: totals stand; per-seed rows depended on the order episodes ran in a worker (same-seed reruns varied peak ball speed up to ~+-5%), so a row is not exactly replayable. See logs/evals/reset_fix_2026-12-26/RESULTS.txt.]

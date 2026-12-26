@@ -1,0 +1,4 @@
+R1 order-independence, chain: 2 episodes; fresh sim vs warm sim (two orders)
+  [1.0, 100]: order1 == fresh, order2 == fresh
+  [1.0, 101]: order1 == fresh, order2 == fresh
+  RESULT: 2/2 identical in both orders -> PASS

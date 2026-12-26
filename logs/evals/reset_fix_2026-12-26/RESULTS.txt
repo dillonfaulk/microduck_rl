@@ -1,0 +1,35 @@
+Reset fix + regression check, 2026-12-26 (plan: PLAN.md, committed with the fix in 37a13604 before any battery ran)
+
+FIX (shared code; no physics parameter, policy or supervisor changed)
+  scripts/goto_point.py  DuckSim.__init__/reset (KickSim, StepSim inherit)
+  scripts/duo_world.py   DuoWorld.__init__/reset_clock, DuckBody.reset
+  Restores BAM-written model dof_frictionloss/dof_damping to load-time values, zeroes ctrl and the solver warm-start,
+  resets the delay-buffer index, re-syncs bam.last_ts. Five carry-overs, not the "one line" (mj_resetData) first
+  proposed: that alone left ~1 mm residue.
+
+R1 ORDER-INDEPENDENCE (each episode: back-to-back on one warm sim in two orders vs alone on a fresh sim)
+  KickSim (witcheer battery: witcheer + v3 right, cells A/B/C/D)   14/14 identical, both orders  PASS   R1_kick.txt
+  Stage 3a triple goal                                             4/4                           PASS   R1_goal3.txt
+  Stage 2 Loose (Stage 2 switches)                                 3/3                           PASS   R1_loose.txt
+  Stage 1 chain 1.0 m                                              2/2                           PASS   R1_chain.txt
+  total 23/23
+
+R2 REPRODUCTION OF REPORTED BATTERIES WITH THE FIX (original seeds, same commands)       R2_COMPARE.txt
+  Stage 1 chain 1.0 m, seeds 100-109     10/10 episodes identical, 0/25 summary lines changed
+  Stage 2 scored, seeds 100-119          20/20 identical on every recorded field (fields added since 12-17 not
+                                         compared), 0/36 summary lines changed -> verdicts unchanged
+  Stage 3a, seeds 3000-3299              300/300 identical, 0/13 summary lines changed -> 147/150 MET, 0 ghost MET
+
+R3 UNIT SUITE  451 passed, 1 skipped (449 before + 2 new in tests/test_reset_isolation.py; both new tests FAIL on the
+  pre-fix code, checked in a scratch copy of HEAD~1)
+
+WHY THE REUSED-SIM BATTERIES ABOVE WERE UNAFFECTED
+  DuckSim.reset / DuckBody.reset spawn at 0.125 m with zero velocity: the leaked friction acts on no motion and the
+  episodes came out identical anyway. Only KickSim.reset_episode (random +-5 deg tilt, 0.11-0.12 m, feet in contact)
+  exposes the leak. Users: scripts/kick_battery.py and logs/evals/witcheer_kick_2026-12-23/witcheer_battery.py.
+
+FOOTNOTES (no locked verdict flipped -> footnote only; witcheer baseline NOT rerun, per the order)
+  - witcheer baseline 2026-12-23 (BASELINE.txt / brief): every episode a valid run and the totals stand; per-seed values
+    depended on the order episodes ran in a worker (same-seed reruns varied peak ball speed up to ~+-5 %), so a seed's
+    row can't be replayed exactly. Same caveat for earlier standalone kick_battery.py numbers.
+  - Rung 8 Stages 1, 2, 3a: no footnote needed (bit-identical above).

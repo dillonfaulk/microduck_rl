@@ -1,0 +1,8 @@
+== Stage 1 chain 1.0 m, seeds 100-109: 10/10 episodes identical to the reported run on every field it recorded
+   summary lines differing (wall-clock line ignored): 0 of 25
+
+== Stage 2 scored, seeds 100-119 (Stage 2 switches): 20/20 episodes identical to the reported run on every field it recorded  (fields added to the result since, not compared: avoid, avoid_fallen, ball_moved_before_possession_m, freeze, freeze_spot, gear, lineup_flips_before_possession, lineup_overshoot_m, spawn_kind, walk_cap)
+   summary lines differing (wall-clock line ignored): 0 of 36
+
+== Stage 3a, seeds 3000-3299: 300/300 episodes identical to the reported run on every field it recorded
+   summary lines differing (wall-clock line ignored): 0 of 13

@@ -177,9 +177,11 @@ class DuckBody:
 class DuoWorld:
     """N clones + ball on the 4 m field. onnx: one path for all bodies, or a list (one per body)."""
 
-    def __init__(self, n=2, onnx=DEFAULT_VELSTAND, delay=1, train_solver=True):
+    def __init__(self, n=2, onnx=DEFAULT_VELSTAND, delay=1, train_solver=True, world_xml=WORLD_XML):
+        """world_xml: the robot-free world scene (default the 4 m field; Stage 3b: scene_goal3_world.xml)."""
         self.prefixes = body_prefixes(n)
-        spec = build_spec(n)
+        self.world_xml = world_xml
+        spec = build_spec(n, world_xml=world_xml)
         bam_model = ip.load_bam_model(ip.BAM_KP_FW, 7.4, 0.0)
         with contextlib.redirect_stdout(io.StringIO()):
             self.model, self.data, ctrls, self.actuator_names = ip.load_mujoco_with_bam_spec(
@@ -190,7 +192,7 @@ class DuoWorld:
         # goals parked at +-50 m (extent ~100 m -> blocky black shadow squares in the viewer; the GoalKick render
         # lesson, km.setup_goal). Restore the scene file's pinned <statistic>. Render-only: the solver uses
         # meaninertia, not extent/center.
-        pinned = mujoco.MjSpec.from_file(WORLD_XML).stat
+        pinned = mujoco.MjSpec.from_file(world_xml).stat
         self.model.stat.extent, self.model.stat.center[:] = pinned.extent, pinned.center
         j = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_JOINT, "ball_free")
         if j < 0:

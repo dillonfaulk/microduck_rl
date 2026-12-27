@@ -280,7 +280,8 @@ def viewer(a):
             v.cam.lookat[:] = [(bxy[0] + goal.cx) / 2, (bxy[1] + goal.cy) / 2, 0.05]
             v.user_scn.ngeom = 0
             tgt, _ = goalie_target(goal, bxy)
-            for pos, rgba in ((tgt, (1.0, 0.5, 0.1, 0.7)),) + (((C["tg"].aim_point(goal, zone)), (0.1, 0.9, 0.2, 0.7)),) * (zone is not None):
+            discs = [(tgt, (1.0, 0.5, 0.1, 0.7))] + ([(C["tg"].aim_point(goal, zone), (0.1, 0.9, 0.2, 0.7))] if zone else [])
+            for pos, rgba in discs:
                 mujoco.mjv_initGeom(v.user_scn.geoms[v.user_scn.ngeom], mujoco.mjtGeom.mjGEOM_CYLINDER, np.array([0.03, 0.03, 0.0008]),
                                     np.array([pos[0], pos[1], 0.001]), np.eye(3).flatten(), np.array(rgba, np.float32))
                 v.user_scn.ngeom += 1

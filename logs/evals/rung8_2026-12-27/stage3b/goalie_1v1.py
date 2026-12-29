@@ -36,7 +36,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "../../../.."))
 sys.path.insert(0, os.path.join(REPO, "scripts"))
 os.chdir(REPO)
-KICK = "logs/rsl_rl/ball_kick_v3_right/2026-11-22_14-22-48_v3_right_ft/v3_right_ft_model_1875.onnx"
+KICK = os.environ.get("STAGE3B_KICK", "logs/rsl_rl/ball_kick_v3_right/2026-11-22_14-22-48_v3_right_ft/v3_right_ft_model_1875.onnx")
+KICK_HOLD = os.environ.get("STAGE3B_KICK_HOLD")   # probe: kick-policy hold, s (None = the mission's 2.0 s, v3's design)
 PRECISION = "logs/rsl_rl/precision_step_v2/2026-11-13_16-23-21_v2_chunk1/2026-11-13_16-23-21_v2_chunk1_model_2500.onnx"
 WORLD = "src/mjlab_microduck/robot/microduck/scene_goal3_world.xml"
 TIMEOUT_S = 90.0
@@ -73,7 +74,9 @@ def setup():
         shooter, goalie = w.bodies
         shooter.scene_path = os.path.join(REPO, km.SCENES["allcollisions_ball_goal3"])   # setup_goal's render pins
         km.setup_goal(shooter, name="goal_t")
-        km.apply_calibration("v3")
+        km.apply_calibration("v3")                   # env KICK_STANCE_SHIFT / KICK_AIM_OFFSET_DEG / KICK_LATERAL_SHIFT win
+        if KICK_HOLD is not None:
+            km.KICK_HOLD_S = float(KICK_HOLD)
         m = w.model
         _C.update(w=w, km=km, tg=tg, ghosts={m.geom("goal_t_ghost_left").id, m.geom("goal_t_ghost_right").id},
                   kick=ort.InferenceSession(os.path.join(REPO, KICK)), prec=ort.InferenceSession(os.path.join(REPO, PRECISION)))
@@ -154,7 +157,7 @@ def run(job, step_hook=None):
                 ax, ay = goal.cx - math.sin(goal.yaw) * off, goal.cy + math.cos(goal.yaw) * off
             kh = math.atan2(ay - ball[1], ax - ball[0])
             m = km.Mission(sh, C["kick"], kh, RunLog(echo=False), foot="right", precision_session=C["prec"], goal=goal)
-            decide = {"goalie_lat_mm": round(glat * 1000, 1), "aim": (ax, ay)}
+            decide = {"goalie_lat_mm": round(glat * 1000, 1), "aim": (ax, ay), "aim_lat_mm": round(goal.to_frame(ax, ay)[1] * 1000, 1)}
         if m is not None:
             if m.state in ("DONE", "OVER"):
                 break
@@ -210,6 +213,7 @@ def run(job, step_hook=None):
     pre_on_target = pre_lat is not None and abs(pre_lat) < goal.half_opening
     return {"dist": dist, "seed": seed, "approach_deg": approach, "ball_lat_mm": round(blat * 1000, 1),
             "zone": zone, "goalie_lat_at_decision_mm": decide["goalie_lat_mm"] if m is not None else None,
+            "aim_lat_mm": decide["aim_lat_mm"] if m is not None else None, "kick_policy": os.path.basename(os.path.dirname(KICK)) if "external" in KICK else os.path.basename(KICK),
             "outcome": r.get("goal_outcome"), "went_in": went_in, "lateral_mm": lat,
             "scored_zone": tg.zone_of(lat / 1000) if (went_in and lat is not None) else None,
             "kicked": (r.get("peak_ball_fwd") or 0) > 0.05, "peak": r.get("peak_ball_fwd"),
@@ -320,7 +324,7 @@ if __name__ == "__main__":
         R = list(ex.map(run, jobs, chunksize=1))
     L = [f"Rung 8 Stage 3b 1v1 (shooter vs goalie) on the triple goal: BallKick v3 right --calib v3, PrecisionStep v2, VelStand 4250 "
          f"+ neck clip, ground truth; seeds {jobs[0][1]}..{jobs[-1][1]}; ball lateral +-{BALL_LAT_MAX} m; goalie depth {GK_DEPTH} m, "
-         f"clamp +-{GK_LAT_MAX} m; levers: vy cap {GK_VY}, delay {GK_DELAY_S} s, hold-at-kick {GK_HOLD_AT_KICK}, side aim {AIM_SIDE or 'zone centre'} ({time.time() - t0:.0f} s wall)", ""] + summarize(R, dists)
+         f"clamp +-{GK_LAT_MAX} m; kick {KICK} hold {KICK_HOLD or 'mission default 2.0'} s, stance shift {os.environ.get('KICK_STANCE_SHIFT', '0 (v3 calib)')}, lateral shift {os.environ.get('KICK_LATERAL_SHIFT', '0')}, aim offset {os.environ.get('KICK_AIM_OFFSET_DEG', 'v3 calib -4.3')} deg; levers: vy cap {GK_VY}, delay {GK_DELAY_S} s, hold-at-kick {GK_HOLD_AT_KICK}, side aim {AIM_SIDE or 'zone centre'} ({time.time() - t0:.0f} s wall)", ""] + summarize(R, dists)
     print("\n".join(L))
     os.makedirs(a.out, exist_ok=True)
     open(os.path.join(a.out, "GOALIE_1V1.txt"), "w").write("\n".join(L) + "\n")

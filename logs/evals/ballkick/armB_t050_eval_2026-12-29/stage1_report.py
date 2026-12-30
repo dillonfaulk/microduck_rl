@@ -4,7 +4,7 @@ with R^2 and a bootstrap CI; also the multi-regression with ex / eh (the closing
 import glob, os, re, sys
 import numpy as np
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+HERE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "stage1")   # arm B: mission outputs live in stage1/
 F = lambda k, s: (lambda m: float(m.group(1)) if m else None)(re.search(rf"{k}=(?:np\.float64\()?([-+0-9.e]+)", s))
 
 

@@ -19,7 +19,7 @@ comparison is like for like.
 PrecisionStep v2 throughout. Mission and battery seeds are v3's protocol seeds: this is the kick acceptance protocol,
 reused as for v2 and v3; it makes no supervisor claim.
 
-**Stage 1: sweep every checkpoint** (2000, 2125, 2250, 2375, 2500, 2625, and the v3 1875 reference):
+**Stage 1: sweep every checkpoint** (2000, 2125, 2250, 2375, 2500, 2624 -- the final save is model_2624, not 2625 -- and the v3 1875 reference):
 - uncalibrated missions, 2 x 30 (seeds 0 and 1; stance 0, aim offset 0): kicked, drift (median direction), direction
   std, peak ball speed;
 - sideways sweep: `KICK_LATERAL_SHIFT` -8 / -4 / 0 / +4 / +8 mm x 20 missions (seed 7). Kick direction regressed on

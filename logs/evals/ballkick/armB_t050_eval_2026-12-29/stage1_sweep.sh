@@ -10,13 +10,13 @@ V3=logs/rsl_rl/ball_kick_v3_right/2026-11-22_14-22-48_v3_right_ft/v3_right_ft_mo
 V=logs/rsl_rl/velstand/2026-11-22_19-47-54_headjamB/2026-11-22_19-47-54_headjamB_model_4250.onnx
 P=logs/rsl_rl/precision_step_v2/2026-11-13_16-23-21_v2_chunk1/2026-11-13_16-23-21_v2_chunk1_model_2500.onnx
 mkdir -p $D/onnx $D/stage1
-for n in 2000 2125 2250 2375 2500 2625; do
+for n in 2000 2125 2250 2375 2500 2624; do
   [ -f $D/onnx/armB_model_$n.onnx ] || CUDA_VISIBLE_DEVICES=0 MICRODUCK_BALLKICK_V3=1 MICRODUCK_BALL_TARGET_SPEED=0.50 \
     MICRODUCK_KICK_FOOT=right env -u PYTHONPATH uv run python scripts/export.py Mjlab-BallKick-Flat-MicroDuck \
     --checkpoint-file $R/model_$n.pt --onnx-file $D/onnx/armB_model_$n.onnx --num-envs 1 > $D/onnx/export_$n.log 2>&1
 done
 jobs=()
-for tag in v3R1875 armB2000 armB2125 armB2250 armB2375 armB2500 armB2625; do
+for tag in v3R1875 armB2000 armB2125 armB2250 armB2375 armB2500 armB2624; do
   if [ $tag = v3R1875 ]; then O=$V3; else O=$D/onnx/armB_model_${tag#armB}.onnx; fi
   for s in 0 1; do jobs+=("KICK_STANCE_SHIFT=0 KICK_AIM_OFFSET_DEG=0 $O --runs 30 --seed $s $D/stage1/${tag}_uncal_s$s.txt"); done
   for sh in -0.008 -0.004 0.0 0.004 0.008; do

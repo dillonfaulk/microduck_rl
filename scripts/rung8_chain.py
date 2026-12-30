@@ -497,6 +497,8 @@ def run_viewer(a):
 
         c.viewer = draw
         r = c.run()
+    from viewer_close import wait_viewer_closed   # join the viewer thread: no GLFW warning at exit
+    wait_viewer_closed(v)
     print(json.dumps({k: r[k] for k in ("success", "success_t", "t_end", "resets", "falls")}, default=str))
     print("chains:", [(ch["good_kicks"], ch["break"]) for ch in r["chains"]])
 

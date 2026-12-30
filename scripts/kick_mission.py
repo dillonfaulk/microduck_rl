@@ -1561,6 +1561,8 @@ def run_viewer(args):
                 draw_mission(viewer.user_scn, m, sim)
             viewer.sync()
             time.sleep(max(0.0, CONTROL_DT - (time.time() - t0)))
+    from viewer_close import wait_viewer_closed   # join the viewer thread: no GLFW warning at exit
+    wait_viewer_closed(viewer)
     log.save(f"{out}/mission{n}")
     print(f"logs: {out}/")
 

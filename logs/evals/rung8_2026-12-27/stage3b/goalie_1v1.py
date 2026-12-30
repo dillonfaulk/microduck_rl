@@ -300,6 +300,8 @@ def viewer(a):
         r = run((a.dist, a.seed), step_hook=hook)
         print(json.dumps({k: v_ for k, v_ in r.items() if k != "pos_err_mm"}, default=str))
         time.sleep(2.0)
+    from viewer_close import wait_viewer_closed   # join the viewer thread: no GLFW warning at exit
+    wait_viewer_closed(v)
 
 
 if __name__ == "__main__":

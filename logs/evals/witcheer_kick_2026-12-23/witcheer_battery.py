@@ -164,6 +164,8 @@ def viewer(a):
             print(f"seed {seed}: kicked {r['kicked']}  peak {r['peak']} m/s  travel 1/2/5 s {r['travel_1s']}/{r['travel_2s']}/{r['travel_5s']} m  "
                   f"dir {r['dir_err_deg']} deg  fell {r['fell_t']}  standing at end {r['standing_end']}")
             time.sleep(1.0)
+    from viewer_close import wait_viewer_closed   # join the viewer thread: no GLFW warning at exit
+    wait_viewer_closed(v)
 
 
 if __name__ == "__main__":

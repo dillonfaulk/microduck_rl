@@ -161,6 +161,8 @@ if __name__ == "__main__":
                     time.sleep(dt)
                 st["last"] = time.time()
             print(json.dumps(run((a.dist, a.zone, a.seed), step_hook=hook)))
+        from viewer_close import wait_viewer_closed   # join the viewer thread: no GLFW warning at exit
+        wait_viewer_closed(v)
         sys.exit(0)
     dists = [float(x) for x in a.dists.split(",")]
     zones = a.zones.split(",")

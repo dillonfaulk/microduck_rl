@@ -88,9 +88,17 @@ def _world():
         with contextlib.redirect_stdout(io.StringIO()):
             w = dw.DuoWorld(2)
         km.apply_calibration("v3")
+        _W["gears"] = {g: (ort.InferenceSession(os.path.join(REPO, v["onnx"])), v["calib"]) for g, v in km.KICK_GEARS.items()}
         _W.update(w=w, km=km, kick=ort.InferenceSession(KICK_R), prec=ort.InferenceSession(PRECISION),
                   drag=pl.BallDrag(w, BALL_DECEL))
     return _W["w"], _W["km"], _W["kick"], _W["prec"], _W["drag"]
+
+
+def kick_gear(kind):
+    """(onnx session, calibration name) for a 'pass' (soft gear, BallKick v3) or a 'shot' (hard gear, arm B 2624):
+    the supervisor rule pass = soft, shot = hard (Dillon 2026-12-30, H1V3-MSG-71; km.KICK_GEARS / km.gear_for)."""
+    _world()
+    return _W["gears"][_W["km"].gear_for(kind)]
 
 
 def target_for(receiver_xy, ball_xy):
@@ -197,7 +205,8 @@ class Chain:
         from goto_point import RunLog
         K.policy.ort_session = K.policy.walking_session
         K.policy.head_offset[:] = 0.0
-        self.missions[owner] = self.km.Mission(K, self.kick_sess, kh, RunLog(echo=False), foot=FOOT, precision_session=self.prec)
+        sess, cal = kick_gear("pass")                    # a pass to the receiver's target: the soft gear
+        self.missions[owner] = self.km.Mission(K, sess, kh, RunLog(echo=False), foot=FOOT, precision_session=self.prec, calib=cal)
         self.phase, self.clock_start = "KICK", clock_start
         prev = self.kick if isinstance(getattr(self, "kick", None), dict) and self.kick.get("kicker") == f"d{owner}" \
             and "outcome" not in self.kick else {}

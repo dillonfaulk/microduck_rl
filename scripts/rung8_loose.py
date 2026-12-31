@@ -565,8 +565,9 @@ class Loose:
                         K.policy.head_offset[:] = 0.0
                         T, _ = rc.target_for(self.S, bxy)
                         khT = math.atan2(T[1] - bxy[1], T[0] - bxy[0])
-                        self.mission = km.Mission(K, self.kick_sess, khT, RunLog(echo=False), foot=FOOT,
-                                                  precision_session=self.prec)
+                        sess, cal = rc.kick_gear("pass")     # a pass to the support target T: the soft gear
+                        self.mission = km.Mission(K, sess, khT, RunLog(echo=False), foot=FOOT,
+                                                  precision_session=self.prec, calib=cal)
                         self.mission_owner = C
                         if self.possession_t is None:
                             self.possession_t = w.t

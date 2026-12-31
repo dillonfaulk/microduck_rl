@@ -180,7 +180,26 @@ CALIBRATIONS = {  # (stance shift m, aim offset deg) per kicking foot
     # v3 (2026-11-22): right = BallKick v3 right fine-tune model_1875 (uncal drift +4.3 deg, flat; stance 0);
     # left unchanged = BallKick v2 left model_500's v2 calibration (v3 is right-foot only)
     "v3": {"right": (0.0, -4.3), "left": (0.0, 12.2)},
+    # armB (2026-12-29): right = arm B (BallKick v3 recipe, target 0.50 m/s) model_2624: uncal drift +2.3 deg on
+    # VelStand 4250 (logs/evals/ballkick/armB_t050_eval_2026-12-29/STAGE1.txt) -> aim -2.3, stance 0;
+    # left unchanged = BallKick v2 left model_500 (arm B is right-foot only)
+    "armB": {"right": (0.0, -2.3), "left": (0.0, 12.2)},
 }
+# Kick GEARS (Dillon 2026-12-30, H1V3-MSG-71): soft = BallKick v3 right (passes), hard = arm B 2624 (shots).
+# Right foot. A mission takes a gear's calibration per mission (Mission(..., calib=...)), so both gears can run in
+# one world without touching the module-wide calibration that apply_calibration sets.
+KICK_GEARS = {
+    "soft": {"onnx": "logs/rsl_rl/ball_kick_v3_right/2026-11-22_14-22-48_v3_right_ft/ballkick_v3_right_model_1875.onnx",
+             "calib": "v3"},
+    "hard": {"onnx": "logs/rsl_rl/ball_kick_v3_right/2026-12-29_19-21-30_armB_t050/armB_t050_model_2624.onnx",
+             "calib": "armB"},
+}
+GEAR_FOR_KICK = {"pass": "soft", "shot": "hard"}   # the supervisor rule: pass = soft, shot = hard
+
+
+def gear_for(kind):
+    """'pass' -> 'soft' (v3), 'shot' -> 'hard' (arm B)."""
+    return GEAR_FOR_KICK[kind]
 # EVAL ONLY (BallKick v3 lateral-sensitivity sweep, 2026-11-22): shift the precision stance SIDEWAYS (+ = duck to
 # its left, so the ball sits further right of the trained spot). Default 0 = unchanged; no mission/play sets it.
 EVAL_LATERAL_SHIFT_M = float(os.environ.get("KICK_LATERAL_SHIFT", "0.0"))
@@ -286,7 +305,7 @@ class Aligner:
 
 class Mission:
     def __init__(self, sim, kick_session, kick_heading, log, foot="right", precision_session=None, goal=None,
-                 pose_src=None, ball_src=None, goal_src=None, estimated_only=False, play=None, survey=True):
+                 pose_src=None, ball_src=None, goal_src=None, estimated_only=False, play=None, survey=True, calib=None):
         """goal: the placed goal (soccer_referee.Goal) for the REFEREE and logs only. goal_src (camera_goal.
         CameraGoal, Stage 4): where the supervisor gets the goal; kick_heading is then ignored (None).
         estimated_only (Stage 4 cutover): refuse any ground-truth source for pose, ball or goal.
@@ -294,7 +313,9 @@ class Mission:
         (a known constant, like the target assignment) aims "advance kicks" while the goal is beyond the
         camera's range; ball-noise tolerances scale with range; a far bumped ball re-plans; a ball whose
         stance spot is outside the geofence is reported unplayable. None = Stage 4 behaviour, unchanged.
-        survey=False skips the --pose mapd opening survey (play surveys once per run, not per kick)."""
+        survey=False skips the --pose mapd opening survey (play surveys once per run, not per kick).
+        calib: a CALIBRATIONS name used for THIS mission only (a kick gear's calibration, KICK_GEARS); None = the
+        module-wide calibration (apply_calibration / env), exactly as before."""
         if estimated_only:
             from truth_guard import TruthAccess
             names = {"pose": getattr(pose_src, "name", "gt"), "ball": getattr(ball_src, "name", "gt"),
@@ -312,6 +333,7 @@ class Mission:
         self.referee = None
         self.measured = False
         self.foot = foot
+        self.calib = calib
         self._set_heading(kick_heading)
         self.precision_session = precision_session
         self.precise_entries = 0
@@ -364,7 +386,21 @@ class Mission:
 
     def _set_heading(self, kick_heading):
         self.kh_goal = kick_heading                              # where the ball should go
-        self.kh = None if kick_heading is None else wrap_angle(kick_heading + KICK_AIM_OFFSET[self.foot])  # where the duck faces
+        self.kh = None if kick_heading is None else wrap_angle(kick_heading + self.aim_offset())  # where the duck faces
+
+    def aim_offset(self):
+        """rad; this mission's gear calibration if given, else the module-wide one."""
+        calib = getattr(self, "calib", None)     # (tests build bare Missions without __init__)
+        if calib is not None:
+            return math.radians(CALIBRATIONS[calib][self.foot][1])
+        return KICK_AIM_OFFSET[self.foot]
+
+    def stance_shift(self):
+        """m along the kick line; this mission's gear calibration if given, else the module-wide one."""
+        calib = getattr(self, "calib", None)
+        if calib is not None:
+            return CALIBRATIONS[calib][self.foot][0]
+        return PRECISE_STANCE_SHIFT_M[self.foot]
 
     def _heading_from_goal(self, b):
         """Stage 4: the kick heading from the ball to the perceived goal centre (both camera-relative).
@@ -413,7 +449,7 @@ class Mission:
         return [g + s * NP_POST_Y * lat for s in (1.0, -1.0)]
 
     def _stance_for(self, b, kh_goal):
-        kh = wrap_angle(kh_goal + KICK_AIM_OFFSET[self.foot])
+        kh = wrap_angle(kh_goal + self.aim_offset())
         c, s = math.cos(kh), math.sin(kh)
         ox, oy = self.aligner.target
         return np.asarray(b[:2], float) - np.array([c * ox - s * oy, s * ox + c * oy])
@@ -554,8 +590,8 @@ class Mission:
         log.event({"t": round(t, 3), "event": "MISSION_START", "ball": [round(v, 3) for v in b],
                    "kick_heading_deg": round(math.degrees(kick_heading), 1),
                    "aim_heading_deg": round(math.degrees(self.kh), 1),
-                   "foot": foot, "aim_offset_deg": round(math.degrees(KICK_AIM_OFFSET[foot]), 1),
-                   "stance_shift_mm": round(PRECISE_STANCE_SHIFT_M[foot] * 1000, 1),
+                   "foot": foot, "aim_offset_deg": round(math.degrees(self.aim_offset()), 1),
+                   "stance_shift_mm": round(self.stance_shift() * 1000, 1),
                    "stance": [round(v, 3) for v in stance], "route": [[round(v, 3) for v in p] for p in route]})
         if self.goal_src is not None and self.goal_src.found:
             gc, gi, _ = self.goal_src.get(t)
@@ -856,7 +892,7 @@ class Mission:
     def precise_stance(self, ball_xy):
         """Stance target for the step policy: the trained stance, PRECISE_STANCE_SHIFT_M further along the kick line."""
         k = np.array([math.cos(self.kh), math.sin(self.kh)])
-        return self.stance_point(ball_xy) + PRECISE_STANCE_SHIFT_M[self.foot] * k + EVAL_LATERAL_SHIFT_M * np.array([-k[1], k[0]])
+        return self.stance_point(ball_xy) + self.stance_shift() * k + EVAL_LATERAL_SHIFT_M * np.array([-k[1], k[0]])
 
     def precise_offset(self, pose, ball_xy):
         """Option-A command: remaining offset to the stance pose in the trunk yaw frame, clipped to training range."""

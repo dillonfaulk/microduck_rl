@@ -1,0 +1,27 @@
+Replay of the Stage 3b scored battery (arm B 2624, seeds 3400-3699): 300/300 episodes identical to the stored battery
+At the goalie's line (0.10 m in front of the goal line): gap = |ball lateral - goalie trunk lateral|; a facing goalie blocks ball centres within +-95 mm (2026-12-21 blocking probe), so reach needed = gap - 95 mm
+
+== 0.8 m: 125 goals crossing the goalie line (of 125 goals)
+  reach needed beyond the standing block (mm): median 49, p10 21, p90 101, max 158
+    goals within +50 mm of extra reach: 63/125
+    goals within +100 mm of extra reach: 111/125
+    goals within +150 mm of extra reach: 123/125
+    goals within +200 mm of extra reach: 125/125
+    goals within +250 mm of extra reach: 125/125
+    goals within +300 mm of extra reach: 125/125
+  time from kick to the goalie line (s): median 1.58, p10 1.52, p90 1.64
+  ball speed at the goalie line (m/s): median 0.48, p10 0.47, p90 0.49
+  left-zone goals: 69, reach needed median 52 mm
+  right-zone goals: 56, reach needed median 42 mm
+== 1.2 m: 61 goals crossing the goalie line (of 61 goals)
+  reach needed beyond the standing block (mm): median 28, p10 12, p90 63, max 102
+    goals within +50 mm of extra reach: 47/61
+    goals within +100 mm of extra reach: 60/61
+    goals within +150 mm of extra reach: 61/61
+    goals within +200 mm of extra reach: 61/61
+    goals within +250 mm of extra reach: 61/61
+    goals within +300 mm of extra reach: 61/61
+  time from kick to the goalie line (s): median 2.38, p10 2.30, p90 2.44
+  ball speed at the goalie line (m/s): median 0.48, p10 0.47, p90 0.50
+  left-zone goals: 33, reach needed median 35 mm
+  right-zone goals: 28, reach needed median 26 mm

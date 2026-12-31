@@ -1,0 +1,4912 @@
+[
+ {
+  "dist": 0.8,
+  "seed": 3400,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -233.7,
+  "cross": {
+   "t": 14.9,
+   "ball_lat_mm": -186.3,
+   "goalie_lat_mm": -19.0,
+   "gap_mm": 167.3,
+   "ball_speed": 0.472,
+   "since_kick_s": 1.62
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3401,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 179.2,
+  "cross": {
+   "t": 16.3,
+   "ball_lat_mm": 132.3,
+   "goalie_lat_mm": -30.9,
+   "gap_mm": 163.2,
+   "ball_speed": 0.488,
+   "since_kick_s": 1.56
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3402,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -228.8,
+  "cross": {
+   "t": 16.78,
+   "ball_lat_mm": -185.6,
+   "goalie_lat_mm": -64.1,
+   "gap_mm": 121.5,
+   "ball_speed": 0.471,
+   "since_kick_s": 1.6
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3403,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "miss",
+  "lateral_mm": -1110.9,
+  "cross": {
+   "t": 20.02,
+   "ball_lat_mm": -512.0,
+   "goalie_lat_mm": -194.3,
+   "gap_mm": 317.7,
+   "ball_speed": 0.487,
+   "since_kick_s": 2.06
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3404,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -235.7,
+  "cross": {
+   "t": 20.46,
+   "ball_lat_mm": -193.4,
+   "goalie_lat_mm": -65.6,
+   "gap_mm": 127.8,
+   "ball_speed": 0.488,
+   "since_kick_s": 1.54
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3405,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -212.7,
+  "cross": {
+   "t": 12.56,
+   "ball_lat_mm": -178.0,
+   "goalie_lat_mm": -53.3,
+   "gap_mm": 124.7,
+   "ball_speed": 0.474,
+   "since_kick_s": 1.54
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3406,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -272.2,
+  "cross": {
+   "t": 11.82,
+   "ball_lat_mm": -233.8,
+   "goalie_lat_mm": -111.3,
+   "gap_mm": 122.4,
+   "ball_speed": 0.473,
+   "since_kick_s": 1.56
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3407,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -242.2,
+  "cross": {
+   "t": 17.4,
+   "ball_lat_mm": -198.7,
+   "goalie_lat_mm": -65.0,
+   "gap_mm": 133.7,
+   "ball_speed": 0.501,
+   "since_kick_s": 1.52
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3408,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "miss",
+  "lateral_mm": -1556.3,
+  "cross": {
+   "t": 18.68,
+   "ball_lat_mm": -727.0,
+   "goalie_lat_mm": -189.3,
+   "gap_mm": 537.7,
+   "ball_speed": 0.415,
+   "since_kick_s": 2.68
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3409,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 248.2,
+  "cross": {
+   "t": 16.94,
+   "ball_lat_mm": 192.6,
+   "goalie_lat_mm": -26.3,
+   "gap_mm": 218.9,
+   "ball_speed": 0.47,
+   "since_kick_s": 1.68
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3410,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -258.0,
+  "cross": {
+   "t": 14.8,
+   "ball_lat_mm": -200.7,
+   "goalie_lat_mm": 23.9,
+   "gap_mm": 224.7,
+   "ball_speed": 0.471,
+   "since_kick_s": 1.7
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3411,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -260.3,
+  "cross": {
+   "t": 12.04,
+   "ball_lat_mm": -219.3,
+   "goalie_lat_mm": -98.0,
+   "gap_mm": 121.3,
+   "ball_speed": 0.474,
+   "since_kick_s": 1.56
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3412,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -295.9,
+  "cross": {
+   "t": 16.78,
+   "ball_lat_mm": -254.3,
+   "goalie_lat_mm": -115.1,
+   "gap_mm": 139.2,
+   "ball_speed": 0.49,
+   "since_kick_s": 1.52
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3413,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 0.8,
+  "seed": 3414,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -238.1,
+  "cross": {
+   "t": 21.46,
+   "ball_lat_mm": -187.1,
+   "goalie_lat_mm": 2.7,
+   "gap_mm": 189.8,
+   "ball_speed": 0.473,
+   "since_kick_s": 1.64
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3415,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -221.5,
+  "cross": {
+   "t": 15.02,
+   "ball_lat_mm": -177.3,
+   "goalie_lat_mm": -29.6,
+   "gap_mm": 147.7,
+   "ball_speed": 0.489,
+   "since_kick_s": 1.54
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3416,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -241.9,
+  "cross": {
+   "t": 15.96,
+   "ball_lat_mm": -195.0,
+   "goalie_lat_mm": -31.3,
+   "gap_mm": 163.6,
+   "ball_speed": 0.485,
+   "since_kick_s": 1.56
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3417,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -265.6,
+  "cross": {
+   "t": 17.52,
+   "ball_lat_mm": -220.2,
+   "goalie_lat_mm": -70.5,
+   "gap_mm": 149.7,
+   "ball_speed": 0.485,
+   "since_kick_s": 1.56
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3418,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": true,
+  "outcome": "goal",
+  "lateral_mm": 284.1,
+  "cross": {
+   "t": 20.78,
+   "ball_lat_mm": 202.6,
+   "goalie_lat_mm": 85.5,
+   "gap_mm": 117.1,
+   "ball_speed": 0.572,
+   "since_kick_s": 1.56
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3419,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 244.6,
+  "cross": {
+   "t": 16.44,
+   "ball_lat_mm": 204.4,
+   "goalie_lat_mm": 78.9,
+   "gap_mm": 125.5,
+   "ball_speed": 0.476,
+   "since_kick_s": 1.56
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3420,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 248.6,
+  "cross": {
+   "t": 17.28,
+   "ball_lat_mm": 199.2,
+   "goalie_lat_mm": 18.8,
+   "gap_mm": 180.4,
+   "ball_speed": 0.489,
+   "since_kick_s": 1.56
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3421,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 204.2,
+  "cross": {
+   "t": 17.54,
+   "ball_lat_mm": 157.5,
+   "goalie_lat_mm": -3.9,
+   "gap_mm": 161.4,
+   "ball_speed": 0.473,
+   "since_kick_s": 1.6
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3422,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -236.5,
+  "cross": {
+   "t": 16.36,
+   "ball_lat_mm": -196.3,
+   "goalie_lat_mm": -82.9,
+   "gap_mm": 113.4,
+   "ball_speed": 0.482,
+   "since_kick_s": 1.54
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3423,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 249.6,
+  "cross": {
+   "t": 19.4,
+   "ball_lat_mm": 214.9,
+   "goalie_lat_mm": 92.5,
+   "gap_mm": 122.4,
+   "ball_speed": 0.469,
+   "since_kick_s": 1.54
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3424,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -210.0,
+  "cross": {
+   "t": 19.68,
+   "ball_lat_mm": -164.2,
+   "goalie_lat_mm": -9.3,
+   "gap_mm": 154.9,
+   "ball_speed": 0.495,
+   "since_kick_s": 1.52
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3425,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -255.0,
+  "cross": {
+   "t": 13.56,
+   "ball_lat_mm": -213.9,
+   "goalie_lat_mm": -94.7,
+   "gap_mm": 119.2,
+   "ball_speed": 0.48,
+   "since_kick_s": 1.56
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3426,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 210.0,
+  "cross": {
+   "t": 17.16,
+   "ball_lat_mm": 169.0,
+   "goalie_lat_mm": 37.6,
+   "gap_mm": 131.4,
+   "ball_speed": 0.475,
+   "since_kick_s": 1.56
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3427,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 219.6,
+  "cross": {
+   "t": 12.84,
+   "ball_lat_mm": 167.9,
+   "goalie_lat_mm": 48.1,
+   "gap_mm": 119.8,
+   "ball_speed": 0.495,
+   "since_kick_s": 1.56
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3428,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -212.7,
+  "cross": {
+   "t": 15.78,
+   "ball_lat_mm": -166.0,
+   "goalie_lat_mm": -20.8,
+   "gap_mm": 145.2,
+   "ball_speed": 0.487,
+   "since_kick_s": 1.56
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3429,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 220.1,
+  "cross": {
+   "t": 17.68,
+   "ball_lat_mm": 176.1,
+   "goalie_lat_mm": 35.5,
+   "gap_mm": 140.6,
+   "ball_speed": 0.469,
+   "since_kick_s": 1.6
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3430,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -229.4,
+  "cross": {
+   "t": 12.58,
+   "ball_lat_mm": -189.1,
+   "goalie_lat_mm": -76.4,
+   "gap_mm": 112.7,
+   "ball_speed": 0.477,
+   "since_kick_s": 1.56
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3431,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 197.0,
+  "cross": {
+   "t": 17.14,
+   "ball_lat_mm": 148.8,
+   "goalie_lat_mm": -21.0,
+   "gap_mm": 169.7,
+   "ball_speed": 0.488,
+   "since_kick_s": 1.58
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3432,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": true,
+  "outcome": "goal",
+  "lateral_mm": -286.8,
+  "cross": {
+   "t": 16.78,
+   "ball_lat_mm": -210.4,
+   "goalie_lat_mm": -102.8,
+   "gap_mm": 107.6,
+   "ball_speed": 0.48,
+   "since_kick_s": 1.52
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3433,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "post",
+  "lateral_mm": null,
+  "cross": {
+   "t": 18.2,
+   "ball_lat_mm": -250.0,
+   "goalie_lat_mm": -88.0,
+   "gap_mm": 162.0,
+   "ball_speed": 0.356,
+   "since_kick_s": 1.7
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3434,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -250.6,
+  "cross": {
+   "t": 17.82,
+   "ball_lat_mm": -209.9,
+   "goalie_lat_mm": -91.5,
+   "gap_mm": 118.3,
+   "ball_speed": 0.482,
+   "since_kick_s": 1.54
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3435,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -240.8,
+  "cross": {
+   "t": 14.88,
+   "ball_lat_mm": -189.6,
+   "goalie_lat_mm": 5.1,
+   "gap_mm": 194.7,
+   "ball_speed": 0.473,
+   "since_kick_s": 1.64
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3436,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -263.6,
+  "cross": {
+   "t": 14.3,
+   "ball_lat_mm": -210.6,
+   "goalie_lat_mm": 0.9,
+   "gap_mm": 211.5,
+   "ball_speed": 0.483,
+   "since_kick_s": 1.62
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3437,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 249.3,
+  "cross": {
+   "t": 12.4,
+   "ball_lat_mm": 204.5,
+   "goalie_lat_mm": 56.1,
+   "gap_mm": 148.5,
+   "ball_speed": 0.472,
+   "since_kick_s": 1.6
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3438,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "miss",
+  "lateral_mm": -829.6,
+  "cross": {
+   "t": 15.98,
+   "ball_lat_mm": -437.6,
+   "goalie_lat_mm": -160.8,
+   "gap_mm": 276.8,
+   "ball_speed": 0.503,
+   "since_kick_s": 1.86
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3439,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 193.5,
+  "cross": {
+   "t": 14.02,
+   "ball_lat_mm": 145.4,
+   "goalie_lat_mm": -22.5,
+   "gap_mm": 167.8,
+   "ball_speed": 0.462,
+   "since_kick_s": 1.66
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3440,
+  "zone": "left",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "miss",
+  "lateral_mm": 458.0,
+  "cross": {
+   "t": 15.74,
+   "ball_lat_mm": 284.7,
+   "goalie_lat_mm": 92.3,
+   "gap_mm": 192.4,
+   "ball_speed": 0.416,
+   "since_kick_s": 1.68
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3441,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 205.4,
+  "cross": {
+   "t": 17.38,
+   "ball_lat_mm": 154.8,
+   "goalie_lat_mm": -21.9,
+   "gap_mm": 176.7,
+   "ball_speed": 0.477,
+   "since_kick_s": 1.62
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3442,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -298.3,
+  "cross": {
+   "t": 17.68,
+   "ball_lat_mm": -236.7,
+   "goalie_lat_mm": 16.5,
+   "gap_mm": 253.2,
+   "ball_speed": 0.477,
+   "since_kick_s": 1.7
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3443,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -230.5,
+  "cross": {
+   "t": 17.56,
+   "ball_lat_mm": -188.9,
+   "goalie_lat_mm": -75.2,
+   "gap_mm": 113.7,
+   "ball_speed": 0.48,
+   "since_kick_s": 1.56
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3444,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": true,
+  "outcome": "goal",
+  "lateral_mm": 267.9,
+  "cross": {
+   "t": 15.12,
+   "ball_lat_mm": 190.3,
+   "goalie_lat_mm": 66.0,
+   "gap_mm": 124.3,
+   "ball_speed": 0.478,
+   "since_kick_s": 1.52
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3445,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 200.8,
+  "cross": {
+   "t": 10.74,
+   "ball_lat_mm": 164.3,
+   "goalie_lat_mm": 34.3,
+   "gap_mm": 130.0,
+   "ball_speed": 0.489,
+   "since_kick_s": 1.5
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3446,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 180.1,
+  "cross": {
+   "t": 18.72,
+   "ball_lat_mm": 134.8,
+   "goalie_lat_mm": -12.2,
+   "gap_mm": 147.0,
+   "ball_speed": 0.473,
+   "since_kick_s": 1.6
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3447,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 225.1,
+  "cross": {
+   "t": 17.3,
+   "ball_lat_mm": 176.1,
+   "goalie_lat_mm": 5.4,
+   "gap_mm": 170.7,
+   "ball_speed": 0.486,
+   "since_kick_s": 1.58
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3448,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 224.5,
+  "cross": {
+   "t": 19.42,
+   "ball_lat_mm": 172.4,
+   "goalie_lat_mm": -19.7,
+   "gap_mm": 192.0,
+   "ball_speed": 0.492,
+   "since_kick_s": 1.58
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3449,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": true,
+  "outcome": "post",
+  "lateral_mm": 297.9,
+  "cross": {
+   "t": 17.6,
+   "ball_lat_mm": 175.2,
+   "goalie_lat_mm": 60.2,
+   "gap_mm": 115.0,
+   "ball_speed": 0.555,
+   "since_kick_s": 1.52
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3450,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 226.1,
+  "cross": {
+   "t": 14.54,
+   "ball_lat_mm": 179.8,
+   "goalie_lat_mm": 21.9,
+   "gap_mm": 157.9,
+   "ball_speed": 0.477,
+   "since_kick_s": 1.58
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3451,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 209.7,
+  "cross": {
+   "t": 18.58,
+   "ball_lat_mm": 171.1,
+   "goalie_lat_mm": 49.0,
+   "gap_mm": 122.1,
+   "ball_speed": 0.482,
+   "since_kick_s": 1.54
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3452,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "miss",
+  "lateral_mm": -1203.7,
+  "cross": {
+   "t": 18.68,
+   "ball_lat_mm": -585.8,
+   "goalie_lat_mm": -201.0,
+   "gap_mm": 384.8,
+   "ball_speed": 0.409,
+   "since_kick_s": 2.4
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3453,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -264.5,
+  "cross": {
+   "t": 18.8,
+   "ball_lat_mm": -212.9,
+   "goalie_lat_mm": -22.9,
+   "gap_mm": 190.0,
+   "ball_speed": 0.484,
+   "since_kick_s": 1.6
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3454,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 249.0,
+  "cross": {
+   "t": 16.96,
+   "ball_lat_mm": 204.9,
+   "goalie_lat_mm": 54.7,
+   "gap_mm": 150.2,
+   "ball_speed": 0.472,
+   "since_kick_s": 1.58
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3455,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -264.7,
+  "cross": {
+   "t": 13.02,
+   "ball_lat_mm": -223.9,
+   "goalie_lat_mm": -109.2,
+   "gap_mm": 114.6,
+   "ball_speed": 0.474,
+   "since_kick_s": 1.56
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3456,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": true,
+  "outcome": "goal",
+  "lateral_mm": -291.5,
+  "cross": {
+   "t": 12.84,
+   "ball_lat_mm": -228.5,
+   "goalie_lat_mm": -105.6,
+   "gap_mm": 122.9,
+   "ball_speed": 0.392,
+   "since_kick_s": 1.6
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3457,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "miss",
+  "lateral_mm": -1532.2,
+  "cross": {
+   "t": 19.66,
+   "ball_lat_mm": -698.8,
+   "goalie_lat_mm": -189.8,
+   "gap_mm": 509.0,
+   "ball_speed": 0.45,
+   "since_kick_s": 2.54
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3458,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "post",
+  "lateral_mm": null,
+  "cross": {
+   "t": 14.36,
+   "ball_lat_mm": -261.3,
+   "goalie_lat_mm": -142.1,
+   "gap_mm": 119.2,
+   "ball_speed": 0.468,
+   "since_kick_s": 1.54
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3459,
+  "zone": "left",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "miss",
+  "lateral_mm": 538.7,
+  "cross": {
+   "t": 21.12,
+   "ball_lat_mm": 289.9,
+   "goalie_lat_mm": 145.9,
+   "gap_mm": 143.9,
+   "ball_speed": 0.342,
+   "since_kick_s": 1.78
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3460,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 239.1,
+  "cross": {
+   "t": 14.54,
+   "ball_lat_mm": 193.4,
+   "goalie_lat_mm": 44.9,
+   "gap_mm": 148.5,
+   "ball_speed": 0.467,
+   "since_kick_s": 1.62
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3461,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 213.6,
+  "cross": {
+   "t": 17.54,
+   "ball_lat_mm": 171.6,
+   "goalie_lat_mm": 34.3,
+   "gap_mm": 137.3,
+   "ball_speed": 0.478,
+   "since_kick_s": 1.56
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3462,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 197.1,
+  "cross": {
+   "t": 13.64,
+   "ball_lat_mm": 152.3,
+   "goalie_lat_mm": 3.1,
+   "gap_mm": 149.2,
+   "ball_speed": 0.477,
+   "since_kick_s": 1.58
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3463,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "miss",
+  "lateral_mm": -574.6,
+  "cross": {
+   "t": 19.04,
+   "ball_lat_mm": -329.9,
+   "goalie_lat_mm": -120.4,
+   "gap_mm": 209.5,
+   "ball_speed": 0.509,
+   "since_kick_s": 1.72
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3464,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -242.7,
+  "cross": {
+   "t": 16.44,
+   "ball_lat_mm": -199.9,
+   "goalie_lat_mm": -69.4,
+   "gap_mm": 130.5,
+   "ball_speed": 0.486,
+   "since_kick_s": 1.54
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3465,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -249.6,
+  "cross": {
+   "t": 13.1,
+   "ball_lat_mm": -205.6,
+   "goalie_lat_mm": -70.7,
+   "gap_mm": 134.9,
+   "ball_speed": 0.471,
+   "since_kick_s": 1.6
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3466,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -241.8,
+  "cross": {
+   "t": 15.48,
+   "ball_lat_mm": -196.5,
+   "goalie_lat_mm": -55.1,
+   "gap_mm": 141.3,
+   "ball_speed": 0.471,
+   "since_kick_s": 1.6
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3467,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 208.6,
+  "cross": {
+   "t": 12.04,
+   "ball_lat_mm": 166.3,
+   "goalie_lat_mm": 38.3,
+   "gap_mm": 128.0,
+   "ball_speed": 0.471,
+   "since_kick_s": 1.6
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3468,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": true,
+  "outcome": "post",
+  "lateral_mm": 93.3,
+  "cross": {
+   "t": 19.54,
+   "ball_lat_mm": 220.0,
+   "goalie_lat_mm": 81.7,
+   "gap_mm": 138.2,
+   "ball_speed": 0.419,
+   "since_kick_s": 1.6
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3469,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -219.2,
+  "cross": {
+   "t": 22.1,
+   "ball_lat_mm": -173.7,
+   "goalie_lat_mm": -18.0,
+   "gap_mm": 155.7,
+   "ball_speed": 0.49,
+   "since_kick_s": 1.54
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3470,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": true,
+  "outcome": "post",
+  "lateral_mm": -280.5,
+  "cross": {
+   "t": 15.02,
+   "ball_lat_mm": -236.5,
+   "goalie_lat_mm": -106.3,
+   "gap_mm": 130.2,
+   "ball_speed": 0.427,
+   "since_kick_s": 1.6
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3471,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 241.8,
+  "cross": {
+   "t": 16.56,
+   "ball_lat_mm": 186.5,
+   "goalie_lat_mm": -20.9,
+   "gap_mm": 207.4,
+   "ball_speed": 0.483,
+   "since_kick_s": 1.62
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3472,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -248.2,
+  "cross": {
+   "t": 18.0,
+   "ball_lat_mm": -200.8,
+   "goalie_lat_mm": -39.4,
+   "gap_mm": 161.5,
+   "ball_speed": 0.499,
+   "since_kick_s": 1.54
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3473,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 230.9,
+  "cross": {
+   "t": 24.06,
+   "ball_lat_mm": 177.9,
+   "goalie_lat_mm": -18.1,
+   "gap_mm": 196.0,
+   "ball_speed": 0.469,
+   "since_kick_s": 1.66
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3474,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": true,
+  "outcome": "goal",
+  "lateral_mm": 265.4,
+  "cross": {
+   "t": 19.06,
+   "ball_lat_mm": 215.6,
+   "goalie_lat_mm": 98.9,
+   "gap_mm": 116.7,
+   "ball_speed": 0.447,
+   "since_kick_s": 1.56
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3475,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -254.0,
+  "cross": {
+   "t": 14.88,
+   "ball_lat_mm": -208.6,
+   "goalie_lat_mm": -64.9,
+   "gap_mm": 143.7,
+   "ball_speed": 0.479,
+   "since_kick_s": 1.58
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3476,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 209.3,
+  "cross": {
+   "t": 19.12,
+   "ball_lat_mm": 171.6,
+   "goalie_lat_mm": 52.6,
+   "gap_mm": 119.0,
+   "ball_speed": 0.475,
+   "since_kick_s": 1.56
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3477,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 181.6,
+  "cross": {
+   "t": 14.28,
+   "ball_lat_mm": 141.0,
+   "goalie_lat_mm": 7.2,
+   "gap_mm": 133.8,
+   "ball_speed": 0.49,
+   "since_kick_s": 1.52
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3478,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 232.7,
+  "cross": {
+   "t": 22.38,
+   "ball_lat_mm": 190.2,
+   "goalie_lat_mm": 50.6,
+   "gap_mm": 139.6,
+   "ball_speed": 0.479,
+   "since_kick_s": 1.56
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3479,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 218.8,
+  "cross": {
+   "t": 17.46,
+   "ball_lat_mm": 170.3,
+   "goalie_lat_mm": -3.0,
+   "gap_mm": 173.3,
+   "ball_speed": 0.495,
+   "since_kick_s": 1.54
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3480,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -280.8,
+  "cross": {
+   "t": 14.72,
+   "ball_lat_mm": -221.0,
+   "goalie_lat_mm": 27.3,
+   "gap_mm": 248.3,
+   "ball_speed": 0.488,
+   "since_kick_s": 1.66
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3481,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "post",
+  "lateral_mm": null,
+  "cross": {
+   "t": 14.28,
+   "ball_lat_mm": -241.0,
+   "goalie_lat_mm": -124.8,
+   "gap_mm": 116.2,
+   "ball_speed": 0.576,
+   "since_kick_s": 1.6
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3482,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": true,
+  "outcome": "post",
+  "lateral_mm": -298.1,
+  "cross": {
+   "t": 16.74,
+   "ball_lat_mm": -211.5,
+   "goalie_lat_mm": -103.5,
+   "gap_mm": 108.0,
+   "ball_speed": 0.503,
+   "since_kick_s": 1.46
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3483,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 0.8,
+  "seed": 3484,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 236.2,
+  "cross": {
+   "t": 21.08,
+   "ball_lat_mm": 196.0,
+   "goalie_lat_mm": 75.3,
+   "gap_mm": 120.7,
+   "ball_speed": 0.465,
+   "since_kick_s": 1.6
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3485,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "post",
+  "lateral_mm": -580.7,
+  "cross": {
+   "t": 12.76,
+   "ball_lat_mm": -257.0,
+   "goalie_lat_mm": -135.4,
+   "gap_mm": 121.6,
+   "ball_speed": 0.526,
+   "since_kick_s": 1.6
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3486,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": true,
+  "outcome": "goal",
+  "lateral_mm": 285.9,
+  "cross": {
+   "t": 14.94,
+   "ball_lat_mm": 202.3,
+   "goalie_lat_mm": 72.8,
+   "gap_mm": 129.4,
+   "ball_speed": 0.436,
+   "since_kick_s": 1.54
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3487,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -246.7,
+  "cross": {
+   "t": 17.32,
+   "ball_lat_mm": -206.4,
+   "goalie_lat_mm": -90.3,
+   "gap_mm": 116.1,
+   "ball_speed": 0.479,
+   "since_kick_s": 1.56
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3488,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 235.9,
+  "cross": {
+   "t": 18.7,
+   "ball_lat_mm": 183.1,
+   "goalie_lat_mm": -13.3,
+   "gap_mm": 196.4,
+   "ball_speed": 0.488,
+   "since_kick_s": 1.6
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3489,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "miss",
+  "lateral_mm": -821.8,
+  "cross": {
+   "t": 20.26,
+   "ball_lat_mm": -421.5,
+   "goalie_lat_mm": -155.9,
+   "gap_mm": 265.6,
+   "ball_speed": 0.492,
+   "since_kick_s": 1.82
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3490,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": true,
+  "outcome": "post",
+  "lateral_mm": 280.0,
+  "cross": {
+   "t": 12.28,
+   "ball_lat_mm": 231.8,
+   "goalie_lat_mm": 97.0,
+   "gap_mm": 134.7,
+   "ball_speed": 0.406,
+   "since_kick_s": 1.6
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3491,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": true,
+  "outcome": "goal",
+  "lateral_mm": 258.2,
+  "cross": {
+   "t": 15.66,
+   "ball_lat_mm": 197.8,
+   "goalie_lat_mm": 76.7,
+   "gap_mm": 121.1,
+   "ball_speed": 0.468,
+   "since_kick_s": 1.58
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3492,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 184.3,
+  "cross": {
+   "t": 14.56,
+   "ball_lat_mm": 136.5,
+   "goalie_lat_mm": -26.0,
+   "gap_mm": 162.5,
+   "ball_speed": 0.475,
+   "since_kick_s": 1.6
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3493,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -235.3,
+  "cross": {
+   "t": 18.52,
+   "ball_lat_mm": -183.9,
+   "goalie_lat_mm": -4.6,
+   "gap_mm": 179.3,
+   "ball_speed": 0.49,
+   "since_kick_s": 1.58
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3494,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 216.8,
+  "cross": {
+   "t": 16.04,
+   "ball_lat_mm": 167.7,
+   "goalie_lat_mm": -4.5,
+   "gap_mm": 172.1,
+   "ball_speed": 0.486,
+   "since_kick_s": 1.58
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3495,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 215.9,
+  "cross": {
+   "t": 13.94,
+   "ball_lat_mm": 169.2,
+   "goalie_lat_mm": -0.0,
+   "gap_mm": 169.2,
+   "ball_speed": 0.492,
+   "since_kick_s": 1.54
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3496,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 231.2,
+  "cross": {
+   "t": 18.94,
+   "ball_lat_mm": 179.7,
+   "goalie_lat_mm": -1.4,
+   "gap_mm": 181.1,
+   "ball_speed": 0.486,
+   "since_kick_s": 1.6
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3497,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "miss",
+  "lateral_mm": -2212.8,
+  "cross": {
+   "t": 19.08,
+   "ball_lat_mm": -955.2,
+   "goalie_lat_mm": -190.2,
+   "gap_mm": 765.0,
+   "ball_speed": 0.24,
+   "since_kick_s": 4.52
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3498,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -259.9,
+  "cross": {
+   "t": 14.28,
+   "ball_lat_mm": -220.5,
+   "goalie_lat_mm": -115.8,
+   "gap_mm": 104.7,
+   "ball_speed": 0.481,
+   "since_kick_s": 1.54
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3499,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 220.7,
+  "cross": {
+   "t": 20.04,
+   "ball_lat_mm": 179.3,
+   "goalie_lat_mm": 42.2,
+   "gap_mm": 137.1,
+   "ball_speed": 0.473,
+   "since_kick_s": 1.58
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3500,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -224.4,
+  "cross": {
+   "t": 16.68,
+   "ball_lat_mm": -181.2,
+   "goalie_lat_mm": -47.6,
+   "gap_mm": 133.6,
+   "ball_speed": 0.488,
+   "since_kick_s": 1.54
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3501,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 252.1,
+  "cross": {
+   "t": 18.68,
+   "ball_lat_mm": 216.3,
+   "goalie_lat_mm": 71.1,
+   "gap_mm": 145.2,
+   "ball_speed": 0.492,
+   "since_kick_s": 1.48
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3502,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 257.2,
+  "cross": {
+   "t": 17.92,
+   "ball_lat_mm": 211.3,
+   "goalie_lat_mm": 58.5,
+   "gap_mm": 152.8,
+   "ball_speed": 0.477,
+   "since_kick_s": 1.58
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3503,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -220.8,
+  "cross": {
+   "t": 15.86,
+   "ball_lat_mm": -170.1,
+   "goalie_lat_mm": 10.6,
+   "gap_mm": 180.7,
+   "ball_speed": 0.485,
+   "since_kick_s": 1.6
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3504,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": true,
+  "outcome": "post",
+  "lateral_mm": 293.6,
+  "cross": {
+   "t": 16.2,
+   "ball_lat_mm": 199.2,
+   "goalie_lat_mm": 67.7,
+   "gap_mm": 131.6,
+   "ball_speed": 0.379,
+   "since_kick_s": 1.6
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3505,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "miss",
+  "lateral_mm": -1797.5,
+  "cross": {
+   "t": 16.48,
+   "ball_lat_mm": -835.8,
+   "goalie_lat_mm": -190.7,
+   "gap_mm": 645.2,
+   "ball_speed": 0.278,
+   "since_kick_s": 3.72
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3506,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -225.7,
+  "cross": {
+   "t": 13.08,
+   "ball_lat_mm": -179.7,
+   "goalie_lat_mm": -18.0,
+   "gap_mm": 161.6,
+   "ball_speed": 0.476,
+   "since_kick_s": 1.6
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3507,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "post",
+  "lateral_mm": null,
+  "cross": {
+   "t": 19.56,
+   "ball_lat_mm": -250.5,
+   "goalie_lat_mm": -128.1,
+   "gap_mm": 122.4,
+   "ball_speed": 0.501,
+   "since_kick_s": 1.54
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3508,
+  "zone": "left",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 0.8,
+  "seed": 3509,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -278.8,
+  "cross": {
+   "t": 20.54,
+   "ball_lat_mm": -219.5,
+   "goalie_lat_mm": 18.7,
+   "gap_mm": 238.2,
+   "ball_speed": 0.475,
+   "since_kick_s": 1.68
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3510,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 227.9,
+  "cross": {
+   "t": 14.38,
+   "ball_lat_mm": 186.6,
+   "goalie_lat_mm": 29.2,
+   "gap_mm": 157.4,
+   "ball_speed": 0.492,
+   "since_kick_s": 1.5
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3511,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": true,
+  "outcome": "goal",
+  "lateral_mm": 246.3,
+  "cross": {
+   "t": 15.96,
+   "ball_lat_mm": 171.0,
+   "goalie_lat_mm": 52.6,
+   "gap_mm": 118.4,
+   "ball_speed": 0.626,
+   "since_kick_s": 1.46
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3512,
+  "zone": "left",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "post",
+  "lateral_mm": null,
+  "cross": {
+   "t": 15.94,
+   "ball_lat_mm": 227.7,
+   "goalie_lat_mm": 85.1,
+   "gap_mm": 142.6,
+   "ball_speed": 0.433,
+   "since_kick_s": 1.64
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3513,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 170.3,
+  "cross": {
+   "t": 22.08,
+   "ball_lat_mm": 131.8,
+   "goalie_lat_mm": -3.1,
+   "gap_mm": 134.9,
+   "ball_speed": 0.482,
+   "since_kick_s": 1.52
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3514,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -234.2,
+  "cross": {
+   "t": 22.3,
+   "ball_lat_mm": -192.0,
+   "goalie_lat_mm": -68.2,
+   "gap_mm": 123.8,
+   "ball_speed": 0.491,
+   "since_kick_s": 1.52
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3515,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 202.9,
+  "cross": {
+   "t": 11.8,
+   "ball_lat_mm": 157.4,
+   "goalie_lat_mm": -6.3,
+   "gap_mm": 163.7,
+   "ball_speed": 0.485,
+   "since_kick_s": 1.56
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3516,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": true,
+  "outcome": "post",
+  "lateral_mm": 291.4,
+  "cross": {
+   "t": 14.16,
+   "ball_lat_mm": 203.1,
+   "goalie_lat_mm": 76.2,
+   "gap_mm": 126.9,
+   "ball_speed": 0.277,
+   "since_kick_s": 1.62
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3517,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 220.2,
+  "cross": {
+   "t": 13.6,
+   "ball_lat_mm": 175.7,
+   "goalie_lat_mm": 24.2,
+   "gap_mm": 151.5,
+   "ball_speed": 0.477,
+   "since_kick_s": 1.58
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3518,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -243.3,
+  "cross": {
+   "t": 15.88,
+   "ball_lat_mm": -189.7,
+   "goalie_lat_mm": 25.6,
+   "gap_mm": 215.3,
+   "ball_speed": 0.476,
+   "since_kick_s": 1.64
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3519,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -245.3,
+  "cross": {
+   "t": 18.46,
+   "ball_lat_mm": -200.8,
+   "goalie_lat_mm": -65.3,
+   "gap_mm": 135.4,
+   "ball_speed": 0.472,
+   "since_kick_s": 1.6
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3520,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "miss",
+  "lateral_mm": -521.8,
+  "cross": {
+   "t": 15.72,
+   "ball_lat_mm": -288.5,
+   "goalie_lat_mm": -156.2,
+   "gap_mm": 132.3,
+   "ball_speed": 0.325,
+   "since_kick_s": 1.82
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3521,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 220.7,
+  "cross": {
+   "t": 17.36,
+   "ball_lat_mm": 172.4,
+   "goalie_lat_mm": 14.6,
+   "gap_mm": 157.8,
+   "ball_speed": 0.47,
+   "since_kick_s": 1.62
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3522,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 0.8,
+  "seed": 3523,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -247.4,
+  "cross": {
+   "t": 15.6,
+   "ball_lat_mm": -207.8,
+   "goalie_lat_mm": -95.2,
+   "gap_mm": 112.6,
+   "ball_speed": 0.48,
+   "since_kick_s": 1.54
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3524,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 216.0,
+  "cross": {
+   "t": 17.76,
+   "ball_lat_mm": 172.2,
+   "goalie_lat_mm": 25.7,
+   "gap_mm": 146.5,
+   "ball_speed": 0.48,
+   "since_kick_s": 1.56
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3525,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 218.4,
+  "cross": {
+   "t": 13.58,
+   "ball_lat_mm": 175.3,
+   "goalie_lat_mm": 28.6,
+   "gap_mm": 146.7,
+   "ball_speed": 0.489,
+   "since_kick_s": 1.54
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3526,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -249.8,
+  "cross": {
+   "t": 14.26,
+   "ball_lat_mm": -199.3,
+   "goalie_lat_mm": -22.2,
+   "gap_mm": 177.2,
+   "ball_speed": 0.495,
+   "since_kick_s": 1.56
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3527,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 254.3,
+  "cross": {
+   "t": 16.22,
+   "ball_lat_mm": 207.2,
+   "goalie_lat_mm": 46.2,
+   "gap_mm": 161.1,
+   "ball_speed": 0.479,
+   "since_kick_s": 1.58
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3528,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 249.2,
+  "cross": {
+   "t": 17.9,
+   "ball_lat_mm": 200.7,
+   "goalie_lat_mm": 36.4,
+   "gap_mm": 164.3,
+   "ball_speed": 0.473,
+   "since_kick_s": 1.6
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3529,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -267.1,
+  "cross": {
+   "t": 19.62,
+   "ball_lat_mm": -227.7,
+   "goalie_lat_mm": -118.9,
+   "gap_mm": 108.7,
+   "ball_speed": 0.484,
+   "since_kick_s": 1.52
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3530,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 231.6,
+  "cross": {
+   "t": 12.66,
+   "ball_lat_mm": 180.4,
+   "goalie_lat_mm": 3.2,
+   "gap_mm": 177.2,
+   "ball_speed": 0.474,
+   "since_kick_s": 1.64
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3531,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -280.5,
+  "cross": {
+   "t": 12.3,
+   "ball_lat_mm": -223.0,
+   "goalie_lat_mm": 3.3,
+   "gap_mm": 226.3,
+   "ball_speed": 0.48,
+   "since_kick_s": 1.66
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3532,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 167.9,
+  "cross": {
+   "t": 13.12,
+   "ball_lat_mm": 130.1,
+   "goalie_lat_mm": -2.3,
+   "gap_mm": 132.4,
+   "ball_speed": 0.494,
+   "since_kick_s": 1.5
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3533,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -251.1,
+  "cross": {
+   "t": 17.0,
+   "ball_lat_mm": -210.1,
+   "goalie_lat_mm": -92.5,
+   "gap_mm": 117.6,
+   "ball_speed": 0.474,
+   "since_kick_s": 1.58
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3534,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -234.6,
+  "cross": {
+   "t": 21.56,
+   "ball_lat_mm": -194.8,
+   "goalie_lat_mm": -80.1,
+   "gap_mm": 114.7,
+   "ball_speed": 0.479,
+   "since_kick_s": 1.54
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3535,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 232.8,
+  "cross": {
+   "t": 15.42,
+   "ball_lat_mm": 194.0,
+   "goalie_lat_mm": 55.6,
+   "gap_mm": 138.5,
+   "ball_speed": 0.495,
+   "since_kick_s": 1.5
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3536,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 230.2,
+  "cross": {
+   "t": 17.7,
+   "ball_lat_mm": 176.3,
+   "goalie_lat_mm": -24.8,
+   "gap_mm": 201.1,
+   "ball_speed": 0.479,
+   "since_kick_s": 1.64
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3537,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "post",
+  "lateral_mm": -430.6,
+  "cross": {
+   "t": 16.86,
+   "ball_lat_mm": -283.4,
+   "goalie_lat_mm": -147.9,
+   "gap_mm": 135.5,
+   "ball_speed": 0.477,
+   "since_kick_s": 1.6
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3538,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -239.5,
+  "cross": {
+   "t": 19.14,
+   "ball_lat_mm": -194.7,
+   "goalie_lat_mm": -55.3,
+   "gap_mm": 139.4,
+   "ball_speed": 0.478,
+   "since_kick_s": 1.58
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3539,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 238.4,
+  "cross": {
+   "t": 19.38,
+   "ball_lat_mm": 190.6,
+   "goalie_lat_mm": 32.3,
+   "gap_mm": 158.3,
+   "ball_speed": 0.465,
+   "since_kick_s": 1.64
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3540,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -277.9,
+  "cross": {
+   "t": 12.96,
+   "ball_lat_mm": -225.9,
+   "goalie_lat_mm": -28.7,
+   "gap_mm": 197.3,
+   "ball_speed": 0.469,
+   "since_kick_s": 1.66
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3541,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": true,
+  "outcome": "goal",
+  "lateral_mm": 262.4,
+  "cross": {
+   "t": 13.9,
+   "ball_lat_mm": 180.5,
+   "goalie_lat_mm": 66.6,
+   "gap_mm": 113.9,
+   "ball_speed": 0.476,
+   "since_kick_s": 1.52
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3542,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "miss",
+  "lateral_mm": -724.8,
+  "cross": {
+   "t": 18.44,
+   "ball_lat_mm": -364.5,
+   "goalie_lat_mm": -152.9,
+   "gap_mm": 211.6,
+   "ball_speed": 0.53,
+   "since_kick_s": 1.76
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3543,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 193.3,
+  "cross": {
+   "t": 21.66,
+   "ball_lat_mm": 152.7,
+   "goalie_lat_mm": 20.1,
+   "gap_mm": 132.6,
+   "ball_speed": 0.485,
+   "since_kick_s": 1.54
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3544,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -249.0,
+  "cross": {
+   "t": 19.96,
+   "ball_lat_mm": -196.2,
+   "goalie_lat_mm": 0.6,
+   "gap_mm": 196.9,
+   "ball_speed": 0.477,
+   "since_kick_s": 1.64
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3545,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 205.8,
+  "cross": {
+   "t": 14.56,
+   "ball_lat_mm": 158.3,
+   "goalie_lat_mm": -26.0,
+   "gap_mm": 184.4,
+   "ball_speed": 0.508,
+   "since_kick_s": 1.5
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3546,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 198.3,
+  "cross": {
+   "t": 18.66,
+   "ball_lat_mm": 155.3,
+   "goalie_lat_mm": 14.5,
+   "gap_mm": 140.8,
+   "ball_speed": 0.473,
+   "since_kick_s": 1.58
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3547,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "miss",
+  "lateral_mm": -2596.9,
+  "cross": {
+   "t": 20.02,
+   "ball_lat_mm": -904.5,
+   "goalie_lat_mm": -190.5,
+   "gap_mm": 714.0,
+   "ball_speed": 0.467,
+   "since_kick_s": 2.96
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3548,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 196.7,
+  "cross": {
+   "t": 23.48,
+   "ball_lat_mm": 151.1,
+   "goalie_lat_mm": -9.1,
+   "gap_mm": 160.2,
+   "ball_speed": 0.482,
+   "since_kick_s": 1.58
+  }
+ },
+ {
+  "dist": 0.8,
+  "seed": 3549,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": true,
+  "outcome": "post",
+  "lateral_mm": -297.4,
+  "cross": {
+   "t": 19.92,
+   "ball_lat_mm": -232.1,
+   "goalie_lat_mm": -103.2,
+   "gap_mm": 128.9,
+   "ball_speed": 0.424,
+   "since_kick_s": 1.6
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3550,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 202.7,
+  "cross": {
+   "t": 13.86,
+   "ball_lat_mm": 173.7,
+   "goalie_lat_mm": 66.8,
+   "gap_mm": 106.9,
+   "ball_speed": 0.486,
+   "since_kick_s": 2.34
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3551,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -270.2,
+  "cross": {
+   "t": 18.62,
+   "ball_lat_mm": -237.3,
+   "goalie_lat_mm": -98.3,
+   "gap_mm": 139.1,
+   "ball_speed": 0.493,
+   "since_kick_s": 2.32
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3552,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 238.7,
+  "cross": {
+   "t": 14.02,
+   "ball_lat_mm": 205.5,
+   "goalie_lat_mm": 61.2,
+   "gap_mm": 144.3,
+   "ball_speed": 0.469,
+   "since_kick_s": 2.44
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3553,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3554,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "post",
+  "lateral_mm": null,
+  "cross": {
+   "t": 22.0,
+   "ball_lat_mm": -241.3,
+   "goalie_lat_mm": -114.2,
+   "gap_mm": 127.0,
+   "ball_speed": 0.363,
+   "since_kick_s": 2.48
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3555,
+  "zone": "left",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3556,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3557,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3558,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3559,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": true,
+  "outcome": "post",
+  "lateral_mm": -76.2,
+  "cross": {
+   "t": 21.88,
+   "ball_lat_mm": -232.8,
+   "goalie_lat_mm": -112.6,
+   "gap_mm": 120.2,
+   "ball_speed": 0.625,
+   "since_kick_s": 2.42
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3560,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3561,
+  "zone": "left",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3562,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": true,
+  "outcome": "post",
+  "lateral_mm": -300.3,
+  "cross": {
+   "t": 18.26,
+   "ball_lat_mm": -219.2,
+   "goalie_lat_mm": -110.5,
+   "gap_mm": 108.8,
+   "ball_speed": 0.471,
+   "since_kick_s": 2.4
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3563,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "miss",
+  "lateral_mm": -448.7,
+  "cross": {
+   "t": 18.66,
+   "ball_lat_mm": -303.2,
+   "goalie_lat_mm": -148.2,
+   "gap_mm": 155.0,
+   "ball_speed": 0.449,
+   "since_kick_s": 2.48
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3564,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 257.3,
+  "cross": {
+   "t": 17.52,
+   "ball_lat_mm": 219.6,
+   "goalie_lat_mm": 22.6,
+   "gap_mm": 197.0,
+   "ball_speed": 0.482,
+   "since_kick_s": 2.42
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3565,
+  "zone": "left",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3566,
+  "zone": "left",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3567,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3568,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "post",
+  "lateral_mm": null,
+  "cross": {
+   "t": 20.26,
+   "ball_lat_mm": -241.0,
+   "goalie_lat_mm": -129.0,
+   "gap_mm": 111.9,
+   "ball_speed": 0.586,
+   "since_kick_s": 2.32
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3569,
+  "zone": "left",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3570,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "post",
+  "lateral_mm": null,
+  "cross": {
+   "t": 13.98,
+   "ball_lat_mm": -282.2,
+   "goalie_lat_mm": -159.7,
+   "gap_mm": 122.4,
+   "ball_speed": 0.451,
+   "since_kick_s": 2.34
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3571,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 254.2,
+  "cross": {
+   "t": 18.98,
+   "ball_lat_mm": 222.7,
+   "goalie_lat_mm": 92.7,
+   "gap_mm": 130.0,
+   "ball_speed": 0.494,
+   "since_kick_s": 2.32
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3572,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 254.9,
+  "cross": {
+   "t": 17.42,
+   "ball_lat_mm": 219.9,
+   "goalie_lat_mm": 60.8,
+   "gap_mm": 159.0,
+   "ball_speed": 0.474,
+   "since_kick_s": 2.42
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3573,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "post",
+  "lateral_mm": null,
+  "cross": {
+   "t": 15.58,
+   "ball_lat_mm": -219.6,
+   "goalie_lat_mm": -100.0,
+   "gap_mm": 119.5,
+   "ball_speed": 0.539,
+   "since_kick_s": 2.42
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3574,
+  "zone": "left",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3575,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3576,
+  "zone": "left",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3577,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 234.8,
+  "cross": {
+   "t": 14.28,
+   "ball_lat_mm": 199.0,
+   "goalie_lat_mm": 15.4,
+   "gap_mm": 183.6,
+   "ball_speed": 0.49,
+   "since_kick_s": 2.36
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3578,
+  "zone": "left",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3579,
+  "zone": "left",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3580,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3581,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -252.6,
+  "cross": {
+   "t": 17.3,
+   "ball_lat_mm": -225.0,
+   "goalie_lat_mm": -114.2,
+   "gap_mm": 110.8,
+   "ball_speed": 0.502,
+   "since_kick_s": 2.26
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3582,
+  "zone": "left",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3583,
+  "zone": "left",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3584,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": true,
+  "outcome": "post",
+  "lateral_mm": 297.6,
+  "cross": {
+   "t": 17.06,
+   "ball_lat_mm": 210.6,
+   "goalie_lat_mm": 89.2,
+   "gap_mm": 121.4,
+   "ball_speed": 0.41,
+   "since_kick_s": 2.42
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3585,
+  "zone": "left",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "miss",
+  "lateral_mm": 618.0,
+  "cross": {
+   "t": 17.3,
+   "ball_lat_mm": 302.8,
+   "goalie_lat_mm": 163.4,
+   "gap_mm": 139.4,
+   "ball_speed": 0.333,
+   "since_kick_s": 2.68
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3586,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": true,
+  "outcome": "post",
+  "lateral_mm": -252.5,
+  "cross": {
+   "t": 14.58,
+   "ball_lat_mm": -226.1,
+   "goalie_lat_mm": -119.0,
+   "gap_mm": 107.0,
+   "ball_speed": 0.552,
+   "since_kick_s": 2.36
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3587,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": true,
+  "outcome": "post",
+  "lateral_mm": 299.0,
+  "cross": {
+   "t": 18.24,
+   "ball_lat_mm": 238.2,
+   "goalie_lat_mm": 121.7,
+   "gap_mm": 116.5,
+   "ball_speed": 0.423,
+   "since_kick_s": 2.36
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3588,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -294.1,
+  "cross": {
+   "t": 20.94,
+   "ball_lat_mm": -254.3,
+   "goalie_lat_mm": -81.4,
+   "gap_mm": 172.9,
+   "ball_speed": 0.487,
+   "since_kick_s": 2.4
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3589,
+  "zone": "left",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3590,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "miss",
+  "lateral_mm": -866.6,
+  "cross": {
+   "t": 13.8,
+   "ball_lat_mm": -459.7,
+   "goalie_lat_mm": -189.9,
+   "gap_mm": 269.8,
+   "ball_speed": 0.358,
+   "since_kick_s": 2.94
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3591,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -280.5,
+  "cross": {
+   "t": 17.24,
+   "ball_lat_mm": -243.2,
+   "goalie_lat_mm": -100.0,
+   "gap_mm": 143.2,
+   "ball_speed": 0.475,
+   "since_kick_s": 2.44
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3592,
+  "zone": "left",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3593,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 250.4,
+  "cross": {
+   "t": 20.62,
+   "ball_lat_mm": 215.0,
+   "goalie_lat_mm": 63.4,
+   "gap_mm": 151.6,
+   "ball_speed": 0.495,
+   "since_kick_s": 2.34
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3594,
+  "zone": "left",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3595,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": true,
+  "outcome": "post",
+  "lateral_mm": -274.5,
+  "cross": {
+   "t": 17.76,
+   "ball_lat_mm": -233.0,
+   "goalie_lat_mm": -105.2,
+   "gap_mm": 127.7,
+   "ball_speed": 0.432,
+   "since_kick_s": 2.48
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3596,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -262.0,
+  "cross": {
+   "t": 17.14,
+   "ball_lat_mm": -226.8,
+   "goalie_lat_mm": -79.6,
+   "gap_mm": 147.2,
+   "ball_speed": 0.487,
+   "since_kick_s": 2.36
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3597,
+  "zone": "left",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3598,
+  "zone": "left",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3599,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 177.6,
+  "cross": {
+   "t": 18.56,
+   "ball_lat_mm": 148.0,
+   "goalie_lat_mm": 29.5,
+   "gap_mm": 118.5,
+   "ball_speed": 0.473,
+   "since_kick_s": 2.4
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3600,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 199.1,
+  "cross": {
+   "t": 16.22,
+   "ball_lat_mm": 168.0,
+   "goalie_lat_mm": 66.9,
+   "gap_mm": 101.1,
+   "ball_speed": 0.481,
+   "since_kick_s": 2.36
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3601,
+  "zone": "left",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "miss",
+  "lateral_mm": 468.9,
+  "cross": {
+   "t": 15.68,
+   "ball_lat_mm": 273.6,
+   "goalie_lat_mm": 137.8,
+   "gap_mm": 135.8,
+   "ball_speed": 0.351,
+   "since_kick_s": 2.6
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3602,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3603,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": true,
+  "outcome": "goal",
+  "lateral_mm": 267.2,
+  "cross": {
+   "t": 18.94,
+   "ball_lat_mm": 184.7,
+   "goalie_lat_mm": 55.6,
+   "gap_mm": 129.1,
+   "ball_speed": 0.403,
+   "since_kick_s": 2.42
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3604,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3605,
+  "zone": "left",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3606,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3607,
+  "zone": "left",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3608,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 227.9,
+  "cross": {
+   "t": 18.22,
+   "ball_lat_mm": 193.9,
+   "goalie_lat_mm": 51.8,
+   "gap_mm": 142.1,
+   "ball_speed": 0.481,
+   "since_kick_s": 2.38
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3609,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 263.2,
+  "cross": {
+   "t": 17.8,
+   "ball_lat_mm": 231.1,
+   "goalie_lat_mm": 108.4,
+   "gap_mm": 122.6,
+   "ball_speed": 0.493,
+   "since_kick_s": 2.32
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3610,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": true,
+  "outcome": "goal",
+  "lateral_mm": -287.8,
+  "cross": {
+   "t": 15.96,
+   "ball_lat_mm": -208.5,
+   "goalie_lat_mm": -103.3,
+   "gap_mm": 105.2,
+   "ball_speed": 0.481,
+   "since_kick_s": 2.34
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3611,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3612,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 262.0,
+  "cross": {
+   "t": 15.18,
+   "ball_lat_mm": 231.5,
+   "goalie_lat_mm": 119.4,
+   "gap_mm": 112.1,
+   "ball_speed": 0.481,
+   "since_kick_s": 2.36
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3613,
+  "zone": "left",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3614,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 251.5,
+  "cross": {
+   "t": 21.02,
+   "ball_lat_mm": 218.5,
+   "goalie_lat_mm": 64.6,
+   "gap_mm": 153.9,
+   "ball_speed": 0.479,
+   "since_kick_s": 2.38
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3615,
+  "zone": "left",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3616,
+  "zone": "left",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3617,
+  "zone": "left",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3618,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 196.7,
+  "cross": {
+   "t": 21.42,
+   "ball_lat_mm": 166.1,
+   "goalie_lat_mm": 58.9,
+   "gap_mm": 107.2,
+   "ball_speed": 0.5,
+   "since_kick_s": 2.28
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3619,
+  "zone": "left",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3620,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": true,
+  "outcome": "post",
+  "lateral_mm": -283.7,
+  "cross": {
+   "t": 14.32,
+   "ball_lat_mm": -209.5,
+   "goalie_lat_mm": -87.3,
+   "gap_mm": 122.2,
+   "ball_speed": 0.394,
+   "since_kick_s": 2.48
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3621,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 201.6,
+  "cross": {
+   "t": 18.2,
+   "ball_lat_mm": 170.8,
+   "goalie_lat_mm": 70.2,
+   "gap_mm": 100.6,
+   "ball_speed": 0.491,
+   "since_kick_s": 2.32
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3622,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3623,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3624,
+  "zone": "left",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "miss",
+  "lateral_mm": 442.5,
+  "cross": {
+   "t": 18.92,
+   "ball_lat_mm": 276.7,
+   "goalie_lat_mm": 111.8,
+   "gap_mm": 164.8,
+   "ball_speed": 0.351,
+   "since_kick_s": 2.48
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3625,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": true,
+  "outcome": "goal",
+  "lateral_mm": -289.4,
+  "cross": {
+   "t": 13.12,
+   "ball_lat_mm": -225.6,
+   "goalie_lat_mm": -103.7,
+   "gap_mm": 121.9,
+   "ball_speed": 0.488,
+   "since_kick_s": 2.34
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3626,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": true,
+  "outcome": "post",
+  "lateral_mm": -56.7,
+  "cross": {
+   "t": 15.84,
+   "ball_lat_mm": -224.9,
+   "goalie_lat_mm": -114.9,
+   "gap_mm": 110.0,
+   "ball_speed": 0.572,
+   "since_kick_s": 2.44
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3627,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": true,
+  "outcome": "goal",
+  "lateral_mm": 238.7,
+  "cross": {
+   "t": 14.08,
+   "ball_lat_mm": 180.1,
+   "goalie_lat_mm": 60.4,
+   "gap_mm": 119.7,
+   "ball_speed": 0.431,
+   "since_kick_s": 2.38
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3628,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "miss",
+  "lateral_mm": -892.5,
+  "cross": {
+   "t": 17.28,
+   "ball_lat_mm": -424.2,
+   "goalie_lat_mm": -195.5,
+   "gap_mm": 228.7,
+   "ball_speed": 0.301,
+   "since_kick_s": 3.08
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3629,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3630,
+  "zone": "left",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3631,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 193.5,
+  "cross": {
+   "t": 14.82,
+   "ball_lat_mm": 161.3,
+   "goalie_lat_mm": 14.4,
+   "gap_mm": 146.9,
+   "ball_speed": 0.489,
+   "since_kick_s": 2.34
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3632,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -284.7,
+  "cross": {
+   "t": 16.42,
+   "ball_lat_mm": -250.0,
+   "goalie_lat_mm": -124.2,
+   "gap_mm": 125.9,
+   "ball_speed": 0.482,
+   "since_kick_s": 2.4
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3633,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 244.5,
+  "cross": {
+   "t": 22.36,
+   "ball_lat_mm": 208.3,
+   "goalie_lat_mm": 24.6,
+   "gap_mm": 183.7,
+   "ball_speed": 0.48,
+   "since_kick_s": 2.4
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3634,
+  "zone": "left",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "miss",
+  "lateral_mm": 1950.8,
+  "cross": {
+   "t": 20.14,
+   "ball_lat_mm": 841.6,
+   "goalie_lat_mm": 201.5,
+   "gap_mm": 640.1,
+   "ball_speed": 0.242,
+   "since_kick_s": 5.1
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3635,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "post",
+  "lateral_mm": null,
+  "cross": {
+   "t": 17.6,
+   "ball_lat_mm": -238.4,
+   "goalie_lat_mm": -105.1,
+   "gap_mm": 133.3,
+   "ball_speed": 0.376,
+   "since_kick_s": 2.52
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3636,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "miss",
+  "lateral_mm": -766.3,
+  "cross": {
+   "t": 15.66,
+   "ball_lat_mm": -435.9,
+   "goalie_lat_mm": -173.6,
+   "gap_mm": 262.4,
+   "ball_speed": 0.456,
+   "since_kick_s": 2.72
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3637,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 242.1,
+  "cross": {
+   "t": 17.8,
+   "ball_lat_mm": 210.3,
+   "goalie_lat_mm": 75.1,
+   "gap_mm": 135.2,
+   "ball_speed": 0.477,
+   "since_kick_s": 2.4
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3638,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -234.8,
+  "cross": {
+   "t": 21.54,
+   "ball_lat_mm": -193.3,
+   "goalie_lat_mm": -85.2,
+   "gap_mm": 108.2,
+   "ball_speed": 0.471,
+   "since_kick_s": 2.38
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3639,
+  "zone": "left",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "miss",
+  "lateral_mm": 2308.6,
+  "cross": {
+   "t": 22.42,
+   "ball_lat_mm": 788.0,
+   "goalie_lat_mm": 203.1,
+   "gap_mm": 584.9,
+   "ball_speed": 0.37,
+   "since_kick_s": 3.98
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3640,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3641,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -293.3,
+  "cross": {
+   "t": 14.24,
+   "ball_lat_mm": -255.5,
+   "goalie_lat_mm": -97.5,
+   "gap_mm": 158.1,
+   "ball_speed": 0.485,
+   "since_kick_s": 2.4
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3642,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3643,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "post",
+  "lateral_mm": null,
+  "cross": {
+   "t": 16.16,
+   "ball_lat_mm": -218.3,
+   "goalie_lat_mm": -94.1,
+   "gap_mm": 124.2,
+   "ball_speed": 0.502,
+   "since_kick_s": 2.42
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3644,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 248.5,
+  "cross": {
+   "t": 15.22,
+   "ball_lat_mm": 215.6,
+   "goalie_lat_mm": 67.8,
+   "gap_mm": 147.8,
+   "ball_speed": 0.472,
+   "since_kick_s": 2.44
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3645,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": true,
+  "outcome": "post",
+  "lateral_mm": -248.7,
+  "cross": {
+   "t": 13.7,
+   "ball_lat_mm": -247.3,
+   "goalie_lat_mm": -130.9,
+   "gap_mm": 116.5,
+   "ball_speed": 0.518,
+   "since_kick_s": 2.42
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3646,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 217.2,
+  "cross": {
+   "t": 20.54,
+   "ball_lat_mm": 187.8,
+   "goalie_lat_mm": 76.5,
+   "gap_mm": 111.4,
+   "ball_speed": 0.487,
+   "since_kick_s": 2.32
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3647,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": true,
+  "outcome": "post",
+  "lateral_mm": -297.5,
+  "cross": {
+   "t": 16.94,
+   "ball_lat_mm": -225.6,
+   "goalie_lat_mm": -108.8,
+   "gap_mm": 116.9,
+   "ball_speed": 0.482,
+   "since_kick_s": 2.38
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3648,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -267.1,
+  "cross": {
+   "t": 20.8,
+   "ball_lat_mm": -233.3,
+   "goalie_lat_mm": -112.3,
+   "gap_mm": 121.0,
+   "ball_speed": 0.484,
+   "since_kick_s": 2.38
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3649,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3650,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 225.3,
+  "cross": {
+   "t": 16.14,
+   "ball_lat_mm": 195.1,
+   "goalie_lat_mm": 77.1,
+   "gap_mm": 118.0,
+   "ball_speed": 0.49,
+   "since_kick_s": 2.32
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3651,
+  "zone": "left",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3652,
+  "zone": "left",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3653,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "post",
+  "lateral_mm": null,
+  "cross": {
+   "t": 20.5,
+   "ball_lat_mm": -271.1,
+   "goalie_lat_mm": -142.1,
+   "gap_mm": 129.0,
+   "ball_speed": 0.475,
+   "since_kick_s": 2.44
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3654,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "miss",
+  "lateral_mm": -515.7,
+  "cross": {
+   "t": 19.06,
+   "ball_lat_mm": -293.0,
+   "goalie_lat_mm": -151.8,
+   "gap_mm": 141.2,
+   "ball_speed": 0.448,
+   "since_kick_s": 2.58
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3655,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3656,
+  "zone": "left",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3657,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 253.9,
+  "cross": {
+   "t": 14.12,
+   "ball_lat_mm": 219.0,
+   "goalie_lat_mm": 59.4,
+   "gap_mm": 159.6,
+   "ball_speed": 0.477,
+   "since_kick_s": 2.4
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3658,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "miss",
+  "lateral_mm": -619.2,
+  "cross": {
+   "t": 21.0,
+   "ball_lat_mm": -390.0,
+   "goalie_lat_mm": -198.1,
+   "gap_mm": 191.9,
+   "ball_speed": 0.328,
+   "since_kick_s": 2.78
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3659,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3660,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3661,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 191.9,
+  "cross": {
+   "t": 20.06,
+   "ball_lat_mm": 160.4,
+   "goalie_lat_mm": 22.6,
+   "gap_mm": 137.8,
+   "ball_speed": 0.494,
+   "since_kick_s": 2.3
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3662,
+  "zone": "left",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3663,
+  "zone": "left",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3664,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3665,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 263.4,
+  "cross": {
+   "t": 16.02,
+   "ball_lat_mm": 227.4,
+   "goalie_lat_mm": 73.1,
+   "gap_mm": 154.3,
+   "ball_speed": 0.497,
+   "since_kick_s": 2.32
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3666,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -233.4,
+  "cross": {
+   "t": 15.32,
+   "ball_lat_mm": -203.2,
+   "goalie_lat_mm": -85.9,
+   "gap_mm": 117.3,
+   "ball_speed": 0.481,
+   "since_kick_s": 2.36
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3667,
+  "zone": "left",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3668,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3669,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "post",
+  "lateral_mm": -300.5,
+  "cross": {
+   "t": 20.04,
+   "ball_lat_mm": -261.5,
+   "goalie_lat_mm": -142.8,
+   "gap_mm": 118.6,
+   "ball_speed": 0.48,
+   "since_kick_s": 2.38
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3670,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3671,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -269.2,
+  "cross": {
+   "t": 14.6,
+   "ball_lat_mm": -240.4,
+   "goalie_lat_mm": -116.4,
+   "gap_mm": 124.0,
+   "ball_speed": 0.505,
+   "since_kick_s": 2.24
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3672,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3673,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -270.1,
+  "cross": {
+   "t": 20.92,
+   "ball_lat_mm": -235.8,
+   "goalie_lat_mm": -127.2,
+   "gap_mm": 108.6,
+   "ball_speed": 0.474,
+   "since_kick_s": 2.44
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3674,
+  "zone": "left",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3675,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3676,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": true,
+  "outcome": "goal",
+  "lateral_mm": -207.2,
+  "cross": {
+   "t": 14.72,
+   "ball_lat_mm": -165.6,
+   "goalie_lat_mm": -43.2,
+   "gap_mm": 122.5,
+   "ball_speed": 0.478,
+   "since_kick_s": 2.4
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3677,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -293.9,
+  "cross": {
+   "t": 17.98,
+   "ball_lat_mm": -258.0,
+   "goalie_lat_mm": -112.1,
+   "gap_mm": 145.9,
+   "ball_speed": 0.497,
+   "since_kick_s": 2.34
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3678,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3679,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 237.0,
+  "cross": {
+   "t": 21.14,
+   "ball_lat_mm": 206.0,
+   "goalie_lat_mm": 86.3,
+   "gap_mm": 119.6,
+   "ball_speed": 0.498,
+   "since_kick_s": 2.3
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3680,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3681,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "miss",
+  "lateral_mm": -511.5,
+  "cross": {
+   "t": 18.64,
+   "ball_lat_mm": -328.0,
+   "goalie_lat_mm": -134.3,
+   "gap_mm": 193.7,
+   "ball_speed": 0.451,
+   "since_kick_s": 2.6
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3682,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -248.3,
+  "cross": {
+   "t": 17.62,
+   "ball_lat_mm": -215.7,
+   "goalie_lat_mm": -81.6,
+   "gap_mm": 134.1,
+   "ball_speed": 0.495,
+   "since_kick_s": 2.3
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3683,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3684,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 157.3,
+  "cross": {
+   "t": 15.74,
+   "ball_lat_mm": 127.9,
+   "goalie_lat_mm": 23.7,
+   "gap_mm": 104.2,
+   "ball_speed": 0.499,
+   "since_kick_s": 2.28
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3685,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 279.2,
+  "cross": {
+   "t": 12.18,
+   "ball_lat_mm": 247.0,
+   "goalie_lat_mm": 125.3,
+   "gap_mm": 121.8,
+   "ball_speed": 0.479,
+   "since_kick_s": 2.38
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3686,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3687,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 261.9,
+  "cross": {
+   "t": 15.68,
+   "ball_lat_mm": 229.9,
+   "goalie_lat_mm": 96.1,
+   "gap_mm": 133.8,
+   "ball_speed": 0.478,
+   "since_kick_s": 2.38
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3688,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": -259.0,
+  "cross": {
+   "t": 20.12,
+   "ball_lat_mm": -232.4,
+   "goalie_lat_mm": -107.6,
+   "gap_mm": 124.8,
+   "ball_speed": 0.475,
+   "since_kick_s": 2.36
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3689,
+  "zone": "left",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": false,
+  "outcome": "goal",
+  "lateral_mm": 260.5,
+  "cross": {
+   "t": 16.18,
+   "ball_lat_mm": 228.4,
+   "goalie_lat_mm": 86.0,
+   "gap_mm": 142.4,
+   "ball_speed": 0.482,
+   "since_kick_s": 2.36
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3690,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "miss",
+  "lateral_mm": -871.2,
+  "cross": {
+   "t": 17.9,
+   "ball_lat_mm": -488.0,
+   "goalie_lat_mm": -190.0,
+   "gap_mm": 298.0,
+   "ball_speed": 0.257,
+   "since_kick_s": 3.4
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3691,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "post",
+  "lateral_mm": null,
+  "cross": {
+   "t": 13.84,
+   "ball_lat_mm": -264.9,
+   "goalie_lat_mm": -152.9,
+   "gap_mm": 112.0,
+   "ball_speed": 0.549,
+   "since_kick_s": 2.4
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3692,
+  "zone": "left",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": {
+   "t": 19.0,
+   "ball_lat_mm": 1295.1,
+   "goalie_lat_mm": 201.3,
+   "gap_mm": 1093.9,
+   "ball_speed": 0.319,
+   "since_kick_s": 5.68
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3693,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3694,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3695,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "post",
+  "lateral_mm": null,
+  "cross": {
+   "t": 18.18,
+   "ball_lat_mm": -241.2,
+   "goalie_lat_mm": -131.1,
+   "gap_mm": 110.1,
+   "ball_speed": 0.561,
+   "since_kick_s": 2.34
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3696,
+  "zone": "right",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3697,
+  "zone": "right",
+  "went_in": true,
+  "save": false,
+  "goalie_touch": true,
+  "outcome": "post",
+  "lateral_mm": -192.8,
+  "cross": {
+   "t": 16.24,
+   "ball_lat_mm": -230.1,
+   "goalie_lat_mm": -119.6,
+   "gap_mm": 110.5,
+   "ball_speed": 0.568,
+   "since_kick_s": 2.4
+  }
+ },
+ {
+  "dist": 1.2,
+  "seed": 3698,
+  "zone": "left",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ },
+ {
+  "dist": 1.2,
+  "seed": 3699,
+  "zone": "left",
+  "went_in": false,
+  "save": true,
+  "goalie_touch": true,
+  "outcome": "no_cross",
+  "lateral_mm": null,
+  "cross": null
+ }
+]
